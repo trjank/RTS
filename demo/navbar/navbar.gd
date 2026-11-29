@@ -6,7 +6,7 @@ func chat_button_pressed():
 	chat.visible = not chat.visible
 
 func _on_battle_button_pressed() -> void:
-	Globals.main.state = Main.State.BATTLE
+	Globals.main.state = Main.State.MULTIPLAYER
 
 func _on_design_button_pressed() -> void:
 	Globals.main.state = Main.State.DESIGN

@@ -18,7 +18,9 @@ enum SaveError {
 	TABLE_FAILURE = 1 << 2,
 	MAP_FAILURE = 1 << 3,
 	STATE_FAILURE = 1 << 4,
-	MANIFEST_FAILURE = 1 << 5
+	MANIFEST_FAILURE = 1 << 5,
+	WHITELIST_FAILURE = 1 << 6,
+	BLACKLIST_FAILURE = 1 << 7
 }
 
 signal started
@@ -116,7 +118,7 @@ func _ready() -> void:
 func bind_commands() -> void:
 	var parser := chat_log.command_parser
 	parser.add_command("help", broadcast_help_message, {"<command>": TYPE_STRING}, [""] )
-	parser.add_command("echo", broadcast, {"<message>": TYPE_STRING} )
+	parser.add_command("broadcast", serverwide_broadcast, {"<message>": TYPE_STRING} )
 	parser.add_command("start", start_countdown, {} )
 	parser.add_command("stop", stop, {} )
 
@@ -174,6 +176,9 @@ func teams_to_dict() -> Dictionary:
 func load_dict(dict: Dictionary) -> bool:
 	return TypeChecker.load_dict(self, dict, PROPERTIES, TypeChecker.CAST_NUMBERS)
 
+func can_update_account() -> bool:
+	return _status != Status.RUNNING
+
 func is_spectator(player: Player) -> bool:
 	return player.team == _default_team
 
@@ -194,6 +199,9 @@ func count_players() -> int:
 
 func count_teams() -> int:
 	return _teams.size()
+
+func has_player(player_name: String) -> bool:
+	return player_name in _players
 
 func get_player_from_id(id: int) -> Player:
 	return _id_to_player.get(id)
@@ -468,6 +476,17 @@ func stop() -> bool:
 	broadcast("Game has ended.")
 	return true
 
+func update_account() -> void:
+	if not can_update_account() or me == null:
+		return
+	me.display_name = Account.me.name
+	me.clan = Account.me.clan
+	me.color = Account.me.color
+	me.icon = Account.me.icon
+
+func update_account_serverwide() -> void:
+	update_account()
+
 ## Override this method to use subclasses of Player
 func _new_player(player_name: String, color: Color, icon: Player.Icon) -> Player:
 	return Player.new(player_name, color, icon)
@@ -500,6 +519,9 @@ func remove_player(player_name: String) -> bool:
 	_players.erase(player_name)
 	_id_to_player.erase(player.id)
 	return true
+
+func disconnect_player(player_name: String) -> void:
+	remove_player(player_name)
 
 func add_bot(team: Team) -> Player:
 	if team.is_full():
@@ -635,6 +657,14 @@ func remove_team(team_name: String) -> bool:
 func move_players(team := _default_team) -> void:
 	for player in _players:
 		_players[player].team = team
+	assert(team._players.size() == _players.size() )
+
+func clear_players() -> void:
+	for player in _players:
+		_players[player].queue_free()
+	me = null
+	_players.clear()
+	_id_to_player.clear()
 
 func clear_teams() -> void:
 	move_players(_default_team)

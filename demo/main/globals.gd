@@ -13,8 +13,6 @@ enum Layer {
 	EVERYTHING = CAMERA | UNITS | SHIPS | PROJECTILES | SCENERY | PARTS
 }
 
-# NOTE: You should keep configs local to avoid code injection
-const CONFIG_PATH := "user://settings_DO_NOT_FILESHARE.cfg"
 const SHIP_DB_PATH := "user://ship_db.db"
 const UNIT_LOGIC_DB_PATH := "user://unit_logic_db.db"
 const LOAD_LIMIT_SHIPS := 10
@@ -24,6 +22,8 @@ const MIN_VOLUME := 0.0
 const MAX_VOLUME := 100.0
 const DEFAULT_VOLUME := 50.0
 const NUM_SINGLEPLAYER_SAVES := 5
+# NOTE: You should keep configs local to avoid code injection
+const CONFIG_PATH := "user://settings.cfg"
 
 var main: Main:
 	set = set_main
@@ -88,15 +88,17 @@ func save_config_data() -> void:
 	config.set_value("sound", "music_volume", music_volume)
 
 func _load_input_map_actions(action: StringName, events: Array) -> void:
+	InputMap.action_erase_events(action)
+	#
 	for event in events:
 		InputMap.action_add_event(action, event)
 
-func load_input_map() -> void:
+func load_input_map() -> bool:
 	if not config.has_section("keybinds"):
-		return
+		return true
 	for action in config.get_section_keys("keybinds"):
-		InputMap.action_erase_events(action)
 		_load_input_map_actions(action, config.get_value("keybinds", action) )
+	return false
 
 func save_input_map() -> void:
 	config.erase_section("keybinds")

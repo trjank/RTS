@@ -202,7 +202,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_oqg2v")
 [node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Account/Disclaimer" unique_id=1673762652]
 layout_mode = 2
 bbcode_enabled = true
-text = "[img=32]res://icons/information.png[/img] We do not store or verify accounts, even in multiplayer. All account data is local and can be changed at any time."
+text = "[img=32]res://icons/warning.png[/img] Changes made here may not take effect until the battle ends."
 fit_content = true
 
 [node name="GridContainer" type="GridContainer" parent="VBoxContainer/Account" unique_id=1374577147]
@@ -215,13 +215,24 @@ columns = 2
 layout_mode = 2
 text = "Name"
 
-[node name="VolumeValue" type="LineEdit" parent="VBoxContainer/Account/GridContainer" unique_id=1828933982]
+[node name="NameEdit" type="LineEdit" parent="VBoxContainer/Account/GridContainer" unique_id=1828933982]
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 5
 placeholder_text = "Anonymous"
+
+[node name="ClanLabel" type="Label" parent="VBoxContainer/Account/GridContainer" unique_id=1012393008]
+layout_mode = 2
+text = "Clan"
+
+[node name="ClanEdit" type="LineEdit" parent="VBoxContainer/Account/GridContainer" unique_id=524419898]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
 
 [node name="IconLabel" type="Label" parent="VBoxContainer/Account/GridContainer" unique_id=895489576]
 layout_mode = 2

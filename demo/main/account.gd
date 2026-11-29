@@ -6,6 +6,7 @@ static var me := Account.new():
 	set(__): push_error("(Account) Account.me is immutable!")
 
 var name := ""
+var clan := ""
 var icon := Player.Icon.NONE
 var fleet: Fleet:
 	set = set_fleet

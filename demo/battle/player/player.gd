@@ -4,12 +4,18 @@ signal id_changed(old_id: int, new_id: int)
 signal display_name_changed(old_name: String, new_name: String)
 signal clan_changed(new_clan: String)
 signal icon_changed(new_icon: Texture2D)
+signal status_changed(new_status: Status)
 signal bot_status_changed
 
 enum Icon {
 	NONE,
 	SKULL,
 	COMPUTER
+}
+enum Status {
+	CONNECTED,
+	DISCONNECTED,
+	AFK
 }
 
 const ICONS: Array[Texture2D] = [
@@ -45,6 +51,8 @@ var fleet: Fleet
 var is_bot := false:
 	set = set_bot_status
 var is_admin := false
+var status := Status.CONNECTED:
+	set = set_status
 var mouse_position := Vector3.ZERO
 var selection: Array[Target] = []
 
@@ -104,6 +112,12 @@ func set_id(new_id: int) -> void:
 	id = new_id
 	id_changed.emit(old_id, new_id)
 
+func set_status(new_status: Status) -> void:
+	if new_status == status:
+		return
+	status = new_status
+	status_changed.emit(new_status)
+
 func set_bot_status(bot_status: bool) -> void:
 	if bot_status == is_bot:
 		return
@@ -112,7 +126,6 @@ func set_bot_status(bot_status: bool) -> void:
 
 func set_clan(new_clan: String) -> void:
 	new_clan = new_clan.left(MAX_CLAN_LENGTH)
-	#
 	if new_clan == clan:
 		return
 	var old_clan := clan
@@ -127,7 +140,6 @@ func set_icon(new_icon: Icon) -> void:
 
 func set_display_name(new_display_name: String) -> void:
 	new_display_name = new_display_name.left(MAX_NAME_LENGTH)
-	#
 	if new_display_name == display_name:
 		return
 	var old_display_name := display_name

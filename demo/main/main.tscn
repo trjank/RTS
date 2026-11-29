@@ -5,9 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://bd5sm7jkojglg" path="res://chat/terminal.tscn" id="2_bsumw"]
 [ext_resource type="Script" uid="uid://pca8mdhmpyek" path="res://main/camera.gd" id="4_0i4oc"]
 [ext_resource type="PackedScene" uid="uid://c60au813wrr5i" path="res://main_menu/main_menu.tscn" id="6_4dugh"]
-[ext_resource type="PackedScene" uid="uid://qalpmdaxh65t" path="res://battle_multiplayer/multiplayer_battle.tscn" id="6_bsumw"]
+[ext_resource type="PackedScene" uid="uid://qalpmdaxh65t" path="res://multiplayer/multiplayer_battle.tscn" id="6_bsumw"]
 [ext_resource type="PackedScene" uid="uid://owpblejfs8ky" path="res://ships_screen/ships_screen.tscn" id="6_kfbq2"]
-[ext_resource type="PackedScene" uid="uid://dos22dgb4cqta" path="res://singleplayer/singleplayer.tscn" id="10_0i4oc"]
+[ext_resource type="PackedScene" uid="uid://dos22dgb4cqta" path="res://singleplayer/singleplayer_battle.tscn" id="10_0i4oc"]
 [ext_resource type="PackedScene" uid="uid://2vhw5b8l4nvs" path="res://training_grounds/training_grounds.tscn" id="10_bsumw"]
 [ext_resource type="PackedScene" uid="uid://c0amctp11de4o" path="res://unit_logic_editor/unit_logic_editor.tscn" id="11_bsumw"]
 [ext_resource type="PackedScene" uid="uid://coexpo0l4q1vv" path="res://design/design.tscn" id="11_dg77c"]
@@ -24,8 +24,8 @@ script = ExtResource("1_h0c8p")
 nodes = {
 0: NodePath("MainMenu"),
 1: NodePath("Design"),
-2: NodePath("MultiplayerBattle"),
-3: NodePath("Fleets"),
+2: NodePath("Fleets"),
+3: NodePath("MultiplayerBattle"),
 4: NodePath("Singleplayer"),
 5: NodePath("TrainingGrounds"),
 6: NodePath("UnitLogicEditor")

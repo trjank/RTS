@@ -5,8 +5,8 @@ signal state_changed(new_state: State)
 enum State {
 	MAIN_MENU,
 	DESIGN,
-	BATTLE,
 	FLEET,
+	MULTIPLAYER,
 	SINGLEPLAYER,
 	TRAINING_GROUNDS,
 	UNIT_LOGIC_EDITOR
@@ -41,6 +41,12 @@ func _ready() -> void:
 	for substate in nodes:
 		prepare_subscene(substate, nodes[substate] )
 	Globals.main = self
+
+func get_singleplayer_battle() -> SingleplayerBattle:
+	return nodes[State.SINGLEPLAYER] as SingleplayerBattle
+
+func get_multiplayer_battle() -> MultiplayerBattle:
+	return nodes[State.MULTIPLAYER] as MultiplayerBattle
 
 func get_world_node(node_state := state) -> Node3D:
 	return _world_nodes[node_state]

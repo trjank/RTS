@@ -1,4 +1,4 @@
-class_name Singleplayer extends Battle
+class_name SingleplayerBattle extends Battle
 
 signal save_slot_changed(new_save_slot: int)
 

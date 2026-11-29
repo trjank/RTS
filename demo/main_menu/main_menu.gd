@@ -24,7 +24,7 @@ func _on_singleplayer_button_pressed() -> void:
 	submenu = Submenu.SINGLEPLAYER
 
 func _on_multiplayer_button_pressed() -> void:
-	Globals.main.state = Main.State.BATTLE
+	Globals.main.state = Main.State.MULTIPLAYER
 
 func _on_design_button_pressed() -> void:
 	Globals.main.state = Main.State.DESIGN

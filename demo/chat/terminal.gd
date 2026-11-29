@@ -29,17 +29,14 @@ func bind_commands() -> void:
 	parser.add_command("version", broadcast_version, {} )
 	parser.add_command("join_server", cmd_join_server, {"<address>": TYPE_STRING, "<port>": TYPE_INT}, [MultiplayerBattle.DEFAULT_PORT] )
 	parser.add_command("host_server", cmd_host_server, {"<max_players>": TYPE_INT, "<port>": TYPE_INT}, [MultiplayerBattle.DEFAULT_PLAYER_CAP, MultiplayerBattle.DEFAULT_PORT] )
+	parser.add_command("clear_sessions", MultiplayerBattle.clear_sessions, {} )
 	parser.add_var("part_properties", TYPE_STRING, broadcast_part_properties, Callable() )
 
 func cmd_join_server(address: String, port := MultiplayerBattle.DEFAULT_PORT) -> void:
-	if MultiplayerBattle.recent == null:
-		return broadcast("No multiplayer battle available")
-	MultiplayerBattle.recent.join_server(address, port)
+	Globals.main.get_multiplayer_battle().join_server(address, port)
 
 func cmd_host_server(max_players := MultiplayerBattle.MAX_NUM_PLAYERS, port := MultiplayerBattle.DEFAULT_PORT) -> void:
-	if MultiplayerBattle.recent == null:
-		return broadcast("No multiplayer battle available")
-	MultiplayerBattle.recent.host_server(max_players, port)
+	Globals.main.get_multiplayer_battle().host_server(max_players, port)
 
 func broadcast_part_properties() -> void:
 	broadcast("Valid part properties: %s" % ", ".join(PartManager.PART_PROPERTIES.keys() ) )
