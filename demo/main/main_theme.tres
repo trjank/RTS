@@ -1,7 +1,68 @@
-[gd_resource type="Theme" load_steps=2 format=3 uid="uid://cal7gtgcxq77i"]
+[gd_resource type="Theme" format=3 uid="uid://cal7gtgcxq77i"]
 
+[ext_resource type="Texture2D" uid="uid://c5a8ujhihnlpy" path="res://icons/slider_grabber.png" id="1_hlxam"]
 [ext_resource type="FontFile" uid="uid://c1vaivixat7v" path="res://main/chakra_petch_regular.ttf" id="1_tjw37"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_hlxam"]
+color = Color(1, 1, 1, 1)
+thickness = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h0p76"]
+bg_color = Color(0.60784316, 0.5019608, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1lc2m"]
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.30588236, 0.2509804, 0.5019608, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ea4y"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 0)
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hlxam"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 0)
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p2r8c"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0, 0, 0, 0)
+border_color = Color(1, 1, 1, 1)
 
 [resource]
 default_font = ExtResource("1_tjw37")
 default_font_size = 30
+HSeparator/constants/separation = 5
+HSeparator/styles/separator = SubResource("StyleBoxLine_hlxam")
+HSlider/icons/grabber = ExtResource("1_hlxam")
+HSlider/icons/grabber_disabled = ExtResource("1_hlxam")
+HSlider/icons/grabber_highlight = ExtResource("1_hlxam")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_h0p76")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_h0p76")
+HSlider/styles/slider = SubResource("StyleBoxFlat_1lc2m")
+LineEdit/colors/font_color = Color(0.77254903, 0.6117647, 0.8509804, 1)
+LineEdit/colors/font_outline_color = Color(0.77254903, 0.6117647, 0.8509804, 1)
+LineEdit/constants/outline_size = 2
+LineEdit/styles/focus = SubResource("StyleBoxFlat_0ea4y")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_hlxam")
+LineEdit/styles/read_only = SubResource("StyleBoxFlat_p2r8c")

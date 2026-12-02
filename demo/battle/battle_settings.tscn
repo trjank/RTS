@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dkcs4q50d0xwa"]
+[gd_scene format=3 uid="uid://dkcs4q50d0xwa"]
 
 [ext_resource type="Script" uid="uid://duvcehhrqibc0" path="res://battle/battle_settings.gd" id="1_aycc7"]
 [ext_resource type="Texture2D" uid="uid://jbvwfgsvkskq" path="res://icons/checkbox_on.png" id="1_mreyr"]
@@ -6,10 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bvvxli18ji1gl" path="res://icons/infinity.png" id="3_v4s6b"]
 [ext_resource type="Texture2D" uid="uid://c1fkfssn7ug34" path="res://icons/beaker.png" id="4_7ufq2"]
 [ext_resource type="Texture2D" uid="uid://4wyb3hdvbquj" path="res://icons/reset.png" id="5_8sgl3"]
-[ext_resource type="Texture2D" uid="uid://c5a8ujhihnlpy" path="res://icons/slider_grabber.png" id="6_h4c6q"]
 [ext_resource type="Texture2D" uid="uid://cd8t3je15dn86" path="res://icons/stats_cost.png" id="6_nuevk"]
-[ext_resource type="StyleBox" uid="uid://b2007pvepcnra" path="res://main_menu/slider.tres" id="7_1tosd"]
-[ext_resource type="StyleBox" uid="uid://d0yij55vfjfkd" path="res://main_menu/slider_grabber.tres" id="8_j218h"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rp2h0"]
 
@@ -20,11 +17,11 @@ content_margin_right = 25.0
 content_margin_bottom = 15.0
 bg_color = Color(0, 0.34901962, 0.27450982, 1)
 
-[node name="BattleSettings" type="VBoxContainer"]
+[node name="BattleSettings" type="VBoxContainer" unique_id=757976961]
 theme_override_constants/separation = 15
 script = ExtResource("1_aycc7")
 
-[node name="CheckBox" type="CheckBox" parent="."]
+[node name="CheckBox" type="CheckBox" parent="." unique_id=1602718830]
 layout_mode = 2
 theme_override_constants/h_separation = 15
 theme_override_constants/icon_max_width = 48
@@ -37,7 +34,7 @@ theme_override_icons/unchecked = ExtResource("2_hokgt")
 text = "Infinite resources"
 icon = ExtResource("3_v4s6b")
 
-[node name="CheckBox2" type="CheckBox" parent="."]
+[node name="CheckBox2" type="CheckBox" parent="." unique_id=1879762675]
 layout_mode = 2
 theme_override_constants/h_separation = 15
 theme_override_constants/icon_max_width = 48
@@ -50,7 +47,7 @@ theme_override_icons/unchecked = ExtResource("2_hokgt")
 text = "Tech tree"
 icon = ExtResource("4_7ufq2")
 
-[node name="CheckBox3" type="CheckBox" parent="."]
+[node name="CheckBox3" type="CheckBox" parent="." unique_id=1240920084]
 layout_mode = 2
 tooltip_text = "Without retrofits, modified versions of a ship can be spawned only if no older version is fielded.
 With retrofits, all fielded older versions can be upgraded for a price."
@@ -65,7 +62,7 @@ theme_override_icons/unchecked = ExtResource("2_hokgt")
 text = "Retrofits"
 icon = ExtResource("5_8sgl3")
 
-[node name="CheckBox4" type="CheckBox" parent="."]
+[node name="CheckBox4" type="CheckBox" parent="." unique_id=838820296]
 layout_mode = 2
 tooltip_text = "Without this, every player gets the same starting resources.
 With this, players on bigger teams get fewer resources."
@@ -80,27 +77,27 @@ theme_override_icons/unchecked = ExtResource("2_hokgt")
 text = "Fair resource distribution"
 icon = ExtResource("6_nuevk")
 
-[node name="SpinBox" type="SpinBox" parent="."]
+[node name="SpinBox" type="SpinBox" parent="." unique_id=1959732892]
 layout_mode = 2
 rounded = true
 prefix = "Seed:"
 
-[node name="SpinBox2" type="SpinBox" parent="."]
+[node name="SpinBox2" type="SpinBox" parent="." unique_id=397039450]
 layout_mode = 2
 rounded = true
 prefix = "Duration (minutes):"
 
-[node name="GridContainer" type="GridContainer" parent="."]
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1046402528]
 layout_mode = 2
 theme_override_constants/h_separation = 15
 theme_override_constants/v_separation = 15
 columns = 3
 
-[node name="MapSizeLabel" type="Label" parent="GridContainer"]
+[node name="MapSizeLabel" type="Label" parent="GridContainer" unique_id=1428126380]
 layout_mode = 2
 text = "Map size"
 
-[node name="MapSizeValue" type="Label" parent="GridContainer"]
+[node name="MapSizeValue" type="Label" parent="GridContainer" unique_id=1589810732]
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -108,22 +105,17 @@ theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 5
 text = "50"
 
-[node name="MapSizeSlider" type="HSlider" parent="GridContainer"]
+[node name="MapSizeSlider" type="HSlider" parent="GridContainer" unique_id=274173372]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_icons/grabber = ExtResource("6_h4c6q")
-theme_override_icons/grabber_highlight = ExtResource("6_h4c6q")
-theme_override_styles/slider = ExtResource("7_1tosd")
-theme_override_styles/grabber_area = ExtResource("8_j218h")
-theme_override_styles/grabber_area_highlight = ExtResource("8_j218h")
 value = 50.0
 
-[node name="ResourceMultiplierLabel" type="Label" parent="GridContainer"]
+[node name="ResourceMultiplierLabel" type="Label" parent="GridContainer" unique_id=463581560]
 layout_mode = 2
 text = "Resource multiplier"
 
-[node name="ResourceMultiplieralue" type="Label" parent="GridContainer"]
+[node name="ResourceMultiplieralue" type="Label" parent="GridContainer" unique_id=1402177671]
 custom_minimum_size = Vector2(60, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -131,25 +123,20 @@ theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 5
 text = "1.0"
 
-[node name="ResourceMultiplierSlider" type="HSlider" parent="GridContainer"]
+[node name="ResourceMultiplierSlider" type="HSlider" parent="GridContainer" unique_id=463552241]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_icons/grabber = ExtResource("6_h4c6q")
-theme_override_icons/grabber_highlight = ExtResource("6_h4c6q")
-theme_override_styles/slider = ExtResource("7_1tosd")
-theme_override_styles/grabber_area = ExtResource("8_j218h")
-theme_override_styles/grabber_area_highlight = ExtResource("8_j218h")
 value = 50.0
 
-[node name="Difficulty" type="Label" parent="."]
+[node name="Difficulty" type="Label" parent="." unique_id=707152527]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.5019608, 0.5019608, 1)
 theme_override_colors/font_outline_color = Color(1, 0.5019608, 0.5019608, 1)
 theme_override_constants/outline_size = 5
 text = "Brutal difficulty"
 
-[node name="CreateGameButton" type="Button" parent="."]
+[node name="CreateGameButton" type="Button" parent="." unique_id=1756394484]
 layout_mode = 2
 size_flags_horizontal = 8
 theme_override_styles/normal = SubResource("StyleBoxFlat_rp2h0")

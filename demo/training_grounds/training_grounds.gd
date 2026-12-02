@@ -9,6 +9,9 @@ func _ready() -> void:
 	gamemode = SandboxMode
 	map = Map.from_json(MAP_PRESET_PATH)
 	#me.spawn_ship(globals.client.fleet.)
+	me = add_player("developer", Color.RED, Player.Icon.SKULL)
+	me.fleet = copy_fleet(Account.me.fleet)
+	host = me
 	me.team = get_team("Testers")
 	# TODO: Spawn a brick, a shielded brick, and a fast ship
 	#var training_dummy := connect_player("Training Dummy")

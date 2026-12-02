@@ -109,9 +109,6 @@ func _ready() -> void:
 	Account.me.fleet_changed.connect(fleet_container.set_fleet)
 	fleet_container.fleet = Account.me.fleet
 	mouse_selection.plane = plane
-	me = add_player("developer", Color.RED, Player.Icon.SKULL)
-	me.fleet = copy_fleet(Account.me.fleet)
-	host = me
 	bind_commands()
 	bind_variables()
 

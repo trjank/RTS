@@ -1,8 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://cw7xoatbakxvj"]
+[gd_scene format=3 uid="uid://cw7xoatbakxvj"]
 
 [ext_resource type="Theme" uid="uid://dd70c0klgj1qh" path="res://design/popups/popup_menu.tres" id="1_dvlcb"]
 [ext_resource type="Script" uid="uid://b61lwx80nmnrw" path="res://design/export_ship_popup.gd" id="2_skbic"]
-[ext_resource type="Texture2D" uid="uid://xcn08lar0481" path="res://icons/copy.png" id="3_m782l"]
+[ext_resource type="Texture2D" uid="uid://xcn08lar0481" path="res://icons/copy_64x64.png" id="3_m782l"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dvlcb"]
 content_margin_left = 15.0

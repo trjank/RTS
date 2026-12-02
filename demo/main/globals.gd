@@ -1,6 +1,8 @@
 extends Node
 
 signal main_ready
+@warning_ignore("unused_signal")
+signal keybinds_changed(action: StringName)
 
 enum Layer {
 	NONE = 0,
@@ -76,12 +78,14 @@ func load_unit_logic() -> void:
 
 func load_config_data() -> void:
 	Account.me.name = config.get_value("player", "name", "Unnamed")
+	Account.me.clan = config.get_value("player", "clan", "")
 	Account.me.color = config.get_value("player", "color", Color.WHITE)
 	volume = config.get_value("sound", "volume", DEFAULT_VOLUME)
 	music_volume = config.get_value("sound", "music_volume", DEFAULT_VOLUME)
 
 func save_config_data() -> void:
 	config.set_value("player", "name", Account.me.name)
+	config.set_value("player", "clan", Account.me.clan)
 	config.set_value("player", "color", Account.me.color)
 	config.set_value("player", "fleet_id", Account.me.fleet.id if Account.me.fleet != null else -1)
 	config.set_value("sound", "volume", volume)
@@ -92,19 +96,22 @@ func _load_input_map_actions(action: StringName, events: Array) -> void:
 	#
 	for event in events:
 		InputMap.action_add_event(action, event)
+	assert(InputMap.has_action(action) )
 
-func load_input_map() -> bool:
+func load_input_map() -> void:
 	if not config.has_section("keybinds"):
-		return true
+		return
 	for action in config.get_section_keys("keybinds"):
 		_load_input_map_actions(action, config.get_value("keybinds", action) )
-	return false
+	Keybind.load_from_input_map()
+	print("(Globals) Loaded InputMap")
 
 func save_input_map() -> void:
 	config.erase_section("keybinds")
 	#
-	for action in KeybindRow.get_custom_actions():
+	for action in Keybind.get_custom_actions():
 		config.set_value("keybinds", action, InputMap.action_get_events(action) )
+	print("(Globals) Saved InputMap")
 
 ## Returns time in microseconds
 func benchmark(function: Callable) -> int:

@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dki5oohd2hg5j"]
+
+[ext_resource type="Script" uid="uid://dkt1slffscen6" path="res://main_menu/settings_submenu/keybind.gd" id="1_vf3gf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o5p58"]
+content_margin_left = 20.0
+content_margin_top = 15.0
+content_margin_right = 20.0
+content_margin_bottom = 15.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vf3gf"]
+content_margin_left = 20.0
+content_margin_top = 15.0
+content_margin_right = 20.0
+content_margin_bottom = 15.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Keybind" type="Button" unique_id=324236511]
+offset_right = 65.0
+offset_bottom = 70.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_o5p58")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vf3gf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_o5p58")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_o5p58")
+theme_override_styles/focus = SubResource("StyleBoxFlat_vf3gf")
+text = "--"
+script = ExtResource("1_vf3gf")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

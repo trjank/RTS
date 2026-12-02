@@ -3,6 +3,8 @@
 class_name MultiplayerBattle extends Battle
 
 const PLACEHOLDER_NAME := "Anonymous"
+const PLACEHOLDER_COLOR := Color.WHITE
+const PLACEHOLDER_ICON := Player.Icon.NONE
 const DEFAULT_PORT := 0
 const DEFAULT_PLAYER_CAP := 16
 const SERVER_PEER_ID := 1
@@ -138,6 +140,10 @@ func bind_commands() -> void:
 	parser.add_command("unblacklist", blacklist.remove, {"<ip_address>": TYPE_STRING} )
 	parser.add_command("freeze", freeze_connections, {} )
 	parser.add_command("unfreeze", unfreeze_connections, {} )
+	parser.add_command("ip", broadcast_ip, {} )
+
+func broadcast_ip() -> void:
+	serverwide_broadcast("Server IP: %s" % get_ip() )
 
 func freeze_connections() -> void:
 	get_api().refuse_new_connections = true
@@ -182,6 +188,7 @@ func _remove_player_from_session(player: MultiplayerPlayer) -> bool:
 @rpc("authority", "call_remote", "reliable")
 func add_player(player_name: String, color := Color.WHITE, icon := Player.Icon.NONE, peer_id := -1) -> MultiplayerPlayer:
 	var player: MultiplayerPlayer = super(player_name, color, icon)
+	me = player if me == null and peer_id == get_peer().get_unique_id() else me
 	_peer_id_to_players.get_or_add(peer_id, [] as Array[Player] ).append(player)
 	player.peer_id = peer_id
 	return player
@@ -236,13 +243,15 @@ func _reconnect_player(player: MultiplayerPlayer, peer_id: int) -> void:
 	player.peer_id = peer_id
 
 func _connect_new_player(peer_id: int, old_session_id := PackedByteArray() ) -> MultiplayerPlayer:
-	add_player.rpc(PLACEHOLDER_NAME, peer_id)
-	var player := add_player(PLACEHOLDER_NAME, peer_id)
+	add_player.rpc(PLACEHOLDER_NAME, PLACEHOLDER_COLOR, PLACEHOLDER_ICON, peer_id)
+	var player := add_player(PLACEHOLDER_NAME, PLACEHOLDER_COLOR, PLACEHOLDER_ICON, peer_id)
 	player.session_id = generate_session_id() if old_session_id in _session_id_to_players else old_session_id
 	get_api().send_auth(peer_id, player.session_id)
 	return player
 
 func server_auth(peer_id: int, payload: PackedByteArray) -> void:
+	if peer_id == SERVER_PEER_ID:
+		return # Server does not need to authenticate itself
 	var ip := get_peer().get_peer(peer_id).get_remote_address()
 	if payload.size() != SESSION_ID_BYTES or not can_ip_connect(ip):
 		return get_api().disconnect_peer(peer_id)
@@ -302,6 +311,11 @@ func join_server(address: String, port := DEFAULT_PORT) -> NetworkError:
 	chat_log.parse_commands = false
 	return NetworkError.OK
 
+func _connect_server_owner() -> void:
+	# Server owner bypasses authentication, so we handle it here
+	add_player.rpc(Account.me.name, Account.me.color, Account.me.icon, SERVER_PEER_ID)
+	add_player(Account.me.name, Account.me.color, Account.me.icon, SERVER_PEER_ID)
+
 func host_server(max_players := DEFAULT_PLAYER_CAP, port := DEFAULT_PORT) -> NetworkError:
 	if multiplayer.is_server() and multiplayer.multiplayer_peer is ENetMultiplayerPeer:
 		return NetworkError.ALREADY_CONNECTED
@@ -309,28 +323,13 @@ func host_server(max_players := DEFAULT_PLAYER_CAP, port := DEFAULT_PORT) -> Net
 	var peer := ENetMultiplayerPeer.new()
 	if peer.create_server(port, max_players) != OK:
 		return NetworkError.FAILED
-	if not OS.has_feature("dedicated_export"):
-		_connect_new_player(SERVER_PEER_ID)
 	get_api().auth_callback = server_auth
 	get_api().multiplayer_peer = peer
 	chat_log.parse_commands = true
+	if not OS.has_feature("dedicated_export"):
+		_connect_server_owner()
 	broadcast("Server hosted on port %d" % get_port() )
 	return NetworkError.OK
-
-func _try_disconnect_player(player: MultiplayerPlayer) -> void:
-	if multiplayer.is_server() and get_status() != Status.RUNNING:
-		return remove_player.rpc(player.display_name)
-	player.status = Player.Status.DISCONNECTED
-
-func _on_peer_disconnected(peer_id: int) -> void:
-	for player in get_players_from_peer_id(peer_id):
-		_try_disconnect_player(player)
-	assert(peer_id in _peer_id_to_players)
-
-func _on_peer_connected(peer_id: int) -> void:
-	for player in get_players_from_peer_id(peer_id):
-		player.status = Player.Status.CONNECTED
-	assert(not multiplayer.is_server() or peer_id in _peer_id_to_players)
 
 func leave_server() -> void:
 	if multiplayer.is_server():
@@ -348,6 +347,21 @@ func stop_server() -> void:
 	clear_teams()
 	get_peer().close()
 
+func _try_disconnect_player(player: MultiplayerPlayer) -> void:
+	if multiplayer.is_server() and get_status() != Status.RUNNING:
+		return remove_player.rpc(player.display_name)
+	player.status = Player.Status.DISCONNECTED
+
+func _on_peer_disconnected(peer_id: int) -> void:
+	for player in get_players_from_peer_id(peer_id):
+		_try_disconnect_player(player)
+	assert(peer_id in _peer_id_to_players)
+
+func _on_peer_connected(peer_id: int) -> void:
+	for player in get_players_from_peer_id(peer_id):
+		player.status = Player.Status.CONNECTED
+	assert(not multiplayer.is_server() or peer_id in _peer_id_to_players)
+
 @rpc("authority", "call_local", "reliable")
 func push_message(sender_id: int, sender: String, content: String, type := ChatLogMessage.Type.TEXT) -> bool:
 	return super(sender_id, sender, content, type)
@@ -357,14 +371,6 @@ func broadcast(content: String, type := ChatLogMessage.Type.TEXT) -> bool:
 	return super(content, type)
 
 @rpc("any_peer", "call_remote", "reliable")
-func send_message(content: String, type := ChatLogMessage.Type.TEXT, player_id := me.id) -> bool:
-	var sender := get_player_from_id(player_id)
-	if not multiplayer.is_server() or sender == null or sender.peer_id != multiplayer.get_remote_sender_id():
-		return false # Invalid sender or receiver
-	push_message.rpc(sender.id, sender.display_name, content, type)
-	return true
-
-@rpc("any_peer", "call_remote", "reliable")
 func _request_push_message(sender_id: int, sender: String, content: String, type: ChatLogMessage.Type) -> void:
 	var from := get_player_from_id(sender_id)
 	if not multiplayer.is_server() or from == null or from.peer_id != multiplayer.get_remote_sender_id():
@@ -372,11 +378,11 @@ func _request_push_message(sender_id: int, sender: String, content: String, type
 	push_message.rpc(sender_id, sender, content, type)
 
 @rpc("any_peer", "call_remote", "reliable")
-func _request_broadcast(sender_id: int, sender: String, content: String, type: ChatLogMessage.Type) -> void:
+func _request_broadcast(sender_id: int, content: String, type: ChatLogMessage.Type) -> void:
 	var from := get_player_from_id(sender_id)
 	if not multiplayer.is_server() or from == null or from.peer_id != multiplayer.get_remote_sender_id() or not from.is_admin:
 		return # Invalid sender or receiver
-	push_message.rpc(sender_id, sender, content, type)
+	broadcast.rpc(content, type)
 
 @rpc("any_peer", "call_remote", "reliable")
 func _request_disconnect_player(player_name: String, from_id: int) -> void:
@@ -385,24 +391,23 @@ func _request_disconnect_player(player_name: String, from_id: int) -> void:
 		return # Invalid sender, receiver, or target
 	remove_player.rpc(player_name)
 
+func push_serverwide_message(sender_id: int, sender: String, content: String, type := ChatLogMessage.Type.TEXT) -> void:
+	if multiplayer.is_server():
+		push_message.rpc(sender_id, sender, content, type)
+	else: # Need to forward the request to the server
+		_request_push_message.rpc_id(SERVER_PEER_ID, sender_id, sender, content, type)
+
 func send_serverwide_message(content: String, type := ChatLogMessage.Type.TEXT) -> void:
 	if me == null:
 		return push_error("(MultiplayerBattle) Must join a server to send a message!")
-	if multiplayer.is_server():
-		return send_message(content, type, me.id)
-	send_message.rpc_id(SERVER_PEER_ID, content, type, me.id)
-
-## Must have admin permissions on the server to work
-func push_serverwide_message(sender_id: int, sender: String, content: String, type := ChatLogMessage.Type.TEXT) -> void:
-	if multiplayer.is_server():
-		return push_message.rpc(sender_id, sender, content, type)
-	_request_push_message.rpc_id(SERVER_PEER_ID, sender_id, sender, content, type)
+	push_serverwide_message(me.id, me.display_name, content, type)
 
 ## Must have admin permissions on the server to work
 func serverwide_broadcast(content: String, type := ChatLogMessage.Type.TEXT) -> void:
 	if multiplayer.is_server():
-		return broadcast.rpc(content, type)
-	_request_broadcast.rpc_id(SERVER_PEER_ID, content, type)
+		broadcast.rpc(content, type)
+	else: # Need to forward the request to the server
+		_request_broadcast.rpc_id(SERVER_PEER_ID, content, type)
 
 ## Must have admin permissions on the server to work
 func disconnect_player(player_name: String) -> void:

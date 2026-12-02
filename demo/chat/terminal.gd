@@ -33,10 +33,12 @@ func bind_commands() -> void:
 	parser.add_var("part_properties", TYPE_STRING, broadcast_part_properties, Callable() )
 
 func cmd_join_server(address: String, port := MultiplayerBattle.DEFAULT_PORT) -> void:
-	Globals.main.get_multiplayer_battle().join_server(address, port)
+	var error := Globals.main.get_multiplayer_battle().join_server(address, port)
+	broadcast("Network status: %s" % MultiplayerBattle.NetworkError.find_key(error) )
 
 func cmd_host_server(max_players := MultiplayerBattle.MAX_NUM_PLAYERS, port := MultiplayerBattle.DEFAULT_PORT) -> void:
-	Globals.main.get_multiplayer_battle().host_server(max_players, port)
+	var error := Globals.main.get_multiplayer_battle().host_server(max_players, port)
+	broadcast("Network status: %s" % MultiplayerBattle.NetworkError.find_key(error) )
 
 func broadcast_part_properties() -> void:
 	broadcast("Valid part properties: %s" % ", ".join(PartManager.PART_PROPERTIES.keys() ) )

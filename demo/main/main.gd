@@ -98,7 +98,7 @@ func prepare_subscene(substate: State, subscene_root: Node) -> void:
 func _process(_dt: float) -> void:
 	camera.fov = get_adaptive_fov() if state == State.MAIN_MENU else base_fov
 
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"open terminal"):
 		terminal.show()
 	if event is InputEventMouseButton and event.is_pressed() and get_viewport().gui_get_focus_owner() != null:

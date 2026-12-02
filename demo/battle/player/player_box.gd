@@ -22,23 +22,11 @@ func is_empty() -> bool:
 
 func set_player(new_player: Player) -> void:
 	if player != null:
-		_disconnect_signals(player)
+		player.updated.disconnect(update_ui)
 	if new_player != null:
-		_connect_signals(new_player)
+		new_player.updated.connect(update_ui)
 	player = new_player
 	update_ui()
-
-func _disconnect_signals(old_player: Player) -> void:
-	old_player.display_name_changed.disconnect(_update_ui_callback)
-	old_player.clan_changed.disconnect(_update_ui_callback)
-	old_player.icon_changed.disconnect(_update_ui_callback)
-	old_player.bot_status_changed.disconnect(_update_ui_callback)
-
-func _connect_signals(new_player: Player) -> void:
-	new_player.display_name_changed.connect(_update_ui_callback)
-	new_player.clan_changed.connect(_update_ui_callback)
-	new_player.icon_changed.connect(_update_ui_callback)
-	new_player.bot_status_changed.connect(_update_ui_callback)
 
 func update_ui() -> void:
 	if not is_node_ready():
@@ -46,9 +34,6 @@ func update_ui() -> void:
 	if player == null:
 		return _clear_ui()
 	_set_ui()
-
-func _update_ui_callback(_useless_1 = null, _useless_2 = null) -> void:
-	update_ui()
 
 func _set_ui() -> void:
 	name_label.text = player.display_name

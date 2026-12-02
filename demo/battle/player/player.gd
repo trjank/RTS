@@ -6,6 +6,7 @@ signal clan_changed(new_clan: String)
 signal icon_changed(new_icon: Texture2D)
 signal status_changed(new_status: Status)
 signal bot_status_changed
+signal updated
 
 enum Icon {
 	NONE,
@@ -111,18 +112,21 @@ func set_id(new_id: int) -> void:
 	var old_id := id
 	id = new_id
 	id_changed.emit(old_id, new_id)
+	updated.emit()
 
 func set_status(new_status: Status) -> void:
 	if new_status == status:
 		return
 	status = new_status
 	status_changed.emit(new_status)
+	updated.emit()
 
 func set_bot_status(bot_status: bool) -> void:
 	if bot_status == is_bot:
 		return
 	is_bot = bot_status
 	bot_status_changed.emit()
+	updated.emit()
 
 func set_clan(new_clan: String) -> void:
 	new_clan = new_clan.left(MAX_CLAN_LENGTH)
@@ -131,12 +135,14 @@ func set_clan(new_clan: String) -> void:
 	var old_clan := clan
 	clan = new_clan
 	clan_changed.emit(old_clan, new_clan)
+	updated.emit()
 
 func set_icon(new_icon: Icon) -> void:
 	if new_icon == icon:
 		return
 	icon = new_icon
 	icon_changed.emit(ICONS[icon] )
+	updated.emit()
 
 func set_display_name(new_display_name: String) -> void:
 	new_display_name = new_display_name.left(MAX_NAME_LENGTH)
@@ -145,6 +151,7 @@ func set_display_name(new_display_name: String) -> void:
 	var old_display_name := display_name
 	display_name = new_display_name
 	display_name_changed.emit(old_display_name, new_display_name)
+	updated.emit()
 
 func set_team(new_team: Team) -> void:
 	if new_team == team or (new_team != null and new_team.is_full() ):

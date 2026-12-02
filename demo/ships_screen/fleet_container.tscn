@@ -27,16 +27,6 @@ shadow_size = 5
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qkrrn"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lr1pc"]
-bg_color = Color(0, 0, 0, 0)
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkrrn"]
-bg_color = Color(0, 0, 0, 0)
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-
 [node name="FleetContainer" type="PanelContainer" unique_id=2009222135 node_paths=PackedStringArray("id_label", "name_edit", "ship_buttons", "active_label")]
 clip_contents = true
 anchors_preset = 10
@@ -101,11 +91,6 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.772549, 0.611765, 0.85098, 1)
-theme_override_colors/font_outline_color = Color(0.77254903, 0.6117647, 0.8509804, 1)
-theme_override_constants/outline_size = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_lr1pc")
-theme_override_styles/focus = SubResource("StyleBoxFlat_qkrrn")
 placeholder_text = "Unnamed"
 alignment = 1
 max_length = 50
