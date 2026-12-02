@@ -11,7 +11,6 @@
 [ext_resource type="Script" uid="uid://rrpw8rs1x5wn" path="res://design/grid.gd" id="8_r41aq"]
 [ext_resource type="PackedScene" uid="uid://dfjm11tydfbwt" path="res://design/parts_container.tscn" id="9_3c8mw"]
 [ext_resource type="Texture2D" uid="uid://dfyamahqhhp5u" path="res://icons/radio_unchecked.png" id="9_on51i"]
-[ext_resource type="Texture2D" uid="uid://dx6fdu1yy0fot" path="res://icons/dropdown.png" id="9_q8dch"]
 [ext_resource type="Texture2D" uid="uid://dgogkgiafu7ls" path="res://icons/radio_checked.png" id="9_qg3uy"]
 [ext_resource type="Texture2D" uid="uid://dxw85xqlbrtor" path="res://icons/grid_16x16.png" id="10_3c8mw"]
 [ext_resource type="Script" uid="uid://c1y8rv0ogtakj" path="res://design/part_selection.gd" id="10_6vk6i"]
@@ -21,7 +20,7 @@
 [ext_resource type="Material" uid="uid://dq44yn5k5uawo" path="res://effects/stripes.tres" id="12_r41aq"]
 [ext_resource type="PackedScene" uid="uid://cyxuko5kc8x27" path="res://design/stats_box.tscn" id="12_rmp56"]
 [ext_resource type="PackedScene" uid="uid://or06g4kohoyo" path="res://main/mouse_selection.tscn" id="13_r41aq"]
-[ext_resource type="Theme" uid="uid://dd70c0klgj1qh" path="res://design/popups/popup_menu.tres" id="14_7jtw0"]
+[ext_resource type="Theme" uid="uid://dd70c0klgj1qh" path="res://main/popup_menu.tres" id="14_7jtw0"]
 [ext_resource type="Texture2D" uid="uid://dis8re4t4sak3" path="res://icons/grid_128x128.png" id="15_5l545"]
 [ext_resource type="StyleBox" uid="uid://ccm7o2ltg8ejv" path="res://design/import_export_button.tres" id="16_3qscj"]
 [ext_resource type="Texture2D" uid="uid://bivi51ylimnuw" path="res://icons/file_upload.png" id="16_licix"]
@@ -153,8 +152,8 @@ custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_r41aq")
-button_size = Vector2(500, 500)
 ship_buttons = NodePath("VBoxContainer/MarginContainer/ScrollContainer/ShipButtons")
+button_size = Vector2(500, 500)
 
 [node name="PanelContainer" parent="UI/VBoxContainer/HBoxContainer/FleetContainer/VBoxContainer" parent_id_path=PackedInt32Array(1731459081, 104537190) index="0" unique_id=1414898925]
 custom_minimum_size = Vector2(0, 92)
@@ -265,7 +264,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_cg3po")
 theme_override_styles/hover = SubResource("StyleBoxFlat_cg3po")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_cg3po")
 theme_override_constants/arrow_margin = 10
-theme_override_icons/arrow = ExtResource("9_q8dch")
 selected = 0
 item_count = 4
 popup/item_0/text = "16x16 Grid"

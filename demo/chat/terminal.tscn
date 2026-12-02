@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bd5sm7jkojglg"]
 
-[ext_resource type="Theme" uid="uid://dd70c0klgj1qh" path="res://design/popups/popup_menu.tres" id="1_osw5p"]
+[ext_resource type="Theme" uid="uid://dd70c0klgj1qh" path="res://main/popup_menu.tres" id="1_osw5p"]
 [ext_resource type="Script" uid="uid://dgia5glc0igrd" path="res://chat/terminal.gd" id="2_sd0vt"]
 [ext_resource type="PackedScene" uid="uid://b2kacfltjuvi0" path="res://chat/chat_box.tscn" id="3_rke4j"]
 

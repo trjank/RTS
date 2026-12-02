@@ -21,7 +21,12 @@ static func get_save_slot_metadata(slot: int) -> Dictionary:
 func _ready() -> void:
 	super()
 	#
+	me = add_player(Account.me.name, Account.me.color, Account.me.icon)
 	map = Map.from_json(MAP_PRESET_PATH)
+
+func bind_commands() -> void:
+	super()
+	#
 	chat_log.command_parser.add_command("save", save_files_and_print, {} )
 	chat_log.command_parser.add_command("pwd", pwd, {} )
 

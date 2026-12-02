@@ -1,0 +1,43 @@
+[gd_resource type="Theme" format=3 uid="uid://dd3c7wxec61ya"]
+
+[ext_resource type="Texture2D" uid="uid://ch5e75wsi4kws" path="res://icons/back_arrow.png" id="1_3k2ex"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3k2ex"]
+content_margin_left = 20.0
+content_margin_top = 15.0
+content_margin_right = 20.0
+content_margin_bottom = 15.0
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_thd7f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ijnce"]
+content_margin_left = 20.0
+content_margin_top = 15.0
+content_margin_right = 20.0
+content_margin_bottom = 15.0
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o10ye"]
+content_margin_left = 20.0
+content_margin_top = 15.0
+content_margin_right = 20.0
+content_margin_bottom = 15.0
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jeiye"]
+content_margin_left = 20.0
+content_margin_top = 15.0
+content_margin_right = 20.0
+content_margin_bottom = 15.0
+bg_color = Color(1, 1, 1, 0)
+
+[resource]
+Button/constants/h_separation = 15
+Button/constants/icon_max_width = 32
+Button/icons/icon = ExtResource("1_3k2ex")
+Button/styles/disabled = SubResource("StyleBoxFlat_3k2ex")
+Button/styles/focus = SubResource("StyleBoxEmpty_thd7f")
+Button/styles/hover = SubResource("StyleBoxFlat_ijnce")
+Button/styles/normal = SubResource("StyleBoxFlat_o10ye")
+Button/styles/pressed = SubResource("StyleBoxFlat_jeiye")

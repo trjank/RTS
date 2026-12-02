@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b4jhjs6yiaehh" path="res://main_menu/settings_submenu/settings_submenu.gd" id="1_evcc7"]
 [ext_resource type="Texture2D" uid="uid://ch5e75wsi4kws" path="res://icons/back_arrow.png" id="1_quw4y"]
-[ext_resource type="StyleBox" uid="uid://7wpi6e0kyjg7" path="res://main_menu/back_button_normal.tres" id="2_qr2ik"]
+[ext_resource type="Theme" uid="uid://dd3c7wxec61ya" path="res://main_menu/back_button.tres" id="2_mc86k"]
 [ext_resource type="Texture2D" uid="uid://4wyb3hdvbquj" path="res://icons/reset.png" id="6_81w0t"]
 [ext_resource type="Texture2D" uid="uid://c41xcs1wgdu0q" path="res://icons/copy_32x32.png" id="6_yccn8"]
 [ext_resource type="Script" uid="uid://dqcbuij041ygo" path="res://main_menu/settings_submenu/keybind_grid_container.gd" id="8_mc86k"]
@@ -78,11 +78,9 @@ metadata/_tab_index = 2
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_default_cursor_shape = 2
+theme = ExtResource("2_mc86k")
 theme_override_constants/h_separation = 15
 theme_override_constants/icon_max_width = 32
-theme_override_styles/normal = ExtResource("2_qr2ik")
-theme_override_styles/pressed = ExtResource("2_qr2ik")
-theme_override_styles/hover = ExtResource("2_qr2ik")
 text = "Back"
 icon = ExtResource("1_quw4y")
 alignment = 0

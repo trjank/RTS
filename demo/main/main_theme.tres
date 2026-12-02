@@ -1,7 +1,14 @@
 [gd_resource type="Theme" format=3 uid="uid://cal7gtgcxq77i"]
 
+[ext_resource type="Texture2D" uid="uid://brul83rbj8e04" path="res://icons/checkbox_checked_32x32.png" id="1_1eoqb"]
 [ext_resource type="Texture2D" uid="uid://c5a8ujhihnlpy" path="res://icons/slider_grabber.png" id="1_hlxam"]
 [ext_resource type="FontFile" uid="uid://c1vaivixat7v" path="res://main/chakra_petch_regular.ttf" id="1_tjw37"]
+[ext_resource type="Texture2D" uid="uid://chfn1i7mkjn7d" path="res://icons/arrowhead_down_16x16.png" id="2_1lc2m"]
+[ext_resource type="Texture2D" uid="uid://dpl0cj723qjij" path="res://icons/radio_checked_32x32.png" id="2_p3yeh"]
+[ext_resource type="Texture2D" uid="uid://cgiexxgal1hje" path="res://icons/arrowhead_up_16x16.png" id="3_h0p76"]
+[ext_resource type="Texture2D" uid="uid://mcglti4oyvwe" path="res://icons/radio_unchecked_32x32.png" id="4_aul4i"]
+[ext_resource type="Texture2D" uid="uid://dneplb42ygx1f" path="res://icons/checkbox_unchecked_32x32.png" id="5_aul4i"]
+[ext_resource type="Texture2D" uid="uid://cx2qgqj417mv1" path="res://icons/radio_unchecked_disabled_32x32.png" id="5_p3yeh"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_hlxam"]
 color = Color(1, 1, 1, 1)
@@ -52,6 +59,14 @@ border_color = Color(1, 1, 1, 1)
 [resource]
 default_font = ExtResource("1_tjw37")
 default_font_size = 30
+CheckBox/icons/checked = ExtResource("1_1eoqb")
+CheckBox/icons/checked_disabled = ExtResource("1_1eoqb")
+CheckBox/icons/radio_checked = ExtResource("2_p3yeh")
+CheckBox/icons/radio_checked_disabled = ExtResource("2_p3yeh")
+CheckBox/icons/radio_unchecked = ExtResource("4_aul4i")
+CheckBox/icons/radio_unchecked_disabled = ExtResource("5_p3yeh")
+CheckBox/icons/unchecked = ExtResource("5_aul4i")
+CheckBox/icons/unchecked_disabled = ExtResource("5_aul4i")
 HSeparator/constants/separation = 5
 HSeparator/styles/separator = SubResource("StyleBoxLine_hlxam")
 HSlider/icons/grabber = ExtResource("1_hlxam")
@@ -66,3 +81,12 @@ LineEdit/constants/outline_size = 2
 LineEdit/styles/focus = SubResource("StyleBoxFlat_0ea4y")
 LineEdit/styles/normal = SubResource("StyleBoxFlat_hlxam")
 LineEdit/styles/read_only = SubResource("StyleBoxFlat_p2r8c")
+OptionButton/icons/arrow = ExtResource("2_1lc2m")
+SpinBox/icons/down = ExtResource("2_1lc2m")
+SpinBox/icons/down_disabled = ExtResource("2_1lc2m")
+SpinBox/icons/down_hover = ExtResource("2_1lc2m")
+SpinBox/icons/down_pressed = ExtResource("2_1lc2m")
+SpinBox/icons/up = ExtResource("3_h0p76")
+SpinBox/icons/up_disabled = ExtResource("3_h0p76")
+SpinBox/icons/up_hover = ExtResource("3_h0p76")
+SpinBox/icons/up_pressed = ExtResource("3_h0p76")

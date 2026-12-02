@@ -3,10 +3,8 @@
 [ext_resource type="Script" uid="uid://76pjt8trd8dg" path="res://main_menu/main_menu.gd" id="1_6tl50"]
 [ext_resource type="PackedScene" uid="uid://clxf0rnk677i8" path="res://battle/battle.tscn" id="1_512ns"]
 [ext_resource type="Theme" uid="uid://cal7gtgcxq77i" path="res://main/main_theme.tres" id="2_nhs7o"]
-[ext_resource type="StyleBox" uid="uid://b7i5b8v0uud2o" path="res://main_menu/main_menu_button.tres" id="3_sl4gw"]
-[ext_resource type="StyleBox" uid="uid://versdykqupxc" path="res://main_menu/main_menu_button_pressed.tres" id="4_a3n4j"]
 [ext_resource type="Texture2D" uid="uid://by2clum4xu507" path="res://icons/hexagons.png" id="4_t6bnd"]
-[ext_resource type="StyleBox" uid="uid://b3jy7248xbd3j" path="res://main_menu/main_menu_button_hover.tres" id="5_0w23u"]
+[ext_resource type="Theme" uid="uid://d1dd5fanpg2p" path="res://main_menu/main_menu_button.tres" id="5_g1omr"]
 [ext_resource type="Texture2D" uid="uid://b5hk5q7wb138j" path="res://icons/tab_armor.png" id="8_6at21"]
 [ext_resource type="Texture2D" uid="uid://d1n2lc651kf1t" path="res://icons/cog.png" id="8_ia84y"]
 [ext_resource type="Texture2D" uid="uid://cx7lh1wwowlht" path="res://icons/menu.png" id="9_og6xe"]
@@ -130,55 +128,38 @@ vertical_alignment = 1
 
 [node name="SingleplayerButton" type="Button" parent="UI/Options/TabContainer/Buttons" index="3" unique_id=1211559403]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = ExtResource("3_sl4gw")
-theme_override_styles/pressed = ExtResource("4_a3n4j")
-theme_override_styles/hover = ExtResource("5_0w23u")
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_g1omr")
 text = "Singleplayer"
 alignment = 0
 
 [node name="MultiplayerButton" type="Button" parent="UI/Options/TabContainer/Buttons" index="4" unique_id=761066494]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = ExtResource("3_sl4gw")
-theme_override_styles/pressed = ExtResource("4_a3n4j")
-theme_override_styles/hover = ExtResource("5_0w23u")
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_g1omr")
 text = "Multiplayer"
 alignment = 0
 
 [node name="DesignButton" type="Button" parent="UI/Options/TabContainer/Buttons" index="5" unique_id=1550894854]
 layout_mode = 2
-theme_override_constants/h_separation = 15
-theme_override_constants/icon_max_width = 40
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = ExtResource("3_sl4gw")
-theme_override_styles/pressed = ExtResource("4_a3n4j")
-theme_override_styles/hover = ExtResource("5_0w23u")
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_g1omr")
 text = "Design"
 icon = ExtResource("8_6at21")
 alignment = 0
 
 [node name="FleetsButton" type="Button" parent="UI/Options/TabContainer/Buttons" index="6" unique_id=1616834245]
 layout_mode = 2
-theme_override_constants/h_separation = 14
-theme_override_constants/icon_max_width = 40
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = ExtResource("3_sl4gw")
-theme_override_styles/pressed = ExtResource("4_a3n4j")
-theme_override_styles/hover = ExtResource("5_0w23u")
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_g1omr")
 text = "Fleets"
 icon = ExtResource("9_og6xe")
 alignment = 0
 
 [node name="SettingsButton" type="Button" parent="UI/Options/TabContainer/Buttons" index="7" unique_id=2056157713]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
-theme_override_constants/h_separation = 15
-theme_override_constants/icon_max_width = 40
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = ExtResource("3_sl4gw")
-theme_override_styles/pressed = ExtResource("4_a3n4j")
-theme_override_styles/hover = ExtResource("5_0w23u")
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_g1omr")
 text = "Settings
 "
 icon = ExtResource("8_ia84y")

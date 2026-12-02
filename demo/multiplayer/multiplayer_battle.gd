@@ -66,8 +66,8 @@ func can_ip_connect(ip: String) -> bool:
 func get_port() -> int:
 	return get_peer().host.get_local_port()
 
-func get_ip(peer_id := SERVER_PEER_ID) -> String:
-	return get_peer().get_peer(peer_id).get_remote_address()
+func get_ip() -> String:
+	return "" if multiplayer.is_server() else get_peer().get_peer(SERVER_PEER_ID).get_remote_address()
 
 func get_whitelist_path() -> String:
 	return folder_path.path_join("whitelist.txt")
@@ -97,11 +97,11 @@ func set_me(new_me: Player) -> bool:
 	return super(new_me as MultiplayerPlayer)
 
 func set_authorization(new_authorization: Authorization) -> void:
-	authorization = new_authorization
 	if not multiplayer.is_server():
 		return
 	for player in _players:
 		_remove_unauthorized_player(_players[player] )
+	authorization = new_authorization
 	serverwide_broadcast("Server is now %s only" % Authorization.find_key(authorization) )
 
 func save_whitelist(path := get_whitelist_path() ) -> bool:
@@ -291,7 +291,7 @@ func _request_update_account(player_id: int, new_display_name: String, new_color
 		return # User is masquerading as another player
 	_update_account.rpc(player_id, new_display_name, new_color, new_icon)
 
-func update_account() -> void:
+func update_account_serverwide() -> void:
 	if me == null or not can_update_account():
 		return # This is just a client-side check, also need a server-side check
 	if multiplayer.is_server():
@@ -299,7 +299,7 @@ func update_account() -> void:
 	_request_update_account.rpc_id(SERVER_PEER_ID, me.id, Account.me.name, Account.me.color, Account.me.icon)
 
 func join_server(address: String, port := DEFAULT_PORT) -> NetworkError:
-	if get_peer() != null and get_peer().get_connection_status() != MultiplayerPeer.CONNECTION_DISCONNECTED and address == get_ip(SERVER_PEER_ID):
+	if get_peer() != null and get_peer().get_connection_status() != MultiplayerPeer.CONNECTION_DISCONNECTED and address == get_ip():
 		return NetworkError.ALREADY_CONNECTED
 	leave_server()
 	var peer := ENetMultiplayerPeer.new()
@@ -342,7 +342,6 @@ func leave_server() -> void:
 func stop_server() -> void:
 	if not multiplayer.is_server():
 		return
-	serverwide_broadcast("Shutting down server...")
 	clear_players()
 	clear_teams()
 	get_peer().close()

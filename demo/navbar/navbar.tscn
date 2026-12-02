@@ -1,11 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://bfjh4qh7fjvbt"]
+[gd_scene format=3 uid="uid://bfjh4qh7fjvbt"]
 
 [ext_resource type="Theme" uid="uid://cal7gtgcxq77i" path="res://main/main_theme.tres" id="1_cnwya"]
 [ext_resource type="Script" uid="uid://cjge4l7tp8ps8" path="res://navbar/navbar.gd" id="1_rsvkd"]
-[ext_resource type="StyleBox" uid="uid://cggb6w05ajg1p" path="res://navbar/navigator_button.tres" id="2_70ivd"]
 [ext_resource type="Material" uid="uid://bpeukeun10hch" path="res://main/blur_material.tres" id="3_e86oi"]
-[ext_resource type="StyleBox" uid="uid://b15nr3mlkf18e" path="res://navbar/navigator_button_hover.tres" id="3_eayf2"]
 [ext_resource type="Texture2D" uid="uid://cx7lh1wwowlht" path="res://icons/menu.png" id="4_e86oi"]
+[ext_resource type="Theme" uid="uid://v5tdijhcvemr" path="res://navbar/navigator_button.tres" id="5_0jq38"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e86oi"]
 bg_color = Color(1, 1, 1, 0)
@@ -17,7 +16,7 @@ content_margin_right = 25.0
 content_margin_bottom = 15.0
 bg_color = Color(0, 0, 0, 0)
 
-[node name="Nagivator" type="PanelContainer"]
+[node name="Nagivator" type="PanelContainer" unique_id=466295283]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 94.0
@@ -26,18 +25,18 @@ theme = ExtResource("1_cnwya")
 theme_override_styles/panel = SubResource("StyleBoxFlat_e86oi")
 script = ExtResource("1_rsvkd")
 
-[node name="Blur" type="ColorRect" parent="."]
+[node name="Blur" type="ColorRect" parent="." unique_id=613019789]
 modulate = Color(1, 1, 1, 0.019607844)
 material = ExtResource("3_e86oi")
 layout_mode = 2
 
-[node name="HFlowContainer" type="HFlowContainer" parent="."]
+[node name="HFlowContainer" type="HFlowContainer" parent="." unique_id=541807438]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 
-[node name="MenuButton" type="Button" parent="HFlowContainer"]
+[node name="MenuButton" type="Button" parent="HFlowContainer" unique_id=295164723]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
@@ -53,49 +52,31 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_jeq1j")
 text = "Menu"
 icon = ExtResource("4_e86oi")
 
-[node name="CenterContainer" type="CenterContainer" parent="HFlowContainer"]
+[node name="CenterContainer" type="CenterContainer" parent="HFlowContainer" unique_id=1650693855]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="DesignButton" type="Button" parent="HFlowContainer"]
+[node name="DesignButton" type="Button" parent="HFlowContainer" unique_id=1572722194]
 custom_minimum_size = Vector2(0, 95)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = ExtResource("2_70ivd")
-theme_override_styles/pressed = ExtResource("3_eayf2")
-theme_override_styles/hover = ExtResource("3_eayf2")
-theme_override_styles/focus = ExtResource("3_eayf2")
+theme = ExtResource("5_0jq38")
 text = "Design"
 
-[node name="ShipsButton" type="Button" parent="HFlowContainer"]
+[node name="ShipsButton" type="Button" parent="HFlowContainer" unique_id=1820190876]
 custom_minimum_size = Vector2(0, 95)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = ExtResource("2_70ivd")
-theme_override_styles/pressed = ExtResource("3_eayf2")
-theme_override_styles/hover = ExtResource("3_eayf2")
-theme_override_styles/focus = ExtResource("3_eayf2")
+theme = ExtResource("5_0jq38")
 text = "Ships
 "
 
-[node name="BattleButton" type="Button" parent="HFlowContainer"]
+[node name="BattleButton" type="Button" parent="HFlowContainer" unique_id=1743767778]
 custom_minimum_size = Vector2(0, 95)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_constants/outline_size = 1
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = ExtResource("2_70ivd")
-theme_override_styles/pressed = ExtResource("3_eayf2")
-theme_override_styles/hover = ExtResource("3_eayf2")
-theme_override_styles/focus = ExtResource("3_eayf2")
+theme = ExtResource("5_0jq38")
 text = "Battle"
 
 [connection signal="pressed" from="HFlowContainer/MenuButton" to="." method="_on_menu_button_pressed"]

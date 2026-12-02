@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8wyxeexjad36"
-path="res://.godot/imported/arrowhead_down.png-d58e8580faf4607ee7e257ea1097341e.ctex"
+uid="uid://dsaiq3y75sqfe"
+path="res://.godot/imported/radio_checked_16x16.png-358480191e39cb05a7abc9abfaa88aee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://icons/arrowhead_down.png"
-dest_files=["res://.godot/imported/arrowhead_down.png-d58e8580faf4607ee7e257ea1097341e.ctex"]
+source_file="res://icons/radio_checked_16x16.png"
+dest_files=["res://.godot/imported/radio_checked_16x16.png-358480191e39cb05a7abc9abfaa88aee.ctex"]
 
 [params]
 

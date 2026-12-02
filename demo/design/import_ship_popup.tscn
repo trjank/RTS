@@ -1,6 +1,6 @@
-[gd_scene load_steps=8 format=3 uid="uid://g4tamy5fjdty"]
+[gd_scene format=3 uid="uid://g4tamy5fjdty"]
 
-[ext_resource type="Theme" uid="uid://dd70c0klgj1qh" path="res://design/popups/popup_menu.tres" id="1_hkdr2"]
+[ext_resource type="Theme" uid="uid://dd70c0klgj1qh" path="res://main/popup_menu.tres" id="1_hkdr2"]
 [ext_resource type="Script" uid="uid://i8oo2uykxccu" path="res://design/import_ship_popup.gd" id="2_dkstq"]
 [ext_resource type="Texture2D" uid="uid://dxepsqmp7nfuv" path="res://icons/warning.png" id="2_o38yd"]
 

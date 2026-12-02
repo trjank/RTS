@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jbvwfgsvkskq"
-path="res://.godot/imported/checkbox_on.png-c3f2744104f9a8617952c05210b15545.ctex"
+uid="uid://cgiexxgal1hje"
+path="res://.godot/imported/arrowhead_up_16x16.png-52ef9de5879f1e021d9ad25bee51528e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://icons/checkbox_on.png"
-dest_files=["res://.godot/imported/checkbox_on.png-c3f2744104f9a8617952c05210b15545.ctex"]
+source_file="res://icons/arrowhead_up_16x16.png"
+dest_files=["res://.godot/imported/arrowhead_up_16x16.png-52ef9de5879f1e021d9ad25bee51528e.ctex"]
 
 [params]
 

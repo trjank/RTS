@@ -1,4 +1,4 @@
-[gd_resource type="StyleBoxTexture" format=3 uid="uid://b7i5b8v0uud2o"]
+[gd_resource type="Theme" format=3 uid="uid://d1dd5fanpg2p"]
 
 [sub_resource type="Gradient" id="Gradient_t6bnd"]
 offsets = PackedFloat32Array(0, 0.010416667, 0.013020833, 1)
@@ -8,9 +8,53 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 0.5, 0.39166665, 1, 0.60833
 gradient = SubResource("Gradient_t6bnd")
 width = 512
 
-[resource]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rp78j"]
 content_margin_left = 25.0
 content_margin_top = 15.0
 content_margin_right = 25.0
 content_margin_bottom = 15.0
 texture = SubResource("GradientTexture2D_ia84y")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rp78j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v8a5w"]
+content_margin_left = 30.0
+content_margin_top = 20.0
+content_margin_right = 50.0
+content_margin_bottom = 20.0
+bg_color = Color(0, 0.5019608, 0.39215687, 1)
+border_width_left = 10
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_880ie"]
+content_margin_left = 25.0
+content_margin_top = 15.0
+content_margin_right = 25.0
+content_margin_bottom = 15.0
+texture = SubResource("GradientTexture2D_ia84y")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uf0xs"]
+content_margin_left = 50.0
+content_margin_top = 20.0
+content_margin_right = 50.0
+content_margin_bottom = 20.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 7
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+
+[resource]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(1, 1, 1, 1)
+Button/constants/h_separation = 15
+Button/constants/icon_max_width = 40
+Button/constants/outline_size = 1
+Button/font_sizes/font_size = 32
+Button/styles/disabled = SubResource("StyleBoxTexture_rp78j")
+Button/styles/focus = SubResource("StyleBoxEmpty_rp78j")
+Button/styles/hover = SubResource("StyleBoxFlat_v8a5w")
+Button/styles/normal = SubResource("StyleBoxTexture_880ie")
+Button/styles/pressed = SubResource("StyleBoxFlat_uf0xs")

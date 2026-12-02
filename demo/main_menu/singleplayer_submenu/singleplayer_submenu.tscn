@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbivnjor0oin5" path="res://main_menu/singleplayer_submenu/singleplayer_submenu.gd" id="1_tjaei"]
 [ext_resource type="Texture2D" uid="uid://ch5e75wsi4kws" path="res://icons/back_arrow.png" id="1_x73db"]
-[ext_resource type="StyleBox" uid="uid://7wpi6e0kyjg7" path="res://main_menu/back_button_normal.tres" id="2_12502"]
+[ext_resource type="Theme" uid="uid://dd3c7wxec61ya" path="res://main_menu/back_button.tres" id="2_6yq8i"]
 [ext_resource type="PackedScene" uid="uid://dkcs4q50d0xwa" path="res://battle/battle_settings.tscn" id="5_6yq8i"]
 [ext_resource type="PackedScene" uid="uid://dr4y0i4ikrvlg" path="res://battle/team/team_settings.tscn" id="5_xf2ag"]
 
@@ -30,11 +30,8 @@ metadata/_tab_index = 1
 [node name="BackButton" type="Button" parent="VBoxContainer" unique_id=1039624104]
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_constants/h_separation = 15
-theme_override_constants/icon_max_width = 32
-theme_override_styles/normal = ExtResource("2_12502")
-theme_override_styles/pressed = ExtResource("2_12502")
-theme_override_styles/hover = ExtResource("2_12502")
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_6yq8i")
 text = "Back"
 icon = ExtResource("1_x73db")
 alignment = 0

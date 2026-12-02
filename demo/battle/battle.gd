@@ -474,7 +474,7 @@ func stop() -> bool:
 	return true
 
 func update_account() -> void:
-	if not can_update_account() or me == null:
+	if me == null or not can_update_account():
 		return
 	me.display_name = Account.me.name
 	me.clan = Account.me.clan

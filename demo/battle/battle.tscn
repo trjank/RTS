@@ -8,18 +8,16 @@
 [ext_resource type="PackedScene" uid="uid://or06g4kohoyo" path="res://main/mouse_selection.tscn" id="3_70s20"]
 [ext_resource type="Texture2D" uid="uid://cd8t3je15dn86" path="res://icons/stats_cost.png" id="3_hvjow"]
 [ext_resource type="Texture2D" uid="uid://cx7lh1wwowlht" path="res://icons/menu.png" id="3_iorop"]
-[ext_resource type="StyleBox" uid="uid://qbg2x0y2va1d" path="res://battle/button_normal.tres" id="3_rxlun"]
 [ext_resource type="PackedScene" uid="uid://dt4dy48fd0mvk" path="res://battle/resource_counter.tscn" id="3_sf8fp"]
 [ext_resource type="Script" uid="uid://bwysy4g5mfiae" path="res://battle/formation_indicator.gd" id="4_7fucf"]
 [ext_resource type="Texture2D" uid="uid://5vle78fcfii8" path="res://icons/tab_energy.png" id="4_qybyd"]
-[ext_resource type="StyleBox" uid="uid://cpus28fjbdw4d" path="res://battle/button_pressed.tres" id="4_rxlun"]
-[ext_resource type="StyleBox" uid="uid://dpnhdvo8bfxyx" path="res://battle/button_hover.tres" id="5_vlrs1"]
 [ext_resource type="Texture2D" uid="uid://b5riwlxwyb5kj" path="res://icons/count.png" id="7_a56dj"]
 [ext_resource type="Script" uid="uid://dwken4rn36b3k" path="res://battle/selection_info.gd" id="7_dxsh4"]
 [ext_resource type="Texture2D" uid="uid://b03aq4iweiskw" path="res://icons/stats_hp.png" id="7_rgsk0"]
 [ext_resource type="Texture2D" uid="uid://qlxu2t5byr2w" path="res://icons/stats_shield.png" id="8_tkkqt"]
 [ext_resource type="Texture2D" uid="uid://dxepsqmp7nfuv" path="res://icons/warning.png" id="12_220ih"]
 [ext_resource type="Script" uid="uid://bik86tpi3rs78" path="res://battle/friendly_fire_indicator.gd" id="12_ju8jl"]
+[ext_resource type="Theme" uid="uid://dvohqp43tbtev" path="res://battle/navigation_button.tres" id="14_ju8jl"]
 [ext_resource type="PackedScene" uid="uid://ctal01hmjjewl" path="res://explosion/explosions.tscn" id="20_sf8fp"]
 [ext_resource type="PackedScene" uid="uid://k55tf3pcr005" path="res://shockwave/shockwaves.tscn" id="21_ihybe"]
 
@@ -107,8 +105,8 @@ size_flags_horizontal = 3
 
 [node name="ChatBox" parent="UI/HSplitContainer" unique_id=603022892 node_paths=PackedStringArray("battle") instance=ExtResource("2_ihybe")]
 layout_mode = 2
-collapsed = true
 battle = NodePath("../../..")
+collapsed = true
 
 [node name="FleetContainer" parent="UI" unique_id=240012632 instance=ExtResource("2_4mnim")]
 custom_minimum_size = Vector2(399, 0)
@@ -298,21 +296,15 @@ theme_override_constants/separation = 15
 
 [node name="DesignButton" type="Button" parent="UI/HBoxContainer" unique_id=196872442]
 layout_mode = 2
-theme_override_constants/h_separation = 15
-theme_override_constants/icon_max_width = 32
-theme_override_styles/normal = ExtResource("3_rxlun")
-theme_override_styles/pressed = ExtResource("4_rxlun")
-theme_override_styles/hover = ExtResource("5_vlrs1")
+mouse_default_cursor_shape = 2
+theme = ExtResource("14_ju8jl")
 text = "Design"
 icon = ExtResource("2_wu24d")
 
 [node name="MenuButton" type="Button" parent="UI/HBoxContainer" unique_id=2083421671]
 layout_mode = 2
-theme_override_constants/h_separation = 15
-theme_override_constants/icon_max_width = 32
-theme_override_styles/normal = ExtResource("3_rxlun")
-theme_override_styles/pressed = ExtResource("4_rxlun")
-theme_override_styles/hover = ExtResource("5_vlrs1")
+mouse_default_cursor_shape = 2
+theme = ExtResource("14_ju8jl")
 text = "Menu
 "
 icon = ExtResource("3_iorop")
