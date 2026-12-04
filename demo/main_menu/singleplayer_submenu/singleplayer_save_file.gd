@@ -3,6 +3,9 @@ class_name SingleplayerSaveFile extends HBoxContainer
 signal request_load
 signal request_save
 
+# If empty, bring to create battle menu
+# If nonempty, jump into battle and load it
+
 static func create() -> SingleplayerSaveFile:
 	return preload("res://main_menu/singleplayer_submenu/singleplayer_save_file.tscn").instantiate()
 

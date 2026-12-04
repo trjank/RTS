@@ -24,6 +24,7 @@ bg_color = Color(0, 0, 0, 0)
 custom_minimum_size = Vector2(300, 300)
 offset_right = 200.0
 offset_bottom = 10.0
+focus_mode = 0
 theme_override_constants/icon_max_width = 300
 theme_override_styles/normal = SubResource("StyleBoxFlat_xomhk")
 theme_override_styles/hover = SubResource("StyleBoxFlat_xomhk")

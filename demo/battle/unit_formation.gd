@@ -27,9 +27,8 @@ const MOUSE_CURSORS: Dictionary[Action, Texture2D] = {
 const MOUSE_CURSOR_CENTER := Vector2(16.0, 16.0)
 const MAX_SELECTION_DISTANCE := 100.0
 const MAX_CLEANUP_ITERATIONS := 10
-
-const _UNSTABLE_CURVE_LENGTH := 0.3
-const _NO_DIV_ZERO := 0.001
+const UNSTABLE_CURVE_LENGTH := 0.3
+const NO_DIVIDE_ZERO := 0.001
 
 @export var mouse_selection: MouseSelection
 @export var multimesh_instance: MultiMeshInstance3D
@@ -65,7 +64,7 @@ func set_action(new_action: Action) -> void:
 	Input.set_custom_mouse_cursor(MOUSE_CURSORS[action], Input.CURSOR_ARROW, MOUSE_CURSOR_CENTER)
 
 func set_formation(new_formation: Formation) -> void:
-	# NOTE: This prevents bad integer casts from causing errors
+	# This prevents bad integer casts from causing errors
 	formation = maxi(new_formation, Formation.LINE) as Formation
 	formation_changed.emit(formation)
 
@@ -129,14 +128,20 @@ func begin_curve(start: Vector3) -> void:
 	_curve_length = 0.0
 	_curve_points.resize(int(formation) )
 	_curve_points.fill(start)
-	#
 	multimesh_instance.multimesh.instance_count = _targets.size()
 	multimesh_instance.multimesh.visible_instance_count = -1
-	var start_transform := Transform3D(Basis.IDENTITY, start)
 	#
 	for i in _targets.size():
-		_targets[i] = Target.new(start)
-		multimesh_instance.multimesh.set_instance_transform(i, start_transform)
+		_create_target(i, start)
+	assert(start.is_finite() )
+
+func _create_target(i: int, at: Vector3) -> void:
+	_targets[i] = Target.new(at)
+	multimesh_instance.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, at) )
+
+func _move_target(i: int, to: Vector3) -> void:
+	_targets[i].global_position = to
+	multimesh_instance.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, to) )
 
 func _interpolate_curve(index: float) -> Vector3:
 	var i := int(floor(clampf(index, 0.0, _curve_points.size() - 2) ) )
@@ -148,45 +153,49 @@ func move_curve(new_endpoint: Vector3) -> void:
 	var old_length := _curve_length
 	_curve_length += _curve_points[-1].distance_to(new_endpoint)
 	_curve_points[-1] = new_endpoint
-	#
-	if _curve_length <= _UNSTABLE_CURVE_LENGTH:
+	if _curve_length <= UNSTABLE_CURVE_LENGTH:
 		return
 	var length_ratio := _curve_length / old_length
-	var targets_step := (_curve_points.size() - 1) / (_targets.size() - 1 + _NO_DIV_ZERO)
-	#
+	var targets_step := (_curve_points.size() - 1) / (_targets.size() - 1 + NO_DIVIDE_ZERO)
+	# Slide each point along the curve and try to keep them equidistant
 	for i in range(1, _curve_points.size() - 1):
 		_curve_points[i] = _interpolate_curve(i * length_ratio)
 	for i in _targets.size():
-		_targets[i].global_position = _interpolate_curve(i * targets_step)
-		multimesh_instance.multimesh.set_instance_transform(i, Transform3D(Basis.IDENTITY, _targets[i].global_position) )
+		_move_target(i, _interpolate_curve(i * targets_step) )
+	assert(new_endpoint.is_finite() )
 
 func end_curve() -> void:
-	_center_units = calculate_center(_units, _center_calculation_units)
-	_center_targets = calculate_center(_targets, _center_calculation_targets)
+	_calculate_center_units()
+	_calculate_center_targets()
 	_sort_axis = _center_targets - _center_units
 	multimesh_instance.multimesh.visible_instance_count = 0
-	# Sort to get a decent low-intersection solution, and then iteratively improve on it
+	# Sort to get a decent low-intersection solution
 	_units.sort_custom(_axis_sorter_units)
 	_targets.sort_custom(_axis_sorter_targets)
+	# Iteratively improve the solution
 	cleanup_path_intersections()
 
-func calculate_center(objects: Array, calculation: Callable) -> Vector3:
-	return objects.reduce(calculation, Vector3.ZERO) / objects.size()
+func _calculate_center_units() -> void:
+	_center_units = _units.reduce(func(sum: Vector3, radar: RadarSignature) -> Vector3:
+		return sum + radar.get_future_global_position(), Vector3.ZERO) / maxi(_units.size(), 1)
+	assert(_center_units.is_finite() )
 
-func _center_calculation_targets(sum: Vector3, unit: Target) -> Vector3:
-	return sum + unit.global_position
+func _calculate_center_targets() -> void:
+	_center_targets = _targets.reduce(func(sum: Vector3, target: Target) -> Vector3:
+		return sum + target.global_position, Vector3.ZERO) / maxi(_targets.size(), 1)
+	assert(_center_targets.is_finite() )
 
-func _center_calculation_units(sum: Vector3, unit: RadarSignature) -> Vector3:
-	return sum + unit.get_future_global_position()
-
+## NOTE: When different paths share endpoints, this will always take MAX_CLEANUP_ITERATIONS
 func cleanup_path_intersections() -> int:
 	var iterations := 0
+	#
 	while iterations < MAX_CLEANUP_ITERATIONS and _try_to_swap():
 		iterations += 1
 	return iterations
 
 func _try_to_swap() -> bool:
 	var swapped := false
+	#
 	for i in _targets.size() - 1:
 		swapped = swapped or _swap_path_endpoints(i, i + 1)
 	return swapped
@@ -216,6 +225,7 @@ func get_nearest_unit(point: Vector3) -> RadarSignature:
 func snap_targets() -> void:
 	for i in _targets.size():
 		_targets[i] = get_nearest_unit(_targets[i].global_position)
+	print("(UnitFormation) %d targets found" % (_targets.size() - _targets.count(null) ) )
 
 func _snap_target_to_nearest_unit(i: int) -> void:
 	_targets[i] = get_nearest_unit(_targets[i].position)
@@ -230,69 +240,83 @@ func _axis_sorter_targets(a: Target, b: Target) -> bool:
 	var b_offset := b.global_position - _center_targets
 	return a_offset.cross(_sort_axis) < b_offset.cross(_sort_axis)
 
+func _end_move() -> void:
+	if action != Action.MOVE:
+		return
+	command_units_to_stop()
+	stop_dragging()
+	command_units_to_move()
+	action = Action.NONE
+
+func _end_queue_move() -> void:
+	if action != Action.QUEUE_MOVE:
+		return
+	stop_dragging()
+	command_units_to_move()
+	action = Action.NONE
+
+func _end_target() -> void:
+	if action != Action.TARGET:
+		return
+	stop_dragging()
+	command_units_to_target()
+	action = Action.NONE
+
+func _end_snap_target() -> void:
+	if action != Action.SNAP_TARGET:
+		return
+	stop_dragging()
+	snap_targets()
+	command_units_to_target()
+	action = Action.NONE
+
 func _on_mouse_selection_selected(bodies: Array[Node3D], _center: Vector3, _span: Vector2) -> void:
 	select_units(bodies.map(Unit.to_radar_signature) )
 
 func _process(_dt: float) -> void:
 	move_curve(mouse_selection.get_mouse_position_3d() )
 
-func _handle_target_input(event: InputEvent) -> void:
-	if action == Action.NONE and event.is_action_pressed("target"):
-		begin_dragging()
-		action = Action.TARGET
-	if action == Action.TARGET and event.is_action_released("target"):
-		stop_dragging()
-		command_units_to_target()
-		action = Action.NONE
-
-func _handle_snap_target_input(event: InputEvent) -> void:
-	if action == Action.NONE and event.is_action_pressed("snap target"):
-		begin_dragging()
-		action = Action.SNAP_TARGET
-	if action == Action.SNAP_TARGET and event.is_action_released("snap target"):
-		stop_dragging()
-		snap_targets()
-		command_units_to_target()
-		action = Action.NONE
-
-func _handle_move_input(event: InputEvent) -> void:
-	if action == Action.NONE and event.is_action_pressed("move"):
-		begin_dragging()
-		action = Action.MOVE
-	if action == Action.MOVE and event.is_action_released("move"):
-		command_units_to_stop()
-		stop_dragging()
-		command_units_to_move()
-		action = Action.NONE
-
-func _handle_queue_move_input(event: InputEvent) -> void:
-	if action == Action.NONE and event.is_action_pressed("queue move"):
-		begin_dragging()
-		action = Action.QUEUE_MOVE
-	if action == Action.QUEUE_MOVE and event.is_action_released("queue move"):
-		stop_dragging()
-		command_units_to_move()
-		action = Action.NONE
-
-func _handle_formation_input(event: InputEvent) -> void:
-	if event.is_action_pressed("line formation"):
+func _handle_new_formation_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"line formation"):
 		formation = Formation.LINE
-	elif event.is_action_pressed("v formation"):
+	elif event.is_action_pressed(&"v formation"):
 		formation = Formation.V
-	elif event.is_action_pressed("smooth formation"):
+	elif event.is_action_pressed(&"smooth formation"):
 		formation = Formation.SMOOTH
-	elif event.is_action_pressed("precise formation"):
+	elif event.is_action_pressed(&"precise formation"):
 		formation = Formation.PRECISE
+
+func _handle_new_action_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"move"):
+		action = Action.MOVE
+	elif event.is_action_pressed(&"queue move"):
+		action = Action.QUEUE_MOVE
+	elif event.is_action_pressed(&"target"):
+		action = Action.TARGET
+	elif event.is_action_pressed(&"snap target"):
+		action = Action.SNAP_TARGET
+	if action != Action.NONE:
+		begin_dragging()
+
+func _handle_end_action_input(event: InputEvent) -> void:
+	if event.is_action_released(&"move"):
+		_end_move()
+	elif event.is_action_released(&"queue move"):
+		_end_queue_move()
+	elif event.is_action_released(&"target"):
+		_end_target()
+	elif event.is_action_released(&"snap target"):
+		_end_snap_target()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		return
-	if event.is_action_pressed("lock units"):
+	if event.is_action_pressed(&"lock units"):
 		toggle_units_movement_lock()
-	if event.is_action_released("stop"):
+	if event.is_action_released(&"stop"):
 		command_units_to_stop()
-	_handle_move_input(event)
-	_handle_queue_move_input(event)
-	_handle_target_input(event)
-	_handle_snap_target_input(event)
-	_handle_formation_input(event)
+	if action == Action.NONE:
+		_handle_new_action_input(event)
+	if action != Action.NONE:
+		_handle_end_action_input(event)
+	_handle_new_formation_input(event)

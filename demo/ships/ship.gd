@@ -168,6 +168,8 @@ func deserialize(bytes: PackedByteArray) -> bool:
 	return super(bytes)
 
 func _physics_process(dt: float) -> void:
+	super(dt)
+	#
 	energy += data.energy_per_sec * dt
 
 func _process(_dt: float) -> void:
