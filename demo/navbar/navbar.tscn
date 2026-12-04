@@ -57,6 +57,13 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
+[node name="MapEditorButton" type="Button" parent="HFlowContainer" unique_id=1306009485]
+custom_minimum_size = Vector2(0, 95)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_0jq38")
+text = "Map editor"
+
 [node name="DesignButton" type="Button" parent="HFlowContainer" unique_id=1572722194]
 custom_minimum_size = Vector2(0, 95)
 layout_mode = 2

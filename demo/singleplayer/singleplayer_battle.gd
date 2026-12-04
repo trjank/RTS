@@ -18,6 +18,9 @@ static func get_save_slot_metadata(slot: int) -> Dictionary:
 	var json = JSON.parse_string(text)
 	return json if json is Dictionary else {}
 
+static func get_db_id(slot: int) -> int:
+	return slot + 1
+
 func _ready() -> void:
 	super()
 	#
@@ -35,11 +38,14 @@ func set_save_slot(new_save_slot: int) -> bool:
 		return true
 	save_slot = new_save_slot
 	folder_path = get_save_slot_path(new_save_slot)
+	var id := get_db_id(new_save_slot)
+	open_ship_db(id)
+	open_unit_logic_db(id)
 	save_slot_changed.emit(new_save_slot)
 	return load_files()
 
 func pwd() -> void:
-	broadcast("Save directory: %s" % folder_path)
+	broadcast("Save directory: %s" % ProjectSettings.globalize_path(folder_path) )
 
 func load_files_and_print() -> void:
 	var error_flags := load_files()

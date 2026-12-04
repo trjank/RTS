@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c1fflbd4v0q7g"]
+
+[ext_resource type="Script" uid="uid://dw5k1pvjs5pky" path="res://map/map_button.gd" id="1_bxsq5"]
+[ext_resource type="Texture2D" uid="uid://b2p0vq6rkplpu" path="res://icons/star.png" id="1_k4l12"]
+
+[node name="MapButton" type="Button" unique_id=1776276407]
+offset_right = 153.0
+offset_bottom = 48.0
+text = "name here"
+icon = ExtResource("1_k4l12")
+script = ExtResource("1_bxsq5")
+metadata/_custom_type_script = "uid://dw5k1pvjs5pky"

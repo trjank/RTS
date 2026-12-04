@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://omwpwkw7msku"]
+
+[ext_resource type="Texture2D" uid="uid://xmt7t8to3f6j" path="res://icons/texture_not_found.png" id="1_fdo4r"]
+[ext_resource type="Script" uid="uid://537nmh6f2pr8" path="res://main_menu/settings_submenu/player_icon_button.gd" id="2_0w051"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0w051"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3mioe"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u21ka"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.25, 0.25, 0.25, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3vwlv"]
+
+[node name="PlayerIconButton" type="Button" unique_id=1690354093]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_0w051")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3mioe")
+theme_override_styles/hover = SubResource("StyleBoxFlat_u21ka")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_0w051")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3vwlv")
+toggle_mode = true
+icon = ExtResource("1_fdo4r")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("2_0w051")

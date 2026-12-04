@@ -15,23 +15,24 @@ enum Layer {
 	EVERYTHING = CAMERA | UNITS | SHIPS | PROJECTILES | SCENERY | PARTS
 }
 
-const SHIP_DB_PATH := "user://ship_db.db"
-const UNIT_LOGIC_DB_PATH := "user://unit_logic_db.db"
-const LOAD_LIMIT_SHIPS := 10
-const LOAD_LIMIT_FLEETS := 10
+const LOAD_LIMIT_SHIPS := 100
+const LOAD_LIMIT_FLEETS := 100
 const LOAD_LIMIT_UNIT_LOGIC := 100
 const MIN_VOLUME := 0.0
 const MAX_VOLUME := 100.0
 const DEFAULT_VOLUME := 50.0
 const NUM_SINGLEPLAYER_SAVES := 5
+const DEFAULT_DB_ID := 1
+const DEFAULT_SHIP_DB_PATH := "user://ship_db.db"
+const DEFAULT_UNIT_LOGIC_DB_PATH := "user://unit_logic_db.db"
 # NOTE: You should keep configs local to avoid code injection
 const CONFIG_PATH := "user://settings.cfg"
 
 var main: Main:
 	set = set_main
 var config := ConfigFile.new()
-var ship_db := ShipDatabase.new(0)
-var unit_logic_db := UnitLogicDatabase.new(0)
+var ship_db := ShipDatabase.new(DEFAULT_DB_ID)
+var unit_logic_db := UnitLogicDatabase.new(DEFAULT_DB_ID)
 
 var volume := DEFAULT_VOLUME:
 	set = set_volume
@@ -49,47 +50,53 @@ func set_music_volume(new_music_volume: float) -> void:
 	music_volume = clampf(new_music_volume, MIN_VOLUME, MAX_VOLUME)
 
 func _init() -> void:
+	ship_db.register()
 	config.load(CONFIG_PATH)
-	load_ships()
-	load_fleets()
-	load_unit_logic()
+	load_ship_db()
+	load_unit_logic_db()
 	load_input_map()
-	load_config_data()
+	load_config()
 
-func load_ships() -> void:
-	ship_db.load_file(SHIP_DB_PATH)
+func load_ship_db() -> void:
+	ship_db.load_file(DEFAULT_SHIP_DB_PATH)
 	ship_db.load_ships(LOAD_LIMIT_SHIPS)
+	ship_db.load_fleets(LOAD_LIMIT_FLEETS)
+	print("(Globals) Loaded %d ships and %d fleets" % [ship_db.count_loaded_ships(), ship_db.count_loaded_fleets() ] )
 
-func load_fleets() -> void:
-	var fleets := ship_db.load_fleets(LOAD_LIMIT_FLEETS)
-	var fleet := ship_db.get_fleet(config.get_value("player", "fleet_id", -1) )
-	if fleet != null:
-		Account.me.fleet = fleet
-	elif fleets.is_empty():
-		Account.me.fleet = Fleet.new()
-		ship_db.create_fleet(Account.me.fleet)
-	else:
-		Account.me.fleet = fleets[0]
-	print("(Globals) Loaded %d fleets" % fleets.size() )
-
-func load_unit_logic() -> void:
-	unit_logic_db.load_file(UNIT_LOGIC_DB_PATH)
+func load_unit_logic_db() -> void:
+	unit_logic_db.load_file(DEFAULT_UNIT_LOGIC_DB_PATH)
 	unit_logic_db.load_unit_logic(LOAD_LIMIT_UNIT_LOGIC)
+	print("Globals Loaded %d unit logic" % unit_logic_db.count_loaded_unit_logic() )
 
-func load_config_data() -> void:
+func load_account() -> void:
 	Account.me.name = config.get_value("player", "name", "Unnamed")
 	Account.me.clan = config.get_value("player", "clan", "")
 	Account.me.color = config.get_value("player", "color", Color.WHITE)
+	Account.me.icon = config.get_value("player", "icon", Player.Icon.NONE)
+	Account.me.fleet = Fleet.from_uid(config.get_value("player", "fleet_id", -1) )
+
+func load_settings() -> void:
 	volume = config.get_value("sound", "volume", DEFAULT_VOLUME)
 	music_volume = config.get_value("sound", "music_volume", DEFAULT_VOLUME)
 
-func save_config_data() -> void:
+func load_config() -> void:
+	load_account()
+	load_settings()
+
+func save_account() -> void:
 	config.set_value("player", "name", Account.me.name)
 	config.set_value("player", "clan", Account.me.clan)
 	config.set_value("player", "color", Account.me.color)
-	config.set_value("player", "fleet_id", Account.me.fleet.id if Account.me.fleet != null else -1)
+	config.set_value("player", "icon", Account.me.icon)
+	config.set_value("player", "fleet_id", Account.me.fleet.get_uid() if Account.me.fleet != null else -1)
+
+func save_settings() -> void:
 	config.set_value("sound", "volume", volume)
 	config.set_value("sound", "music_volume", music_volume)
+
+func save_config() -> void:
+	save_account()
+	save_settings()
 
 func _load_input_map_actions(action: StringName, events: Array) -> void:
 	InputMap.action_erase_events(action)
@@ -124,5 +131,5 @@ func _notification(what: int) -> void:
 	if what != NOTIFICATION_WM_CLOSE_REQUEST:
 		return
 	save_input_map()
-	save_config_data()
+	save_config()
 	config.save(CONFIG_PATH)

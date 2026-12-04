@@ -9,7 +9,7 @@ anchor_bottom = 0.0
 offset_bottom = 126.0
 grow_vertical = 1
 size_flags_horizontal = 3
-theme_override_constants/h_separation = 10
+theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 10
 script = ExtResource("2_uev0o")
 content_label = NodePath("Content")
@@ -20,16 +20,19 @@ size_flags_vertical = 0
 
 [node name="AdminLabel" parent="." index="1" unique_id=456453957]
 size_flags_vertical = 0
+text = "  ADMIN"
 
 [node name="HostLabel" parent="." index="2" unique_id=541101790]
 size_flags_vertical = 0
+text = "  HOST"
 
 [node name="ClanLabel" parent="." index="3" unique_id=366013503]
 size_flags_vertical = 0
+text = "  CLAN"
 
 [node name="NameLabel" parent="." index="4" unique_id=1206954439]
 size_flags_vertical = 0
-text = "Name"
+text = "  Name"
 
 [node name="KickButton" parent="." index="5" unique_id=256418064]
 visible = false

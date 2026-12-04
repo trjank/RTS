@@ -5,6 +5,7 @@
 [ext_resource type="Theme" uid="uid://cal7gtgcxq77i" path="res://main/main_theme.tres" id="2_nhs7o"]
 [ext_resource type="Texture2D" uid="uid://by2clum4xu507" path="res://icons/hexagons.png" id="4_t6bnd"]
 [ext_resource type="Theme" uid="uid://d1dd5fanpg2p" path="res://main_menu/main_menu_button.tres" id="5_g1omr"]
+[ext_resource type="StyleBox" uid="uid://c2ppa1jg5ga2v" path="res://main_menu/warning_panel.tres" id="5_mvfl2"]
 [ext_resource type="Texture2D" uid="uid://b5hk5q7wb138j" path="res://icons/tab_armor.png" id="8_6at21"]
 [ext_resource type="Texture2D" uid="uid://d1n2lc651kf1t" path="res://icons/cog.png" id="8_ia84y"]
 [ext_resource type="Texture2D" uid="uid://cx7lh1wwowlht" path="res://icons/menu.png" id="9_og6xe"]
@@ -115,16 +116,15 @@ text = "Build. Kill. Conquer."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Warning" type="Label" parent="UI/Options/TabContainer/Buttons" index="2" unique_id=677411739]
-custom_minimum_size = Vector2(0, 80)
+[node name="PanelContainer" type="PanelContainer" parent="UI/Options/TabContainer/Buttons" index="2" unique_id=1045555245]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.7607843, 0.36078432, 1)
-theme_override_colors/font_outline_color = Color(1, 0.7607843, 0.36078432, 1)
-theme_override_constants/outline_size = 3
-text = "WARNING: This game has intense 
-flashing and flickering lights."
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_styles/panel = ExtResource("5_mvfl2")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI/Options/TabContainer/Buttons/PanelContainer" index="0" unique_id=48477463]
+layout_mode = 2
+bbcode_enabled = true
+text = "[img=32]res://icons/warning.png[/img] WARNING — This game has intense flashing lights."
+fit_content = true
 
 [node name="SingleplayerButton" type="Button" parent="UI/Options/TabContainer/Buttons" index="3" unique_id=1211559403]
 layout_mode = 2

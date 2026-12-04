@@ -72,3 +72,6 @@ func _load_from_dict(dict: Dictionary) -> UnitLogic:
 	unit_logic.db = self
 	_loaded_unit_logic[unit_logic.id] = unit_logic
 	return unit_logic
+
+func _to_string() -> String:
+	return "<UnitLogicDatabase #%d>" % _id

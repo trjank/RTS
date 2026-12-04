@@ -43,6 +43,9 @@ func clear() -> void:
 func delete() -> void:
 	clear()
 
+func count_loaded_unit_logic() -> int:
+	return _loaded_unit_logic.size()
+
 func load_file(path: String) -> bool:
 	push_warning("(UnitLogicManager) load_file on '%s' does nothing" % path)
 	return true
@@ -79,3 +82,6 @@ func delete_unit_logic(unit_logic: UnitLogic) -> bool:
 	unit_logic.id = -1
 	unit_logic_deleted.emit(unit_logic)
 	return true
+
+func _to_string() -> String:
+	return "<UnitLogicManager #%d>" % _id

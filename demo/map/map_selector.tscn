@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d278wouc0w3b2"]
+
+[ext_resource type="Script" uid="uid://3ch7ibicnxpw" path="res://map/map_selector.gd" id="1_2k48m"]
+[ext_resource type="Texture2D" uid="uid://dcuv7ojpu16cm" path="res://icons/file_download.png" id="2_h28nl"]
+
+[node name="MapSelector" type="HFlowContainer" unique_id=1861103372]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2k48m")
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=437166162]
+oversampling_override = 1.0
+title = "Open a File"
+position = Vector2i(0, 36)
+file_mode = 0
+access = 2
+use_native_dialog = true
+deleting_enabled = false
+
+[node name="ImportButton" type="Button" parent="." unique_id=647074400]
+layout_mode = 2
+text = "Import"
+icon = ExtResource("2_h28nl")
+
+[connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]

@@ -45,7 +45,8 @@ const PRESET_SYNTAX: Dictionary[String, Variant.Type] = {
 	"max_energy": TYPE_FLOAT
 }
 
-var subtype: String
+var subtype := ""
+var display_name := ""
 var preset := {}
 var submaps: Array[Map] = []
 

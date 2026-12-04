@@ -3,10 +3,11 @@
 [ext_resource type="Script" uid="uid://b4jhjs6yiaehh" path="res://main_menu/settings_submenu/settings_submenu.gd" id="1_evcc7"]
 [ext_resource type="Texture2D" uid="uid://ch5e75wsi4kws" path="res://icons/back_arrow.png" id="1_quw4y"]
 [ext_resource type="Theme" uid="uid://dd3c7wxec61ya" path="res://main_menu/back_button.tres" id="2_mc86k"]
+[ext_resource type="StyleBox" uid="uid://d4ftg3aik6q0v" path="res://main_menu/error_panel.tres" id="4_mc86k"]
 [ext_resource type="Texture2D" uid="uid://4wyb3hdvbquj" path="res://icons/reset.png" id="6_81w0t"]
 [ext_resource type="Texture2D" uid="uid://c41xcs1wgdu0q" path="res://icons/copy_32x32.png" id="6_yccn8"]
 [ext_resource type="Script" uid="uid://dqcbuij041ygo" path="res://main_menu/settings_submenu/keybind_grid_container.gd" id="8_mc86k"]
-[ext_resource type="Script" uid="uid://co7lgsqf2ydi5" path="res://main_menu/settings_submenu/icon_container.gd" id="9_oqg2v"]
+[ext_resource type="Script" uid="uid://co7lgsqf2ydi5" path="res://main_menu/settings_submenu/player_icon_container.gd" id="9_oqg2v"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yccn8"]
 content_margin_left = 50.0
@@ -15,23 +16,16 @@ content_margin_right = 50.0
 content_margin_bottom = 50.0
 bg_color = Color(0, 0, 0, 0.98039216)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oqg2v"]
-content_margin_left = 20.0
-content_margin_top = 20.0
-content_margin_right = 20.0
-content_margin_bottom = 20.0
-bg_color = Color(1, 0.5, 0.5, 0.39215687)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 0, 0, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_00qj5"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.30588236, 0.2509804, 0.5019608, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_00qj5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dyj5x"]
 content_margin_left = 15.0
@@ -201,7 +195,7 @@ layout_mode = 2
 
 [node name="Disclaimer" type="PanelContainer" parent="VBoxContainer/Account" unique_id=624044270]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_oqg2v")
+theme_override_styles/panel = ExtResource("4_mc86k")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Account/Disclaimer" unique_id=1673762652]
 layout_mode = 2
@@ -241,8 +235,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_00qj5")
 
-[node name="IconContainer" type="TabBar" parent="VBoxContainer/Account/GridContainer/PanelContainer" unique_id=1823942555]
+[node name="PlayerIconContainer" type="HFlowContainer" parent="VBoxContainer/Account/GridContainer/PanelContainer" unique_id=2138075627]
 layout_mode = 2
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 15
 script = ExtResource("9_oqg2v")
 
 [node name="ColorLabel" type="Label" parent="VBoxContainer/Account/GridContainer" unique_id=110699080]
@@ -256,6 +252,7 @@ theme_override_icons/color_copy = ExtResource("6_yccn8")
 edit_alpha = false
 edit_intensity = false
 color_mode = 1
+picker_shape = 2
 can_add_swatches = false
 sampler_visible = false
 color_modes_visible = false
