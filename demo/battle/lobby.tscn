@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://oc5d3yynpjkv"]
+
+[ext_resource type="PackedScene" uid="uid://dusqwho0awokt" path="res://battle/gamemode/gamemode_selector.tscn" id="1_i1ig7"]
+[ext_resource type="Script" uid="uid://d2lne33xtyom1" path="res://battle/lobby.gd" id="1_q5lbn"]
+[ext_resource type="PackedScene" uid="uid://dkcs4q50d0xwa" path="res://battle/battle_settings.tscn" id="2_q5lbn"]
+[ext_resource type="PackedScene" uid="uid://dr4y0i4ikrvlg" path="res://battle/team/team_settings.tscn" id="3_0tkb2"]
+[ext_resource type="PackedScene" uid="uid://b2kacfltjuvi0" path="res://chat/chat_box.tscn" id="4_lqpd0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_220ih"]
+bg_color = Color(0, 0, 0, 0.78431374)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0tkb2"]
+content_margin_left = 25.0
+content_margin_top = 15.0
+content_margin_right = 25.0
+content_margin_bottom = 15.0
+bg_color = Color(0.30588236, 0.2509804, 0.5019608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q5lbn"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 1)
+
+[node name="Lobby" type="PanelContainer" unique_id=1010805967 node_paths=PackedStringArray("battle_settings", "team_settings", "chat_box", "gamemode_selector", "name_label", "start_button")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_220ih")
+script = ExtResource("1_q5lbn")
+battle_settings = NodePath("HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/FoldableContainer/MarginContainer/BattleSettings")
+team_settings = NodePath("HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/TeamSettings")
+chat_box = NodePath("HBoxContainer/ChatBox")
+gamemode_selector = NodePath("HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/GamemodeSelector")
+name_label = NodePath("HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/NameLabel")
+start_button = NodePath("HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/StartGameButton")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1205086187]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer" unique_id=812914033]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/ScrollContainer" unique_id=415227999]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/ScrollContainer/MarginContainer" unique_id=1402966746]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="NameLabel" type="Label" parent="HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=280837974]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.77254903, 0.6117647, 0.8509804, 1)
+theme_override_colors/font_outline_color = Color(0.77254903, 0.6117647, 0.8509804, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 40
+text = "Lobby"
+
+[node name="GamemodeSelector" parent="HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=969829414 instance=ExtResource("1_i1ig7")]
+layout_mode = 2
+
+[node name="StartGameButton" type="Button" parent="HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1692459591]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_0tkb2")
+text = "Start Game"
+
+[node name="FoldableContainer" type="FoldableContainer" parent="HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1341181575]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_styles/title_panel = SubResource("StyleBoxFlat_q5lbn")
+theme_override_styles/title_hover_panel = SubResource("StyleBoxFlat_q5lbn")
+theme_override_styles/title_collapsed_panel = SubResource("StyleBoxFlat_q5lbn")
+theme_override_styles/title_collapsed_hover_panel = SubResource("StyleBoxFlat_q5lbn")
+folded = true
+title = "Settings"
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/FoldableContainer" unique_id=473879837]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="BattleSettings" parent="HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/FoldableContainer/MarginContainer" unique_id=757976961 instance=ExtResource("2_q5lbn")]
+layout_mode = 2
+
+[node name="TeamSettings" parent="HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=340481166 instance=ExtResource("3_0tkb2")]
+custom_minimum_size = Vector2(750, 0)
+layout_mode = 2
+
+[node name="TeamStatTracker" type="VBoxContainer" parent="HBoxContainer" unique_id=2137309055]
+layout_mode = 2
+
+[node name="ChatBox" parent="HBoxContainer" unique_id=603022892 instance=ExtResource("4_lqpd0")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="gamemode_selected" from="HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/GamemodeSelector" to="." method="_on_gamemode_selector_gamemode_selected"]
+[connection signal="pressed" from="HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/StartGameButton" to="." method="_on_start_game_button_pressed"]

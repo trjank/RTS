@@ -3,6 +3,7 @@ class_name Ship extends Unit
 signal target_changed(new_target: Target)
 
 const SHIP_BYTES := UNIT_BYTES + 2 * Bytes.FLOAT
+const COLOR_LIGHTNESS := 0.5
 const MIN_MASS := 0.1
 
 static var show_behavior := false
@@ -37,6 +38,12 @@ func _ready() -> void:
 	#
 	collision_layer |= Globals.Layer.SHIPS
 	behavior_indicator.visible = show_behavior
+
+func get_color() -> Color:
+	var color := player_owner.color if player_owner != null else Color.BLACK
+	color.ok_hsl_l = COLOR_LIGHTNESS
+	color.a = 1.0
+	return color
 
 func set_hp(new_hp: float) -> void:
 	super(minf(new_hp, _max_hp) )
@@ -74,10 +81,7 @@ func set_data(new_data: ShipData) -> void:
 func set_player_owner(new_player_owner: Player) -> void:
 	super(new_player_owner)
 	#
-	var color := player_owner.color
-	color.ok_hsl_l = 0.5
-	sprite.set_instance_shader_parameter("player_color", color if player_owner != null else Color.BLACK)
-	#sprite.set_instance_shader_parameter("player_color", player_owner.color if player_owner != null else Color.BLACK)
+	sprite.set_instance_shader_parameter("player_color", get_color() )
 
 func clear_stats() -> void:
 	thrust = 0.0

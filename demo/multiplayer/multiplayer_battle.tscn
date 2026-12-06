@@ -5,5 +5,7 @@
 
 [node name="MultiplayerBattle" unique_id=1421054269 instance=ExtResource("1_wqcjs")]
 script = ExtResource("2_02nxw")
+display_name = "Multiplayer Battle"
 
 [editable path="UI/FleetContainer"]
+[editable path="UI/PanelContainer/HBoxContainer/SelectionInfo2"]

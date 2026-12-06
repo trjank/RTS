@@ -101,5 +101,3 @@ func _process(_dt: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"open terminal"):
 		terminal.show()
-	#if event is InputEventMouseButton and event.is_pressed() and get_viewport().gui_get_focus_owner() != null:
-		#get_viewport().gui_release_focus()

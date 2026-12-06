@@ -17,7 +17,11 @@
 [ext_resource type="Texture2D" uid="uid://qlxu2t5byr2w" path="res://icons/stats_shield.png" id="8_tkkqt"]
 [ext_resource type="Texture2D" uid="uid://dxepsqmp7nfuv" path="res://icons/warning.png" id="12_220ih"]
 [ext_resource type="Script" uid="uid://bik86tpi3rs78" path="res://battle/friendly_fire_indicator.gd" id="12_ju8jl"]
+[ext_resource type="PackedScene" uid="uid://oc5d3yynpjkv" path="res://battle/lobby.tscn" id="14_220ih"]
 [ext_resource type="Theme" uid="uid://dvohqp43tbtev" path="res://battle/navigation_button.tres" id="14_ju8jl"]
+[ext_resource type="PackedScene" uid="uid://bhlx5h5wqpfo8" path="res://singleplayer/tech_tree.tscn" id="14_xmbur"]
+[ext_resource type="Texture2D" uid="uid://bs07360l3vc3q" path="res://icons/chat.png" id="15_ihybe"]
+[ext_resource type="Texture2D" uid="uid://c1fkfssn7ug34" path="res://icons/beaker.png" id="17_xmbur"]
 [ext_resource type="PackedScene" uid="uid://ctal01hmjjewl" path="res://explosion/explosions.tscn" id="20_sf8fp"]
 [ext_resource type="PackedScene" uid="uid://k55tf3pcr005" path="res://shockwave/shockwaves.tscn" id="21_ihybe"]
 
@@ -68,7 +72,7 @@ material = SubResource("StandardMaterial3D_7fucf")
 radius = 0.05
 height = 0.1
 
-[node name="Battle" type="Node" unique_id=1421054269 node_paths=PackedStringArray("world", "round_timer", "countdown_timer", "players_container", "fleet_container", "mouse_selection", "resource_counter", "explosions", "shockwaves")]
+[node name="Battle" type="Node" unique_id=1421054269 node_paths=PackedStringArray("world", "round_timer", "countdown_timer", "players_container", "fleet_container", "mouse_selection", "resource_counter", "counter_container", "explosions", "shockwaves", "lobby", "chat_box", "tech_tree", "tech_tree_button")]
 script = ExtResource("1_nohcx")
 world = NodePath("World")
 round_timer = NodePath("RoundTimer")
@@ -77,8 +81,13 @@ players_container = NodePath("World/Players")
 fleet_container = NodePath("UI/FleetContainer")
 mouse_selection = NodePath("World/MouseSelection")
 resource_counter = NodePath("UI/PanelContainer/HBoxContainer/ResourceCounter")
+counter_container = NodePath("UI/PanelContainer/HBoxContainer")
 explosions = NodePath("World/Explosions")
 shockwaves = NodePath("World/Shockwaves")
+lobby = NodePath("UI/Lobby")
+chat_box = NodePath("UI/HSplitContainer/ChatBox")
+tech_tree = NodePath("UI/TechTree")
+tech_tree_button = NodePath("UI/HBoxContainer/TechTreeButton")
 metadata/_custom_type_script = "uid://bvfy718iilaa1"
 
 [node name="UI" type="Control" parent="." unique_id=1587574494]
@@ -104,6 +113,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="ChatBox" parent="UI/HSplitContainer" unique_id=603022892 node_paths=PackedStringArray("battle") instance=ExtResource("2_ihybe")]
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 battle = NodePath("../../..")
 collapsed = true
@@ -148,6 +158,7 @@ theme_override_constants/separation = 50
 layout_mode = 2
 
 [node name="SelectionInfo" type="GridContainer" parent="UI/PanelContainer/HBoxContainer" unique_id=969598229 node_paths=PackedStringArray("count_label")]
+visible = false
 layout_mode = 2
 theme_override_constants/h_separation = 15
 theme_override_constants/v_separation = 10
@@ -245,6 +256,87 @@ theme_override_constants/outline_size = 5
 text = "0"
 vertical_alignment = 1
 
+[node name="SelectionInfo2" parent="UI/PanelContainer/HBoxContainer" unique_id=1222803252 instance=ExtResource("3_sf8fp")]
+layout_mode = 2
+
+[node name="TimeIcon" parent="UI/PanelContainer/HBoxContainer/SelectionInfo2" index="6" unique_id=1719858967]
+visible = false
+
+[node name="TimeCount" parent="UI/PanelContainer/HBoxContainer/SelectionInfo2" index="7" unique_id=313351373]
+visible = false
+
+[node name="CountIcon" type="TextureRect" parent="UI/PanelContainer/HBoxContainer/SelectionInfo2" unique_id=1711131268]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("7_a56dj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Count" type="Label" parent="UI/PanelContainer/HBoxContainer/SelectionInfo2" unique_id=612914007]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+text = "1"
+vertical_alignment = 1
+
+[node name="NetHPIcon" type="TextureRect" parent="UI/PanelContainer/HBoxContainer/SelectionInfo2" unique_id=782014153]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("7_rgsk0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NetHP" type="Label" parent="UI/PanelContainer/HBoxContainer/SelectionInfo2" unique_id=2006839097]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.45, 0.45, 1)
+theme_override_colors/font_outline_color = Color(1, 0.4509804, 0.4509804, 1)
+theme_override_constants/outline_size = 5
+text = "100"
+vertical_alignment = 1
+
+[node name="NetShieldIcon" type="TextureRect" parent="UI/PanelContainer/HBoxContainer/SelectionInfo2" unique_id=2016280000]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("8_tkkqt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NetShield" type="Label" parent="UI/PanelContainer/HBoxContainer/SelectionInfo2" unique_id=1310233687]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.4, 0.9882353, 1, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.9882353, 1, 1)
+theme_override_constants/outline_size = 5
+text = "0"
+vertical_alignment = 1
+
+[node name="NetEnergyIcon" type="TextureRect" parent="UI/PanelContainer/HBoxContainer/SelectionInfo2" unique_id=1446163803]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("4_qybyd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NetEnergy" type="Label" parent="UI/PanelContainer/HBoxContainer/SelectionInfo2" unique_id=999437467]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.4, 0.9882353, 1, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.9882353, 1, 1)
+theme_override_constants/outline_size = 5
+text = "0"
+vertical_alignment = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=474277405]
 layout_mode = 1
 anchors_preset = 5
@@ -284,6 +376,15 @@ theme_override_constants/outline_size = 2
 text = "Formation: LINE"
 script = ExtResource("4_7fucf")
 
+[node name="TechTree" parent="UI" unique_id=1412419952 instance=ExtResource("14_xmbur")]
+visible = false
+layout_mode = 1
+
+[node name="Lobby" parent="UI" unique_id=1010805967 node_paths=PackedStringArray("battle") instance=ExtResource("14_220ih")]
+visible = false
+layout_mode = 1
+battle = NodePath("../..")
+
 [node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=825402867]
 layout_mode = 1
 anchors_preset = 1
@@ -294,15 +395,32 @@ offset_bottom = 70.0
 grow_horizontal = 0
 theme_override_constants/separation = 15
 
+[node name="TechTreeButton" type="Button" parent="UI/HBoxContainer" unique_id=1701853108]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("14_ju8jl")
+text = "Tech Tree"
+icon = ExtResource("17_xmbur")
+
 [node name="DesignButton" type="Button" parent="UI/HBoxContainer" unique_id=196872442]
 layout_mode = 2
+focus_mode = 0
 mouse_default_cursor_shape = 2
 theme = ExtResource("14_ju8jl")
 text = "Design"
 icon = ExtResource("2_wu24d")
 
+[node name="LobbyButton" type="Button" parent="UI/HBoxContainer" unique_id=2073832838]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("14_ju8jl")
+text = "Lobby"
+icon = ExtResource("15_ihybe")
+
 [node name="MenuButton" type="Button" parent="UI/HBoxContainer" unique_id=2083421671]
 layout_mode = 2
+focus_mode = 0
 mouse_default_cursor_shape = 2
 theme = ExtResource("14_ju8jl")
 text = "Menu
@@ -348,7 +466,10 @@ one_shot = true
 [connection signal="started" from="." to="UI/VBoxContainer/FriendlyFireIndicator" method="_on_battle_started"]
 [connection signal="button_pressed" from="UI/FleetContainer" to="." method="_on_fleet_container_button_pressed"]
 [connection signal="pressed" from="UI/VBoxContainer/FriendlyFireIndicator" to="UI/VBoxContainer/FriendlyFireIndicator" method="_on_pressed"]
+[connection signal="visibility_changed" from="UI/Lobby" to="." method="_on_lobby_visibility_changed"]
+[connection signal="pressed" from="UI/HBoxContainer/TechTreeButton" to="." method="_on_tech_tree_button_pressed"]
 [connection signal="pressed" from="UI/HBoxContainer/DesignButton" to="." method="_on_design_button_pressed"]
+[connection signal="pressed" from="UI/HBoxContainer/LobbyButton" to="." method="_on_lobby_button_pressed"]
 [connection signal="pressed" from="UI/HBoxContainer/MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="action_changed" from="World/UnitFormation" to="UI/VBoxContainer/FormationIndicator" method="_on_unit_formation_action_changed"]
 [connection signal="formation_changed" from="World/UnitFormation" to="UI/VBoxContainer/FormationIndicator" method="_on_unit_formation_formation_changed"]
@@ -360,3 +481,4 @@ one_shot = true
 [connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timer_timeout"]
 
 [editable path="UI/FleetContainer"]
+[editable path="UI/PanelContainer/HBoxContainer/SelectionInfo2"]

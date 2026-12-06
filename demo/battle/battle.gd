@@ -27,11 +27,14 @@ signal started
 signal stopped(winners: Array[Team] )
 signal host_changed(old_host: Player, new_host: Player)
 signal me_changed(old_me: Player, new_me: Player)
+signal display_name_changed(new_name: String)
+signal gamemode_changed(new_gamemode: Gamemode)
 signal friendly_fire_changed(enabled: bool)
 signal player_joined(player: Player)
 signal player_left(player: Player)
 signal team_created(team: Team)
 signal team_removed(team: Team)
+signal cleared_teams
 
 const PARENT_DIRECTORY := "user://"
 const MAX_NUM_TEAMS := 10
@@ -54,8 +57,20 @@ static var PROPERTIES: Dictionary[String, Variant.Type] = {
 @export var fleet_container: FleetContainer
 @export var mouse_selection: MouseSelection
 @export var resource_counter: ResourceCounter
+@export var counter_container: HBoxContainer
 @export var explosions: Explosions
 @export var shockwaves: Shockwaves
+@export var lobby: Lobby
+@export var chat_box: ChatBox
+@export var tech_tree: TechTree
+@export var tech_tree_button: Button
+@export var ui_visible := true:
+	set = set_ui_visible
+@export var tech_tree_enabled := false:
+	set = set_tech_tree_enabled
+@export var display_name := "Battle":
+	set = set_display_name
+@export var announcer_name := "Server"
 
 var rng := RandomNumberGenerator.new()
 var chat_log := ChatLog.new():
@@ -78,6 +93,7 @@ var retrofit_cost_multiplier := 1.0
 var retrofits_enabled := true
 var friendly_fire_enabled := false:
 	set = set_friendly_fire_enabled
+var fair_resource_distribution := true
 var can_pause := false
 var state := SaveState.new()
 var folder_path := PARENT_DIRECTORY.path_join("temporary_battle/"):
@@ -106,6 +122,8 @@ func _init() -> void:
 	set_physics_process(false)
 
 func _ready() -> void:
+	_update_ui_visibility()
+	_update_tech_tree_visibility()
 	Account.me.fleet_changed.connect(fleet_container.set_fleet)
 	fleet_container.fleet = Account.me.fleet
 	mouse_selection.plane = plane
@@ -133,7 +151,7 @@ func push_message(sender_id: int, sender: String, content: String, type := ChatL
 	return chat_log.push_message(ChatLogMessage.new(sender_id, sender, content, type) ) != null
 
 func broadcast(content: String, type := ChatLogMessage.Type.TEXT) -> bool:
-	return push_message(-1, "Server", content, type)
+	return push_message(-1, announcer_name, content, type)
 
 func send_message(content: String, type := ChatLogMessage.Type.TEXT) -> bool:
 	return me != null and chat_log.push_message(ChatLogMessage.from_player(me, content, type) ) != null
@@ -272,6 +290,20 @@ func set_plane(new_plane: Plane) -> void:
 	plane = new_plane
 	mouse_selection.plane = plane
 
+func set_ui_visible(is_visible: bool) -> void:
+	ui_visible = is_visible
+	_update_ui_visibility()
+
+func set_tech_tree_enabled(is_enabled: bool) -> void:
+	tech_tree_enabled = is_enabled
+	_update_tech_tree_visibility()
+
+func set_display_name(new_display_name: String) -> void:
+	if new_display_name == display_name:
+		return
+	display_name = new_display_name
+	display_name_changed.emit(new_display_name)
+
 func set_host(new_host: Player) -> bool:
 	if new_host == host or new_host.get_battle() != self:
 		return false
@@ -292,15 +324,16 @@ func set_me(new_me: Player) -> bool:
 	return true
 
 func set_gamemode(new_gamemode: Gamemode) -> bool:
+	if new_gamemode == gamemode:
+		return true
 	if _status != Status.STOPPED or new_gamemode == null:
 		return false
 	gamemode = new_gamemode
 	move_players(_default_team)
 	clear_teams()
-	#
-	for team in gamemode.teams:
-		load_team(team)
-	return true
+	var new_teams := gamemode.teams.map(load_team)
+	gamemode_changed.emit(new_gamemode)
+	return not new_teams.has(null)
 
 func set_ship_db(new_ship_db: ShipManager) -> void:
 	ship_db = new_ship_db if new_ship_db != null else ShipManager.TEMPORARY
@@ -319,6 +352,20 @@ func set_friendly_fire_enabled(enable_friendly_fire: bool) -> void:
 		return
 	friendly_fire_enabled = enable_friendly_fire
 	friendly_fire_changed.emit(enable_friendly_fire)
+
+func _update_ui_visibility() -> void:
+	if not is_node_ready():
+		return
+	chat_box.visible = ui_visible
+	fleet_container.visible = ui_visible
+	counter_container.visible = ui_visible
+
+func _update_tech_tree_visibility() -> void:
+	if not is_node_ready():
+		return
+	tech_tree.visible = tech_tree_enabled and tech_tree.visible
+	tech_tree_button.visible = tech_tree_enabled
+	tech_tree_button.disabled = not tech_tree_enabled
 
 func make_folder() -> bool:
 	return DirAccess.make_dir_recursive_absolute(folder_path) == OK
@@ -457,6 +504,7 @@ func start() -> StartError:
 	time = 0.0
 	time_scale = 1.0
 	gamemode.on_battle_start(self)
+	lobby.visible = false
 	round_timer.start()
 	started.emit()
 	broadcast("Game has started!")
@@ -666,6 +714,7 @@ func clear_players() -> void:
 func clear_teams() -> void:
 	move_players(_default_team)
 	_teams = {_default_team.display_name: _default_team}
+	cleared_teams.emit()
 
 func reset_teams() -> void:
 	for player in _players:
@@ -742,3 +791,12 @@ func _on_mouse_selection_selected(bodies: Array[Node3D], _center: Vector3, _span
 		return
 	var valid_targets := bodies.map(Target.from_node).filter(Target.is_valid)
 	me.selection.assign(valid_targets)
+
+func _on_lobby_button_pressed() -> void:
+	lobby.visible = not lobby.visible
+
+func _on_lobby_visibility_changed() -> void:
+	ui_visible = not lobby.visible
+
+func _on_tech_tree_button_pressed() -> void:
+	tech_tree.visible = not tech_tree.visible

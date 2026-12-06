@@ -7,6 +7,9 @@ func _ready() -> void:
 	super()
 	#
 	gamemode = SandboxMode
+	lobby.gamemode_selector.clear()
+	lobby.gamemode_selector.add_gamemode(SandboxMode)
+	lobby.team_settings.show_default_team = false
 	map = Map.from_json(MAP_PRESET_PATH)
 	#me.spawn_ship(globals.client.fleet.)
 	me = add_player("developer", Color.RED, Player.Icon.SKULL)

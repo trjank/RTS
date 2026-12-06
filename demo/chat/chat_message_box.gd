@@ -18,6 +18,7 @@ static func create() -> ChatMessageBox:
 
 func _ready() -> void:
 	super()
+	#
 	content_label.text = content
 
 func set_content(new_content: String) -> void:

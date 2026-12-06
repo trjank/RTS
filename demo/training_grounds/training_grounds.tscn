@@ -5,5 +5,11 @@
 
 [node name="TrainingGrounds" unique_id=998838137 instance=ExtResource("1_3lt76")]
 script = ExtResource("2_odcuk")
+tech_tree_enabled = true
+display_name = "Training Grounds"
+
+[node name="TechTreeButton" parent="UI/HBoxContainer" parent_id_path=PackedInt32Array(825402867) index="0" unique_id=1701853108]
+focus_mode = 0
 
 [editable path="UI/FleetContainer"]
+[editable path="UI/PanelContainer/HBoxContainer/SelectionInfo2"]

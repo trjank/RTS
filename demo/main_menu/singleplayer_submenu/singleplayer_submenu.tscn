@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://dbivnjor0oin5" path="res://main_menu/singleplayer_submenu/singleplayer_submenu.gd" id="1_tjaei"]
 [ext_resource type="Texture2D" uid="uid://ch5e75wsi4kws" path="res://icons/back_arrow.png" id="1_x73db"]
 [ext_resource type="Theme" uid="uid://dd3c7wxec61ya" path="res://main_menu/back_button.tres" id="2_6yq8i"]
-[ext_resource type="PackedScene" uid="uid://dkcs4q50d0xwa" path="res://battle/battle_settings.tscn" id="5_6yq8i"]
-[ext_resource type="PackedScene" uid="uid://dr4y0i4ikrvlg" path="res://battle/team/team_settings.tscn" id="5_xf2ag"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6yq8i"]
 content_margin_left = 50.0
@@ -13,14 +11,11 @@ content_margin_right = 50.0
 content_margin_bottom = 50.0
 bg_color = Color(0, 0, 0, 0.98039216)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xf2ag"]
-
-[node name="SingleplayerSubmenu" type="PanelContainer" unique_id=1367628399 node_paths=PackedStringArray("saves_container", "team_settings")]
+[node name="SingleplayerSubmenu" type="PanelContainer" unique_id=1367628399 node_paths=PackedStringArray("saves_container")]
 offset_right = 606.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_6yq8i")
 script = ExtResource("1_tjaei")
-saves_container = NodePath("VBoxContainer/TabContainer/Saves")
-team_settings = NodePath("VBoxContainer/TabContainer/CreateGame/TeamSettings")
+saves_container = NodePath("VBoxContainer/Saves")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1399784962]
 layout_mode = 2
@@ -36,39 +31,12 @@ text = "Back"
 icon = ExtResource("1_x73db")
 alignment = 0
 
-[node name="TabContainer" type="TabContainer" parent="VBoxContainer" unique_id=1365597526]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_xf2ag")
-current_tab = 1
-tabs_visible = false
-
-[node name="Saves" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=1831373786]
-visible = false
+[node name="Saves" type="VBoxContainer" parent="VBoxContainer" unique_id=1831373786]
 layout_mode = 2
 theme_override_constants/separation = 25
-metadata/_tab_index = 0
 
-[node name="Label" type="Label" parent="VBoxContainer/TabContainer/Saves" unique_id=766234029]
+[node name="Label" type="Label" parent="VBoxContainer/Saves" unique_id=766234029]
 layout_mode = 2
 text = "Choose a save file to load or create a game"
 
-[node name="CreateGame" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=1378138658]
-layout_mode = 2
-theme_override_constants/separation = 50
-metadata/_tab_index = 1
-
-[node name="TabBar" type="TabBar" parent="VBoxContainer/TabContainer/CreateGame" unique_id=2005414108]
-layout_mode = 2
-current_tab = 0
-tab_count = 2
-tab_0/title = "Standard"
-tab_1/title = "Campaign"
-
-[node name="TeamSettings" parent="VBoxContainer/TabContainer/CreateGame" unique_id=2120487177 instance=ExtResource("5_xf2ag")]
-layout_mode = 2
-
-[node name="BattleSettings" parent="VBoxContainer/TabContainer/CreateGame" unique_id=1236911235 instance=ExtResource("5_6yq8i")]
-layout_mode = 2
-
 [connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
-[connection signal="request_create_game" from="VBoxContainer/TabContainer/CreateGame/BattleSettings" to="." method="_on_battle_settings_request_create_game"]

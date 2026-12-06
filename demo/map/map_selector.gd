@@ -1,5 +1,7 @@
 class_name MapSelector extends HFlowContainer
 
+static var _maps: Array[Map] = []
+
 var button_group := ButtonGroup.new()
 
 var _buttons: Dictionary[Map, MapButton] = {}

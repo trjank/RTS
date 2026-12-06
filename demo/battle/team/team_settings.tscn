@@ -1,7 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://dr4y0i4ikrvlg"]
+[gd_scene format=3 uid="uid://dr4y0i4ikrvlg"]
 
 [ext_resource type="Script" uid="uid://c8td7v5adgovl" path="res://battle/team/team_settings.gd" id="1_sl4uc"]
 
-[node name="TeamSettings" type="VBoxContainer"]
+[node name="TeamSettings" type="VBoxContainer" unique_id=736081615]
 theme_override_constants/separation = 50
 script = ExtResource("1_sl4uc")

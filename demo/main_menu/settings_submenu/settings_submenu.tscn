@@ -119,6 +119,32 @@ layout_mode = 2
 size_flags_vertical = 4
 value = 50.0
 
+[node name="GridContainer2" type="GridContainer" parent="VBoxContainer/General" unique_id=1893373659]
+layout_mode = 2
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 15
+columns = 2
+
+[node name="ShipDBLabel" type="Label" parent="VBoxContainer/General/GridContainer2" unique_id=1108320221]
+layout_mode = 2
+text = "Ship database"
+
+[node name="ShipDBEdit" type="LineEdit" parent="VBoxContainer/General/GridContainer2" unique_id=579434804]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "<none>"
+
+[node name="UnitLogicDBLabel" type="Label" parent="VBoxContainer/General/GridContainer2" unique_id=139400327]
+layout_mode = 2
+text = "Behavior database"
+
+[node name="UnitLogicDBEdit" type="LineEdit" parent="VBoxContainer/General/GridContainer2" unique_id=284307245]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "<none>"
+
 [node name="Sound" type="VBoxContainer" parent="VBoxContainer" unique_id=2105628927]
 layout_mode = 2
 theme_override_constants/separation = 20
@@ -194,6 +220,7 @@ text = "Account"
 layout_mode = 2
 
 [node name="Disclaimer" type="PanelContainer" parent="VBoxContainer/Account" unique_id=624044270]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = ExtResource("4_mc86k")
 

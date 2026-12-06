@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://mcglti4oyvwe" path="res://icons/radio_unchecked_32x32.png" id="4_aul4i"]
 [ext_resource type="Texture2D" uid="uid://dneplb42ygx1f" path="res://icons/checkbox_unchecked_32x32.png" id="5_aul4i"]
 [ext_resource type="Texture2D" uid="uid://cx2qgqj417mv1" path="res://icons/radio_unchecked_disabled_32x32.png" id="5_p3yeh"]
+[ext_resource type="Texture2D" uid="uid://dn2tpg6gj06km" path="res://icons/arrowhead_right_16x16.png" id="8_p3yeh"]
+[ext_resource type="Texture2D" uid="uid://c0qp08cw650ex" path="res://icons/arrowhead_left_16x16.png" id="9_otvt3"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_hlxam"]
 color = Color(1, 1, 1, 1)
@@ -67,6 +69,10 @@ CheckBox/icons/radio_unchecked = ExtResource("4_aul4i")
 CheckBox/icons/radio_unchecked_disabled = ExtResource("5_p3yeh")
 CheckBox/icons/unchecked = ExtResource("5_aul4i")
 CheckBox/icons/unchecked_disabled = ExtResource("5_aul4i")
+FoldableContainer/icons/expanded_arrow = ExtResource("2_1lc2m")
+FoldableContainer/icons/expanded_arrow_mirrored = ExtResource("3_h0p76")
+FoldableContainer/icons/folded_arrow = ExtResource("8_p3yeh")
+FoldableContainer/icons/folded_arrow_mirrored = ExtResource("9_otvt3")
 HSeparator/constants/separation = 5
 HSeparator/styles/separator = SubResource("StyleBoxLine_hlxam")
 HSlider/icons/grabber = ExtResource("1_hlxam")

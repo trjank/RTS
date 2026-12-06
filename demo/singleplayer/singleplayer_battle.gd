@@ -2,8 +2,6 @@ class_name SingleplayerBattle extends Battle
 
 signal save_slot_changed(new_save_slot: int)
 
-@export var tech_tree: TechTree
-
 const MAP_PRESET_PATH := "res://map/presets/solar_system.json"
 const SAVE_DIRECTORY := "user://singleplayer/"
 
@@ -25,7 +23,9 @@ func _ready() -> void:
 	super()
 	#
 	me = add_player(Account.me.name, Account.me.color, Account.me.icon)
+	gamemode = CampaignMode
 	map = Map.from_json(MAP_PRESET_PATH)
+	broadcast("Welcome to singleplayer!")
 
 func bind_commands() -> void:
 	super()
@@ -54,6 +54,3 @@ func load_files_and_print() -> void:
 func save_files_and_print() -> void:
 	var error_flags := save_files()
 	broadcast("Save status: %s" % TypeChecker.format_enum(error_flags, Battle.SaveError) )
-
-func _on_tech_tree_button_pressed() -> void:
-	tech_tree.visible = true

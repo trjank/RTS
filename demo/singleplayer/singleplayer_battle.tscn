@@ -2,23 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://clxf0rnk677i8" path="res://battle/battle.tscn" id="1_ir10k"]
 [ext_resource type="Script" uid="uid://b4wihd8hbbeye" path="res://singleplayer/singleplayer_battle.gd" id="2_k16gt"]
-[ext_resource type="Texture2D" uid="uid://c1fkfssn7ug34" path="res://icons/beaker.png" id="2_ph3wn"]
-[ext_resource type="PackedScene" uid="uid://bhlx5h5wqpfo8" path="res://singleplayer/tech_tree.tscn" id="3_ycxib"]
-[ext_resource type="Theme" uid="uid://dvohqp43tbtev" path="res://battle/navigation_button.tres" id="5_j30fm"]
 [ext_resource type="Script" uid="uid://b4pdo418feynm" path="res://singleplayer/pause_menu.gd" id="8_ngvpm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52tgd"]
 bg_color = Color(0, 0, 0, 0.8627451)
 
-[node name="SingleplayerBattle" unique_id=1574962931 node_paths=PackedStringArray("tech_tree") instance=ExtResource("1_ir10k")]
+[node name="SingleplayerBattle" unique_id=1574962931 instance=ExtResource("1_ir10k")]
 script = ExtResource("2_k16gt")
-tech_tree = NodePath("UI/TechTree")
+tech_tree_enabled = true
+display_name = "Singleplayer Campaign"
+announcer_name = "Battle"
 
-[node name="TechTree" parent="UI" parent_id_path=PackedInt32Array(1587574494) index="4" unique_id=183869179 instance=ExtResource("3_ycxib")]
-visible = false
-layout_mode = 1
-
-[node name="PauseMenu" type="PanelContainer" parent="UI" parent_id_path=PackedInt32Array(1587574494) index="5" unique_id=1291877898]
+[node name="PauseMenu" type="PanelContainer" parent="UI" parent_id_path=PackedInt32Array(1587574494) index="4" unique_id=1291877898]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -34,16 +29,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "PAUSED"
 
-[node name="TechTreeButton" type="Button" parent="UI/HBoxContainer" parent_id_path=PackedInt32Array(825402867) index="0" unique_id=770833721]
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme = ExtResource("5_j30fm")
-text = "Tech Tree"
-icon = ExtResource("2_ph3wn")
-
 [node name="RoundTimer" parent="." index="2" unique_id=1917002809]
 wait_time = 10.0
 
-[connection signal="pressed" from="UI/HBoxContainer/TechTreeButton" to="." method="_on_tech_tree_button_pressed"]
-
 [editable path="UI/FleetContainer"]
+[editable path="UI/PanelContainer/HBoxContainer/SelectionInfo2"]

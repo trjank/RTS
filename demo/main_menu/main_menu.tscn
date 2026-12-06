@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b5hk5q7wb138j" path="res://icons/tab_armor.png" id="8_6at21"]
 [ext_resource type="Texture2D" uid="uid://d1n2lc651kf1t" path="res://icons/cog.png" id="8_ia84y"]
 [ext_resource type="Texture2D" uid="uid://cx7lh1wwowlht" path="res://icons/menu.png" id="9_og6xe"]
+[ext_resource type="Texture2D" uid="uid://b2p0vq6rkplpu" path="res://icons/star.png" id="9_qvn4f"]
 [ext_resource type="PackedScene" uid="uid://c7ognok5j3et6" path="res://main_menu/singleplayer_submenu/singleplayer_submenu.tscn" id="11_qvn4f"]
 [ext_resource type="PackedScene" uid="uid://b1j227w71blew" path="res://main_menu/settings_submenu/settings_submenu.tscn" id="12_g1omr"]
 
@@ -37,6 +38,7 @@ corner_radius_bottom_left = 5
 [node name="MainMenu" unique_id=1891008150 node_paths=PackedStringArray("submenus") instance=ExtResource("1_512ns")]
 script = ExtResource("1_6tl50")
 submenus = NodePath("UI/Options/TabContainer")
+ui_visible = false
 
 [node name="ChatBox" parent="UI/HSplitContainer" parent_id_path=PackedInt32Array(550880381) index="1" unique_id=603022892]
 visible = false
@@ -117,6 +119,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PanelContainer" type="PanelContainer" parent="UI/Options/TabContainer/Buttons" index="2" unique_id=1045555245]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = ExtResource("5_mvfl2")
 
@@ -156,7 +159,15 @@ text = "Fleets"
 icon = ExtResource("9_og6xe")
 alignment = 0
 
-[node name="SettingsButton" type="Button" parent="UI/Options/TabContainer/Buttons" index="7" unique_id=2056157713]
+[node name="MapEditorButton" type="Button" parent="UI/Options/TabContainer/Buttons" index="7" unique_id=1201338501]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_g1omr")
+text = "Map editor"
+icon = ExtResource("9_qvn4f")
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="UI/Options/TabContainer/Buttons" index="8" unique_id=2056157713]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_g1omr")
@@ -175,7 +186,7 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="HBoxContainer" parent="UI" parent_id_path=PackedInt32Array(1587574494) index="6" unique_id=825402867]
+[node name="HBoxContainer" parent="UI" parent_id_path=PackedInt32Array(1587574494) index="7" unique_id=825402867]
 visible = false
 
 [node name="RoundTimer" parent="." index="2" unique_id=1917002809]
@@ -190,3 +201,4 @@ wait_time = 100.0
 [connection signal="back_button_pressed" from="UI/Options/TabContainer/SettingsSubmenu" to="." method="_on_settings_submenu_back_button_pressed"]
 
 [editable path="UI/FleetContainer"]
+[editable path="UI/PanelContainer/HBoxContainer/SelectionInfo2"]

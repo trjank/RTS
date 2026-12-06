@@ -11,10 +11,11 @@ enum SpawnError {
 
 const INVALID_SPAWNPOINT := Vector3.INF
 
-static var modes: Array[Gamemode] = [StandardMode, CampaignMode, SandboxMode]
-
 var display_name := "Standard"
 var teams: Array[Team] = []
+
+static func get_modes() -> Array[Gamemode]:
+	return [StandardMode, CampaignMode, SandboxMode]
 
 func is_map_compatible(_map: Map) -> bool:
 	return true
