@@ -54,7 +54,8 @@ func _setup_ui(new_unit_logic: UnitLogic) -> void:
 	_connect_signals(new_unit_logic)
 
 func on_unit_logic_save_changed(is_saved: bool) -> void:
-	unsaved_indicator.visible = not is_saved
+	# Hide the indicator but still have it take up space
+	unsaved_indicator.modulate.a = 0.0 if is_saved else 1.0
 
 func on_unit_logic_rename(new_name: String) -> void:
 	name_edit.text = new_name

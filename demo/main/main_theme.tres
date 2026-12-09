@@ -11,6 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://cx2qgqj417mv1" path="res://icons/radio_unchecked_disabled_32x32.png" id="5_p3yeh"]
 [ext_resource type="Texture2D" uid="uid://dn2tpg6gj06km" path="res://icons/arrowhead_right_16x16.png" id="8_p3yeh"]
 [ext_resource type="Texture2D" uid="uid://c0qp08cw650ex" path="res://icons/arrowhead_left_16x16.png" id="9_otvt3"]
+[ext_resource type="Texture2D" uid="uid://0fyjjfis4snd" path="res://icons/checkbox_checked_16x16.png" id="11_xoe5q"]
+[ext_resource type="Texture2D" uid="uid://b2acpj5cdrc2h" path="res://icons/checkbox_unchecked_16x16.png" id="12_n6xlw"]
+[ext_resource type="Texture2D" uid="uid://b7i3ye8e4fjyl" path="res://icons/menu_close.png" id="13_a2xc7"]
+[ext_resource type="Texture2D" uid="uid://ck0v4h6b2cxau" path="res://icons/search.png" id="17_b53wg"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_hlxam"]
 color = Color(1, 1, 1, 1)
@@ -58,6 +62,21 @@ content_margin_bottom = 5.0
 bg_color = Color(0, 0, 0, 0)
 border_color = Color(1, 1, 1, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1xgl2"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6dtug"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.15, 0.15, 0.15, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+
 [resource]
 default_font = ExtResource("1_tjw37")
 default_font_size = 30
@@ -88,6 +107,22 @@ LineEdit/styles/focus = SubResource("StyleBoxFlat_0ea4y")
 LineEdit/styles/normal = SubResource("StyleBoxFlat_hlxam")
 LineEdit/styles/read_only = SubResource("StyleBoxFlat_p2r8c")
 OptionButton/icons/arrow = ExtResource("2_1lc2m")
+PopupMenu/constants/h_separation = 15
+PopupMenu/icons/checked = ExtResource("11_xoe5q")
+PopupMenu/icons/checked_disabled = ExtResource("12_n6xlw")
+PopupMenu/icons/close = ExtResource("13_a2xc7")
+PopupMenu/icons/close_pressed = ExtResource("13_a2xc7")
+PopupMenu/icons/radio_checked = ExtResource("2_p3yeh")
+PopupMenu/icons/radio_checked_disabled = ExtResource("2_p3yeh")
+PopupMenu/icons/radio_unchecked = ExtResource("4_aul4i")
+PopupMenu/icons/radio_unchecked_disabled = ExtResource("5_p3yeh")
+PopupMenu/icons/search = ExtResource("17_b53wg")
+PopupMenu/icons/submenu = ExtResource("8_p3yeh")
+PopupMenu/icons/submenu_mirrored = ExtResource("9_otvt3")
+PopupMenu/icons/unchecked = ExtResource("4_aul4i")
+PopupMenu/icons/unchecked_disabled = ExtResource("5_p3yeh")
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_1xgl2")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_6dtug")
 SpinBox/icons/down = ExtResource("2_1lc2m")
 SpinBox/icons/down_disabled = ExtResource("2_1lc2m")
 SpinBox/icons/down_hover = ExtResource("2_1lc2m")

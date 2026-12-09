@@ -1,12 +1,22 @@
-[gd_scene load_steps=5 format=3 uid="uid://caglosna42lck"]
+[gd_scene format=3 uid="uid://caglosna42lck"]
 
 [ext_resource type="Script" uid="uid://hjk3nl0bbwyt" path="res://battle/team/team_box.gd" id="1_lsf7y"]
 [ext_resource type="Texture2D" uid="uid://bc2ocllol2460" path="res://icons/add.png" id="2_3uern"]
 [ext_resource type="StyleBox" uid="uid://cwwelxfbd6hkr" path="res://battle/team/join_button_normal.tres" id="3_2rmjt"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cmw5y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ce3i1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_conkd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wcqsq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lmvid"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2rmjt"]
 
-[node name="TeamBox" type="VBoxContainer" node_paths=PackedStringArray("players_container", "name_label", "color_rect", "join_button", "add_bot_button")]
+[node name="TeamBox" type="VBoxContainer" unique_id=1594900512 node_paths=PackedStringArray("players_container", "team_name_label", "join_button", "add_bot_button")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -15,40 +25,46 @@ grow_vertical = 2
 theme_override_constants/separation = 15
 script = ExtResource("1_lsf7y")
 players_container = NodePath("Players")
-name_label = NodePath("HBoxContainer/Label")
-color_rect = NodePath("HBoxContainer/ColorRect")
+team_name_label = NodePath("HBoxContainer/TeamNameLabel")
 join_button = NodePath("JoinButton")
 add_bot_button = NodePath("HBoxContainer/AddBotButton")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=838356884]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="ColorRect" type="ColorRect" parent="HBoxContainer"]
-custom_minimum_size = Vector2(48, 48)
-layout_mode = 2
-color = Color(1, 0, 0, 1)
-
-[node name="Label" type="Label" parent="HBoxContainer"]
+[node name="TeamNameLabel" type="Label" parent="HBoxContainer" unique_id=513131734]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_constants/outline_size = 3
+theme_override_constants/outline_size = 4
 text = "TEAM NAME HERE"
 
-[node name="AddBotButton" type="Button" parent="HBoxContainer"]
+[node name="AddBotButton" type="Button" parent="HBoxContainer" unique_id=1301405975]
 layout_mode = 2
 size_flags_horizontal = 10
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(0.75, 0.75, 0.75, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_constants/h_separation = 5
 theme_override_constants/icon_max_width = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cmw5y")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ce3i1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_conkd")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_wcqsq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_lmvid")
 text = "Bot"
 icon = ExtResource("2_3uern")
 
-[node name="HSeparator" type="HSeparator" parent="."]
+[node name="HSeparator" type="HSeparator" parent="." unique_id=2012518060]
 layout_mode = 2
 
-[node name="Players" type="VBoxContainer" parent="."]
+[node name="Players" type="VBoxContainer" parent="." unique_id=666986618]
 layout_mode = 2
 
-[node name="JoinButton" type="Button" parent="."]
+[node name="JoinButton" type="Button" parent="." unique_id=1849988001]
 layout_mode = 2
 theme_override_styles/normal = ExtResource("3_2rmjt")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_2rmjt")

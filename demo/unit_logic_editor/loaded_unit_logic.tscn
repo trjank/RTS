@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://b8ppjceb5p8yi"]
+[gd_scene format=3 uid="uid://b8ppjceb5p8yi"]
 
 [ext_resource type="Texture2D" uid="uid://oachrng7auhu" path="res://icons/delete.png" id="1_8x0px"]
 [ext_resource type="Script" uid="uid://biuyjo0cs4nuw" path="res://unit_logic_editor/loaded_unit_logic.gd" id="1_fftgx"]
@@ -8,7 +8,7 @@ content_margin_left = 25.0
 content_margin_top = 20.0
 content_margin_right = 25.0
 content_margin_bottom = 20.0
-bg_color = Color(0.14583337, 0, 0.25, 1)
+bg_color = Color(0, 0.25, 0.19583333, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fftgx"]
 
@@ -25,21 +25,21 @@ bg_color = Color(0, 0, 0, 0)
 border_width_bottom = 2
 border_color = Color(1, 1, 1, 1)
 
-[node name="LoadedUnitLogic" type="PanelContainer" node_paths=PackedStringArray("id_label", "name_edit", "unsaved_indicator", "delete_button")]
+[node name="LoadedUnitLogic" type="PanelContainer" unique_id=1450671534 node_paths=PackedStringArray("id_label", "name_edit", "unsaved_indicator", "delete_button")]
 offset_bottom = 72.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_fftgx")
 script = ExtResource("1_fftgx")
-selected_color = Color(1, 0, 0, 1)
+selected_color = Color(0, 0.41666675, 1, 1)
 id_label = NodePath("HBoxContainer/IDLabel")
 name_edit = NodePath("HBoxContainer/NameEdit")
 unsaved_indicator = NodePath("HBoxContainer/UnsavedIndicator")
 delete_button = NodePath("HBoxContainer/DeleteButton")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1541756876]
 layout_mode = 2
 theme_override_constants/separation = 15
 
-[node name="DeleteButton" type="Button" parent="HBoxContainer"]
+[node name="DeleteButton" type="Button" parent="HBoxContainer" unique_id=925968846]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/icon_max_width = 40
@@ -51,11 +51,11 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_kbs31")
 disabled = true
 icon = ExtResource("1_8x0px")
 
-[node name="IDLabel" type="Label" parent="HBoxContainer"]
+[node name="IDLabel" type="Label" parent="HBoxContainer" unique_id=1869382808]
 layout_mode = 2
 text = "--"
 
-[node name="NameEdit" type="LineEdit" parent="HBoxContainer"]
+[node name="NameEdit" type="LineEdit" parent="HBoxContainer" unique_id=119300784]
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_qcj6o")
 theme_override_styles/focus = SubResource("StyleBoxFlat_qcj6o")
@@ -64,8 +64,8 @@ alignment = 1
 editable = false
 expand_to_text_length = true
 
-[node name="UnsavedIndicator" type="Label" parent="HBoxContainer"]
-visible = false
+[node name="UnsavedIndicator" type="Label" parent="HBoxContainer" unique_id=486040758]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_colors/font_color = Color(1, 0.5019608, 0.5019608, 1)

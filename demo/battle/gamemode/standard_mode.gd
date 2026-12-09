@@ -2,16 +2,12 @@ extends Gamemode
 
 const CAPITAL_SHIP_SLOT := 0
 
-var _normal_ship_cost_limit := StrategicResources.from_dict({
-	"alloy": 1000.0
-})
-var _capital_ship_cost_limit := StrategicResources.from_dict({
-	"alloy": 2000.0
-})
+var _normal_ship_cost_limit := StrategicResources.from_dict( {"alloy": 1000.0} )
+var _capital_ship_cost_limit := StrategicResources.from_dict( {"alloy": 2000.0} )
 
 func _init() -> void:
 	display_name = "Standard"
-	teams = [Team.APHELIONS, Team.FEDERATION, Team.SYZYGYSTS, Team.OCCULTARCHS]
+	teams = [Team.APHELIONS, Team.FEDERATION]
 
 func is_normal_ship_compatible(ship: ShipData) -> bool:
 	return ship != null and ship.cost.can_afford(_normal_ship_cost_limit)

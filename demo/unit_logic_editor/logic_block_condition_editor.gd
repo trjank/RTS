@@ -3,7 +3,7 @@ class_name LogicBlockConditionEditor extends PanelContainer
 const COLORS: Dictionary[Unit.Condition, Color] = {
 	Unit.Condition.SPEED: Color(0x5e61ffff)
 }
-const DEFAULT_COLOR := Color(0xffc45eff)
+const DEFAULT_COLOR := Color(0xffe45eff)
 
 @export var condition_dropdown: OptionButton
 @export var comparison_dropdown: OptionButton

@@ -3,6 +3,10 @@ extends Node
 signal main_ready
 @warning_ignore("unused_signal")
 signal keybinds_changed(action: StringName)
+@warning_ignore("unused_signal")
+signal map_added(map: Map)
+@warning_ignore("unused_signal")
+signal map_removed(map: Map)
 
 enum Layer {
 	NONE = 0,
@@ -23,16 +27,17 @@ const MAX_VOLUME := 100.0
 const DEFAULT_VOLUME := 50.0
 const NUM_SINGLEPLAYER_SAVES := 5
 const DEFAULT_DB_ID := 1
-const DEFAULT_SHIP_DB_PATH := "user://ship_db.db"
-const DEFAULT_UNIT_LOGIC_DB_PATH := "user://unit_logic_db.db"
-# NOTE: You should keep configs local to avoid code injection
+## NOTE: Keep configs local to avoid code injection
 const CONFIG_PATH := "user://settings.cfg"
+const DEFAULT_MAP_FOLDER := "res://map/presets/"
 
 var main: Main:
 	set = set_main
 var config := ConfigFile.new()
 var ship_db := ShipDatabase.new(DEFAULT_DB_ID)
 var unit_logic_db := UnitLogicDatabase.new(DEFAULT_DB_ID)
+var ship_db_path := "user://ship_db.db"
+var unit_logic_path := "user://unit_logic_db.db"
 
 var volume := DEFAULT_VOLUME:
 	set = set_volume
@@ -57,14 +62,17 @@ func _init() -> void:
 	load_input_map()
 	load_config()
 
+func _ready() -> void:
+	MapSelector.load_folder(DEFAULT_MAP_FOLDER)
+
 func load_ship_db() -> void:
-	ship_db.load_file(DEFAULT_SHIP_DB_PATH)
+	ship_db.load_file(ship_db_path)
 	ship_db.load_ships(LOAD_LIMIT_SHIPS)
 	ship_db.load_fleets(LOAD_LIMIT_FLEETS)
 	print("(Globals) Loaded %d ships and %d fleets" % [ship_db.count_loaded_ships(), ship_db.count_loaded_fleets() ] )
 
 func load_unit_logic_db() -> void:
-	unit_logic_db.load_file(DEFAULT_UNIT_LOGIC_DB_PATH)
+	unit_logic_db.load_file(unit_logic_path)
 	unit_logic_db.load_unit_logic(LOAD_LIMIT_UNIT_LOGIC)
 	print("Globals Loaded %d unit logic" % unit_logic_db.count_loaded_unit_logic() )
 

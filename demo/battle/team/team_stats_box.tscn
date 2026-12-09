@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bj7a3kfosedbg"]
+
+[ext_resource type="Script" uid="uid://dty1n3c3k15el" path="res://battle/team/team_stats_box.gd" id="1_kw0ma"]
+[ext_resource type="PackedScene" uid="uid://dt4dy48fd0mvk" path="res://battle/resource_counter.tscn" id="1_qx134"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ek3bj"]
+content_margin_left = 25.0
+content_margin_top = 25.0
+content_margin_right = 25.0
+content_margin_bottom = 25.0
+bg_color = Color(0.075, 0.0875, 0.1, 0.78431374)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="TeamStatsBox" type="PanelContainer" unique_id=757922486 node_paths=PackedStringArray("team_name_label", "celestials_owned_counter", "units_killed_counter", "units_lost_counter", "value_gain_counter")]
+offset_right = 19.0
+offset_bottom = 39.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ek3bj")
+script = ExtResource("1_kw0ma")
+team_name_label = NodePath("VBoxContainer/TeamNameLabel")
+celestials_owned_counter = NodePath("VBoxContainer/GridContainer/CelestialsOwnedCounter")
+units_killed_counter = NodePath("VBoxContainer/GridContainer/UnitsKilledCounter")
+units_lost_counter = NodePath("VBoxContainer/GridContainer/UnitsLostCounter")
+value_gain_counter = NodePath("VBoxContainer/GridContainer/ValueGainResourceCounter")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=381932232]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="TeamNameLabel" type="Label" parent="VBoxContainer" unique_id=1693142963]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+text = "TEAM NAME"
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=581393988]
+layout_mode = 2
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 15
+columns = 2
+
+[node name="CelestialsOwnedLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=709574369]
+layout_mode = 2
+text = "Planets controlled"
+
+[node name="CelestialsOwnedCounter" type="Label" parent="VBoxContainer/GridContainer" unique_id=573200106]
+layout_mode = 2
+text = "0"
+
+[node name="UnitsKilledLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=969297188]
+layout_mode = 2
+text = "Units killed"
+
+[node name="UnitsKilledCounter" type="Label" parent="VBoxContainer/GridContainer" unique_id=1571184398]
+layout_mode = 2
+text = "0"
+
+[node name="UnitsLostLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=1914860125]
+layout_mode = 2
+text = "Units lost"
+
+[node name="UnitsLostCounter" type="Label" parent="VBoxContainer/GridContainer" unique_id=371128748]
+layout_mode = 2
+text = "0"
+
+[node name="ValueGainLabel" type="Label" parent="VBoxContainer/GridContainer" unique_id=794155581]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Net value (killed - lost)"
+
+[node name="ValueGainResourceCounter" parent="VBoxContainer/GridContainer" unique_id=907398578 instance=ExtResource("1_qx134")]
+layout_mode = 2

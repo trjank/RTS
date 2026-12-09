@@ -47,7 +47,8 @@ func remove_team(team: Team) -> bool:
 	if not team in _team_boxes:
 		return false
 	_team_boxes[team].queue_free()
-	return _team_boxes.erase(team)
+	_team_boxes.erase(team)
+	return true
 
 func clear() -> void:
 	for team in _team_boxes:

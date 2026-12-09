@@ -3,6 +3,10 @@ class_name SingleplayerSaveFile extends HBoxContainer
 signal request_load
 signal request_save
 
+var slot := 1
+var is_empty := true
+var timestamp := ""
+
 static func create() -> SingleplayerSaveFile:
 	return preload("res://main_menu/singleplayer_submenu/singleplayer_save_file.tscn").instantiate()
 

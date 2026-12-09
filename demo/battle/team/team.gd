@@ -2,6 +2,10 @@ class_name Team extends RefCounted
 
 signal player_joined(player: Player)
 signal player_left(player: Player)
+signal units_killed_changed(new_units_killed: int)
+signal units_lost_changed(new_units_lost: int)
+signal celestials_owned_changed(new_units_lost: int)
+signal stats_changed
 signal display_name_changed(old_display_name: String, new_display_name: String)
 
 # These are the main lore-based factions
@@ -19,9 +23,12 @@ var resource_rate := StrategicResources.new()
 var display_name := "":
 	set = set_display_name
 var color := Color.WHITE
-var units_killed := 0
-var units_lost := 0
-var celestials_owned := 0
+var units_killed := 0:
+	set = set_units_killed
+var units_lost := 0:
+	set = set_units_lost
+var celestials_owned := 0:
+	set = set_celestials_owned
 var value_killed := StrategicResources.new()
 var value_lost := StrategicResources.new()
 
@@ -67,6 +74,32 @@ func set_display_name(new_display_name: String) -> void:
 	var old_display_name := display_name
 	display_name = new_display_name
 	display_name_changed.emit(old_display_name, new_display_name)
+
+func set_units_killed(new_units_killed: int) -> void:
+	if new_units_killed == units_killed:
+		return
+	units_killed = maxi(new_units_killed, 0)
+	units_killed_changed.emit()
+	stats_changed.emit()
+
+func set_units_lost(new_units_lost: int) -> void:
+	if new_units_lost == units_lost:
+		return
+	units_lost = maxi(new_units_lost, 0)
+	units_lost_changed.emit()
+	stats_changed.emit()
+
+func set_celestials_owned(new_celestials_owned: int) -> void:
+	if new_celestials_owned == celestials_owned:
+		return
+	celestials_owned = maxi(new_celestials_owned, 0)
+	celestials_owned_changed.emit()
+	stats_changed.emit()
+
+func calculate_value_gain() -> StrategicResources:
+	var gain := value_killed.copy()
+	gain.subtract(value_lost)
+	return gain
 
 func add_player(player: Player) -> bool:
 	if is_full() or player == null or player in _players:

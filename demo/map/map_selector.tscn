@@ -3,13 +3,26 @@
 [ext_resource type="Script" uid="uid://3ch7ibicnxpw" path="res://map/map_selector.gd" id="1_2k48m"]
 [ext_resource type="Texture2D" uid="uid://dcuv7ojpu16cm" path="res://icons/file_download.png" id="2_h28nl"]
 
-[node name="MapSelector" type="HFlowContainer" unique_id=1861103372]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h28nl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_og50m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r62oh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4g7ii"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hfriu"]
+
+[node name="MapSelector" type="HFlowContainer" unique_id=1861103372 node_paths=PackedStringArray("file_dialog")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 15
 script = ExtResource("1_2k48m")
+file_dialog = NodePath("FileDialog")
 
 [node name="FileDialog" type="FileDialog" parent="." unique_id=437166162]
 oversampling_override = 1.0
@@ -17,12 +30,22 @@ title = "Open a File"
 position = Vector2i(0, 36)
 file_mode = 0
 access = 2
+filters = PackedStringArray("*.json")
 use_native_dialog = true
 deleting_enabled = false
 
 [node name="ImportButton" type="Button" parent="." unique_id=647074400]
 layout_mode = 2
-text = "Import"
+mouse_default_cursor_shape = 2
+theme_override_constants/h_separation = 5
+theme_override_constants/icon_max_width = 40
+theme_override_styles/normal = SubResource("StyleBoxEmpty_h28nl")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_og50m")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_r62oh")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4g7ii")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hfriu")
+text = "Import map"
 icon = ExtResource("2_h28nl")
 
 [connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]
+[connection signal="pressed" from="ImportButton" to="." method="_on_import_button_pressed"]

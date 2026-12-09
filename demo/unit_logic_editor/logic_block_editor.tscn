@@ -17,6 +17,16 @@ expand_margin_left = 25.0
 expand_margin_top = 25.0
 expand_margin_right = 25.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x7sqx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y7yfv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fk1q8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o2gpi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fstwu"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wujjx"]
 content_margin_left = 25.0
 content_margin_top = 25.0
@@ -61,7 +71,19 @@ text = "IF"
 
 [node name="AddConditionButton" type="Button" parent="VBoxContainer/Conditions" unique_id=313250844]
 layout_mode = 2
-theme_override_constants/icon_max_width = 32
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(0.75, 0.75, 0.75, 1)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_constants/h_separation = 5
+theme_override_constants/icon_max_width = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_x7sqx")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_y7yfv")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_fk1q8")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_o2gpi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_fstwu")
+text = "condition"
 icon = ExtResource("2_i2owq")
 
 [node name="Behavior" type="PanelContainer" parent="VBoxContainer" unique_id=2005054950]

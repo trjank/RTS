@@ -72,7 +72,7 @@ material = SubResource("StandardMaterial3D_7fucf")
 radius = 0.05
 height = 0.1
 
-[node name="Battle" type="Node" unique_id=1421054269 node_paths=PackedStringArray("world", "round_timer", "countdown_timer", "players_container", "fleet_container", "mouse_selection", "resource_counter", "counter_container", "explosions", "shockwaves", "lobby", "chat_box", "tech_tree", "tech_tree_button")]
+[node name="Battle" type="Node" unique_id=1421054269 node_paths=PackedStringArray("world", "round_timer", "countdown_timer", "players_container", "fleet_container", "mouse_selection", "resource_counter", "info_container", "buttons_container", "explosions", "shockwaves", "lobby", "chat_box", "tech_tree", "tech_tree_button")]
 script = ExtResource("1_nohcx")
 world = NodePath("World")
 round_timer = NodePath("RoundTimer")
@@ -81,7 +81,8 @@ players_container = NodePath("World/Players")
 fleet_container = NodePath("UI/FleetContainer")
 mouse_selection = NodePath("World/MouseSelection")
 resource_counter = NodePath("UI/PanelContainer/HBoxContainer/ResourceCounter")
-counter_container = NodePath("UI/PanelContainer/HBoxContainer")
+info_container = NodePath("UI/PanelContainer")
+buttons_container = NodePath("UI/HBoxContainer")
 explosions = NodePath("World/Explosions")
 shockwaves = NodePath("World/Shockwaves")
 lobby = NodePath("UI/Lobby")
@@ -156,6 +157,12 @@ theme_override_constants/separation = 50
 
 [node name="ResourceCounter" parent="UI/PanelContainer/HBoxContainer" unique_id=853580642 instance=ExtResource("3_sf8fp")]
 layout_mode = 2
+
+[node name="TimeIcon" parent="UI/PanelContainer/HBoxContainer/ResourceCounter" index="6" unique_id=1719858967]
+visible = true
+
+[node name="TimeCount" parent="UI/PanelContainer/HBoxContainer/ResourceCounter" index="7" unique_id=313351373]
+visible = true
 
 [node name="SelectionInfo" type="GridContainer" parent="UI/PanelContainer/HBoxContainer" unique_id=969598229 node_paths=PackedStringArray("count_label")]
 visible = false
@@ -258,12 +265,6 @@ vertical_alignment = 1
 
 [node name="SelectionInfo2" parent="UI/PanelContainer/HBoxContainer" unique_id=1222803252 instance=ExtResource("3_sf8fp")]
 layout_mode = 2
-
-[node name="TimeIcon" parent="UI/PanelContainer/HBoxContainer/SelectionInfo2" index="6" unique_id=1719858967]
-visible = false
-
-[node name="TimeCount" parent="UI/PanelContainer/HBoxContainer/SelectionInfo2" index="7" unique_id=313351373]
-visible = false
 
 [node name="CountIcon" type="TextureRect" parent="UI/PanelContainer/HBoxContainer/SelectionInfo2" unique_id=1711131268]
 custom_minimum_size = Vector2(40, 40)
@@ -481,4 +482,5 @@ one_shot = true
 [connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timer_timeout"]
 
 [editable path="UI/FleetContainer"]
+[editable path="UI/PanelContainer/HBoxContainer/ResourceCounter"]
 [editable path="UI/PanelContainer/HBoxContainer/SelectionInfo2"]

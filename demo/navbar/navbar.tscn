@@ -72,22 +72,14 @@ theme = ExtResource("5_0jq38")
 text = "Ships
 "
 
-[node name="SingleplayerButton" type="Button" parent="HFlowContainer" unique_id=1743767778]
+[node name="BattleButton" type="Button" parent="HFlowContainer" unique_id=1743767778]
 custom_minimum_size = Vector2(0, 95)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_0jq38")
-text = "Singleplayer"
-
-[node name="MultiplayerButton" type="Button" parent="HFlowContainer" unique_id=759248541]
-custom_minimum_size = Vector2(0, 95)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme = ExtResource("5_0jq38")
-text = "Multiplayer"
+text = "Battle"
 
 [connection signal="pressed" from="HFlowContainer/MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="HFlowContainer/DesignButton" to="." method="_on_design_button_pressed"]
 [connection signal="pressed" from="HFlowContainer/ShipsButton" to="." method="_on_ships_button_pressed"]
-[connection signal="pressed" from="HFlowContainer/SingleplayerButton" to="." method="_on_singleplayer_button_pressed"]
-[connection signal="pressed" from="HFlowContainer/MultiplayerButton" to="." method="_on_multiplayer_button_pressed"]
+[connection signal="pressed" from="HFlowContainer/BattleButton" to="." method="_on_battle_button_pressed"]

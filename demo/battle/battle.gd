@@ -27,6 +27,7 @@ signal started
 signal stopped(winners: Array[Team] )
 signal host_changed(old_host: Player, new_host: Player)
 signal me_changed(old_me: Player, new_me: Player)
+signal map_changed(new_map: Map)
 signal display_name_changed(new_name: String)
 signal gamemode_changed(new_gamemode: Gamemode)
 signal friendly_fire_changed(enabled: bool)
@@ -57,7 +58,8 @@ static var PROPERTIES: Dictionary[String, Variant.Type] = {
 @export var fleet_container: FleetContainer
 @export var mouse_selection: MouseSelection
 @export var resource_counter: ResourceCounter
-@export var counter_container: HBoxContainer
+@export var info_container: PanelContainer
+@export var buttons_container: HBoxContainer
 @export var explosions: Explosions
 @export var shockwaves: Shockwaves
 @export var lobby: Lobby
@@ -76,7 +78,8 @@ var rng := RandomNumberGenerator.new()
 var chat_log := ChatLog.new():
 	set(__): push_error("(Battle) Do not create a new chat log!")
 var scenery: Array[Scenery] = []
-var map: Map
+var map: Map:
+	set = set_map
 var map_data := {}
 var map_depth_limit := 5
 var gamemode: Gamemode:
@@ -304,6 +307,12 @@ func set_display_name(new_display_name: String) -> void:
 	display_name = new_display_name
 	display_name_changed.emit(new_display_name)
 
+func set_map(new_map: Map) -> void:
+	if new_map == map:
+		return
+	map = new_map
+	map_changed.emit(new_map)
+
 func set_host(new_host: Player) -> bool:
 	if new_host == host or new_host.get_battle() != self:
 		return false
@@ -358,7 +367,8 @@ func _update_ui_visibility() -> void:
 		return
 	chat_box.visible = ui_visible
 	fleet_container.visible = ui_visible
-	counter_container.visible = ui_visible
+	info_container.visible = ui_visible
+	buttons_container.visible = ui_visible
 
 func _update_tech_tree_visibility() -> void:
 	if not is_node_ready():
@@ -793,7 +803,7 @@ func _on_mouse_selection_selected(bodies: Array[Node3D], _center: Vector3, _span
 	me.selection.assign(valid_targets)
 
 func _on_lobby_button_pressed() -> void:
-	lobby.visible = not lobby.visible
+	lobby.visible = true
 
 func _on_lobby_visibility_changed() -> void:
 	ui_visible = not lobby.visible

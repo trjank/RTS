@@ -12,4 +12,5 @@ display_name = "Training Grounds"
 focus_mode = 0
 
 [editable path="UI/FleetContainer"]
+[editable path="UI/PanelContainer/HBoxContainer/ResourceCounter"]
 [editable path="UI/PanelContainer/HBoxContainer/SelectionInfo2"]

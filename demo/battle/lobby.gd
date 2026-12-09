@@ -6,6 +6,7 @@ const DEFAULT_NAME := "Lobby"
 	set = set_battle
 @export var battle_settings: BattleSettings
 @export var team_settings: TeamSettings
+@export var team_stats: TeamStats
 @export var chat_box: ChatBox
 @export var gamemode_selector: GamemodeSelector
 @export var name_label: Label
@@ -36,6 +37,7 @@ func update_components() -> void:
 		return
 	battle_settings.battle = battle
 	team_settings.battle = battle
+	team_stats.battle = battle
 	chat_box.battle = battle
 	name_label.text = battle.display_name if battle != null else DEFAULT_NAME
 	gamemode_selector.mode = battle.gamemode if battle != null else null

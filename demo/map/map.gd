@@ -46,7 +46,7 @@ const PRESET_SYNTAX: Dictionary[String, Variant.Type] = {
 }
 
 var subtype := ""
-var display_name := ""
+var display_name := "Unnamed"
 var preset := {}
 var submaps: Array[Map] = []
 
