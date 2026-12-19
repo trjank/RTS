@@ -3,8 +3,7 @@ class_name WeaponModifierData extends PartData
 var modifiers := WeaponModifiers.new():
 	set = set_modifiers
 var modifier_data: Dictionary:
-	get = get_modifier_data,
-	set = set_modifier_data
+	get = get_modifier_data, set = set_modifier_data
 var modifier_boundary := Boundary.ALL_EDGES
 var modshare_efficiency := 1.0
 

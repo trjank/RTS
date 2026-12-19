@@ -64,7 +64,7 @@ static var PROPERTIES: Dictionary[String, Variant.Type] = {
 @export var shockwaves: Shockwaves
 @export var lobby: Lobby
 @export var chat_box: ChatBox
-@export var tech_tree: TechTree
+@export var tech_tree_screen: TechTreeScreen
 @export var tech_tree_button: Button
 @export var ui_visible := true:
 	set = set_ui_visible
@@ -84,6 +84,8 @@ var map_data := {}
 var map_depth_limit := 5
 var gamemode: Gamemode:
 	set = set_gamemode
+var tech_tree := TechTree.get_default():
+	set = set_tech_tree
 var plane := Plane.PLANE_XZ:
 	set = set_plane
 var me: Player:
@@ -129,6 +131,7 @@ func _ready() -> void:
 	_update_tech_tree_visibility()
 	Account.me.fleet_changed.connect(fleet_container.set_fleet)
 	fleet_container.fleet = Account.me.fleet
+	tech_tree_screen.tech_tree = tech_tree
 	mouse_selection.plane = plane
 	bind_commands()
 	bind_variables()
@@ -293,6 +296,11 @@ func set_plane(new_plane: Plane) -> void:
 	plane = new_plane
 	mouse_selection.plane = plane
 
+func set_tech_tree(new_tech_tree: TechTree) -> void:
+	if is_node_ready():
+		tech_tree_screen.tech_tree = new_tech_tree
+	tech_tree = new_tech_tree
+
 func set_ui_visible(is_visible: bool) -> void:
 	ui_visible = is_visible
 	_update_ui_visibility()
@@ -373,7 +381,7 @@ func _update_ui_visibility() -> void:
 func _update_tech_tree_visibility() -> void:
 	if not is_node_ready():
 		return
-	tech_tree.visible = tech_tree_enabled and tech_tree.visible
+	tech_tree_screen.visible = tech_tree_enabled and tech_tree_screen.visible
 	tech_tree_button.visible = tech_tree_enabled
 	tech_tree_button.disabled = not tech_tree_enabled
 
@@ -486,7 +494,7 @@ func generate_map() -> void:
 	_map_root = Node3D.new()
 	world.add_child(_map_root)
 	var error_flags := map.generate(_map_root, self, rng, scenery, map_depth_limit, map_data)
-	print("(Battle) Map generation: %s" % TypeChecker.format_enum(error_flags, Map.GenerationError) )
+	print("(Battle) Map generation: %s" % TypeChecker.format_flags(error_flags, Map.GenerationError, ", ", "OK") )
 	print("(Battle) Generated %d scenery objects" % map_data.get("scenery_count", 0) )
 
 func start_countdown() -> StartError:
@@ -766,7 +774,6 @@ func _handle_team_rename(old_name: String, new_name: String, team: Team) -> void
 
 func _process(_dt: float) -> void:
 	resource_counter.time_sec = int(round_timer.time_left)
-	resource_counter.update()
 
 func _physics_process(dt: float) -> void:
 	dt *= time_scale
@@ -809,4 +816,4 @@ func _on_lobby_visibility_changed() -> void:
 	ui_visible = not lobby.visible
 
 func _on_tech_tree_button_pressed() -> void:
-	tech_tree.visible = not tech_tree.visible
+	tech_tree_screen.visible = not tech_tree_screen.visible

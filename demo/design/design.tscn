@@ -39,7 +39,8 @@ content_margin_right = 25.0
 content_margin_bottom = 15.0
 bg_color = Color(0, 0.35, 0.27416664, 1)
 border_width_left = 5
-shadow_offset = Vector2(0, 2)
+shadow_size = 2
+shadow_offset = Vector2(2, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cg3po"]
 content_margin_left = 20.0
@@ -90,9 +91,6 @@ center_offset = Vector3(1, 0, 1)
 radius = 0.05
 height = 0.1
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6gxgq"]
-albedo_color = Color(0.35000002, 0.72916675, 1, 1)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_djjwm"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_rmp56"]
@@ -101,6 +99,13 @@ material = ExtResource("12_r41aq")
 
 [node name="Design" type="Node" unique_id=296061247 node_paths=PackedStringArray("part_selection", "parts_container", "fleet_container", "grid", "stats_box", "save_popup", "export_popup", "import_popup", "resize_option_button")]
 script = ExtResource("1_wctwy")
+error_messages = Dictionary[int, String]({
+1: "Part is null (PLEASE REPORT THIS BUG)",
+2: "Part is out of bounds",
+4: "Parts are overlapping",
+8: "Parts are not connected",
+16: "Corrupted data (PLEASE REPORT THIS BUG)"
+})
 part_selection = NodePath("World/Grid/PartSelection")
 parts_container = NodePath("UI/VBoxContainer/HBoxContainer/PartsContainer")
 fleet_container = NodePath("UI/VBoxContainer/HBoxContainer/FleetContainer")
@@ -332,20 +337,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.582675, 0, 2.6538885)
 axis = 1
 texture = SubResource("ViewportTexture_rmp56")
 
-[node name="Grid" type="MeshInstance3D" parent="World" unique_id=1454520400 node_paths=PackedStringArray("grid_center_marker")]
+[node name="Grid" type="MeshInstance3D" parent="World" unique_id=1454520400 node_paths=PackedStringArray("center_marker")]
 sorting_offset = -2.0
 instance_shader_parameters/num_tiles = Vector2(5, 5)
 instance_shader_parameters/square_color = Color(1, 1, 1, 0.039215688)
 mesh = SubResource("PlaneMesh_6gxgq")
 script = ExtResource("8_r41aq")
-grid_center_marker = NodePath("GridCenterMarker")
+center_marker = NodePath("GridCenterMarker")
 metadata/_custom_type_script = "uid://rrpw8rs1x5wn"
 
 [node name="GridCenterMarker" type="MeshInstance3D" parent="World/Grid" unique_id=198347513]
-mesh = SubResource("SphereMesh_r41aq")
-
-[node name="ShipCenterMarker" type="MeshInstance3D" parent="World/Grid" unique_id=784002040]
-material_override = SubResource("StandardMaterial3D_6gxgq")
 mesh = SubResource("SphereMesh_r41aq")
 
 [node name="PartSelection" type="StaticBody3D" parent="World/Grid" unique_id=22980492 node_paths=PackedStringArray("mouse_selection", "mesh_instance", "grid", "collision_shape")]

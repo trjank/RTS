@@ -2,8 +2,7 @@ class_name ThrusterData extends PartData
 
 var trail := TrailData.new()
 var trail_data: Dictionary:
-	get = get_trail_data,
-	set = set_trail_data
+	get = get_trail_data, set = set_trail_data
 var trail_length_speed_ratio := 1.0
 var trail_width_ratio := 1.0
 

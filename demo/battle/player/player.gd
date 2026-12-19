@@ -48,6 +48,8 @@ var icon := Icon.NONE:
 	set = set_icon
 var resources := StrategicResources.new():
 	set = set_resources
+var tech_tree_path := TechTreePath.new():
+	set = set_tech_tree_path
 var fleet: Fleet
 var is_bot := false:
 	set = set_bot_status
@@ -105,6 +107,9 @@ func count_total_projectiles() -> int:
 
 func set_resources(new_resources: StrategicResources) -> void:
 	resources = new_resources if new_resources != null else resources
+
+func set_tech_tree_path(new_tech_tree_path: TechTreePath) -> void:
+	tech_tree_path = new_tech_tree_path if new_tech_tree_path != null else tech_tree_path
 
 func set_id(new_id: int) -> void:
 	if new_id == id:
@@ -233,6 +238,9 @@ func save_to(save_state: SaveState) -> int:
 	for node in _projectiles.get_children():
 		error_flags |= save_state.serialize_node(node, self)
 	return error_flags
+
+func buy_upgrade(code: String) -> bool:
+	return tech_tree_path.buy_upgrade(code, resources)
 
 func _physics_process(dt: float) -> void:
 	if alive and team != null:

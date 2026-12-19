@@ -12,19 +12,21 @@ func count_items() -> int:
 func count_sets() -> int:
 	return _num_sets
 
-func get_size_of_set(s: int) -> int:
-	return _sizes[find_root_set(s) ]
+func get_size_of_set(item: int) -> int:
+	return _sizes[find_set_representative(item) ]
 
-func find_root_set(s: int) -> int:
-	var parent := _parents[s]
-	return s if parent == s else find_root_set(parent)
+func find_set_representative(item: int) -> int:
+	var parent := _parents[item]
+	parent = item if parent == item else find_set_representative(parent)
+	_parents[item] = parent
+	return parent
 
-func are_in_same_set(a: int, b: int) -> bool:
-	return find_root_set(a) == find_root_set(b)
+func are_in_same_set(item_a: int, item_b: int) -> bool:
+	return find_set_representative(item_a) == find_set_representative(item_b)
 
 func reset() -> void:
-	for s in _parents.size():
-		_parents[s] = s
+	for item in _parents.size():
+		_parents[item] = item
 	_num_sets = _parents.size()
 	_sizes.fill(1)
 
@@ -35,21 +37,21 @@ func resize(new_num_sets: int) -> void:
 	reset()
 
 func create_set() -> int:
-	var s := _parents.size()
+	var new_set := _parents.size()
 	_num_sets += 1
-	_parents.push_back(s)
+	_parents.push_back(new_set)
 	_sizes.push_back(1)
-	return s
+	return new_set
 
-func _root_union(a: int, b: int) -> void:
-	_parents[a] = b
-	_sizes[b] = _sizes[a] + _sizes[b]
+func _root_union(small_set: int, big_set: int) -> void:
+	_parents[small_set] = big_set
+	_sizes[big_set] = _sizes[small_set] + _sizes[big_set]
 	_num_sets -= 1
 
-# NOTE: Undo or removal is not supported
-func union_sets(a: int, b: int) -> void:
-	var a_root := find_root_set(a)
-	var b_root := find_root_set(b)
+## NOTE: Undo or removal is not supported
+func union_sets(item_a: int, item_b: int) -> void:
+	var a_root := find_set_representative(item_a)
+	var b_root := find_set_representative(item_b)
 	if a_root == b_root:
 		return
 	if _sizes[b_root] > _sizes[a_root]:

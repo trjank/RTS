@@ -13,8 +13,7 @@ const MAX_ROTATION_DURATION_SEC := 1.0
 @export var collision_shape: CollisionShape3D
 
 var size_2d: Vector2:
-	get = get_size_2d,
-	set = set_size_2d
+	get = get_size_2d, set = set_size_2d
 var size_3d := Vector3.ZERO:
 	set = set_size_3d
 
@@ -117,6 +116,8 @@ func move_parts() -> void:
 func delete_parts() -> void:
 	for node in get_children().filter(is_part):
 		node.queue_free()
+	if not is_empty():
+		grid.force_recalculate_error()
 	size_3d = Vector3.ZERO
 
 func select(selection: Array[Node3D], center: Vector3, span: Vector2) -> bool:
@@ -152,25 +153,26 @@ func _reset(center := Vector3.ZERO, span := Vector2.ZERO) -> void:
 func _physics_process(_dt: float) -> void:
 	if _dragging:
 		global_position = _mouse_offset + mouse_selection.get_mouse_position_3d()
+	assert(_mouse_offset.is_finite() )
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_released("select"):
+	if event.is_action_released(&"select"):
 		stop_dragging()
-	if event.is_action_released("delete"):
+	if event.is_action_released(&"delete"):
 		delete_parts()
-	elif event.is_action_pressed("copy"):
+	elif event.is_action_pressed(&"copy"):
 		copy_to(mouse_selection.get_mouse_position_3d() )
 	elif is_dragging():
 		_handle_drag_input(event)
 
 func _handle_drag_input(event: InputEvent) -> void:
-	if event.is_action_pressed("flip"):
+	if event.is_action_pressed(&"flip"):
 		flip()
-	if event.is_action_pressed("rotate clockwise"):
+	if event.is_action_pressed(&"rotate clockwise"):
 		smooth_rotate(-Rotation.INCREMENT)
-	if event.is_action_pressed("rotate counterclockwise"):
+	if event.is_action_pressed(&"rotate counterclockwise"):
 		smooth_rotate(Rotation.INCREMENT)
-	if event.is_action_released("select"):
+	if event.is_action_released(&"select"):
 		stop_dragging()
 
 func _on_mouse_selection_selected_single(node: Node3D, center: Vector3) -> void:

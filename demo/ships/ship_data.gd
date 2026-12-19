@@ -16,7 +16,8 @@ enum PartError {
 	IS_NULL = 1 << 0,
 	OUT_OF_BOUNDS = 1 << 1,
 	OVERLAP = 1 << 2,
-	INCORRECT_SIZE_BYTES = 1 << 3
+	UNCONNECTED = 1 << 3,
+	INCORRECT_SIZE_BYTES = 1 << 4
 }
 enum PlacementError {
 	OK = 0,
@@ -474,6 +475,7 @@ func _create_part(part_data: PartData, rect: Rect2i, rotation: Rotation.Discrete
 func connect_parts(part_id: int, neighbor_id: int) -> void:
 	if neighbor_id != NULL_PART_ID:
 		_part_clusters.union_sets(neighbor_id, part_id)
+	assert(0 <= part_id and 0 <= neighbor_id)
 
 func _connect_part_to_grid(part_id: int, boundary: int, rect: Rect2i) -> void:
 	_ship_bounds = rect if _ship_bounds.size == Vector2i.ZERO else _ship_bounds.merge(rect)
@@ -504,7 +506,7 @@ func deserialize(from_bytes: PackedByteArray) -> int:
 	while _part_bytes.get_available_bytes() > 0:
 		error |= _deserialize_part()
 	if PRINT_ERRORS and error != PartError.OK:
-		push_error("ShipData#%d failed to deserialize parts: " % id + Globals.format_enum(error, PartError) )
+		push_error(to_string() + " failed to deserialize parts: " + Globals.format_enum(error, PartError, ", ") )
 	calculate_stats()
 	return error
 

@@ -1,0 +1,37 @@
+{
+	"ABCD": {
+		"tier": 0,
+		"group": "test",
+		"display_name": "Explosive Rounds",
+		"part_code": "NULL",
+		"category_names": "LIGHT_ARMOR | HEAVY_ARMOR",
+		"cost_data": {
+			"alloy": 0.0,
+			"military_science": 0.0,
+			"crystals": 0.0
+		},
+		"flat_data": {
+			"hp": 50.0
+		},
+		"multiplier_data": {
+			"hp": 2.0
+		}
+	},
+	"DCBA": {
+		"tier": 0,
+		"group": "test",
+		"part_code": "NULL",
+		"category_names": "LIGHT_ARMOR",
+		"cost_data": {
+			"alloy": 0.0,
+			"military_science": 0.0,
+			"crystals": 0.0
+		},
+		"flat_data": {
+			"hp": 50.0
+		},
+		"multiplier_data": {
+			"hp": 2.0
+		}
+	}
+}

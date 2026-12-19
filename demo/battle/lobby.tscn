@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dkcs4q50d0xwa" path="res://battle/battle_settings.tscn" id="2_q5lbn"]
 [ext_resource type="PackedScene" uid="uid://dr4y0i4ikrvlg" path="res://battle/team/team_settings.tscn" id="3_0tkb2"]
 [ext_resource type="PackedScene" uid="uid://b2kacfltjuvi0" path="res://chat/chat_box.tscn" id="4_lqpd0"]
+[ext_resource type="Texture2D" uid="uid://bi82jk58vvcwk" path="res://icons/flag.png" id="4_q6wwu"]
 [ext_resource type="PackedScene" uid="uid://b171aeam03jlf" path="res://battle/team/team_stats.tscn" id="6_0tkb2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_220ih"]
@@ -36,16 +37,16 @@ content_margin_left = 20.0
 content_margin_top = 22.0
 content_margin_right = 25.0
 content_margin_bottom = 30.0
-bg_color = Color(0.5, 0.5, 0.5, 1)
+bg_color = Color(0.5, 0.25, 0.25, 1)
 border_width_bottom = 10
-border_color = Color(0.25, 0.25, 0.25, 1)
+border_color = Color(0.25, 0.125, 0.125, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbquw"]
 content_margin_left = 20.0
 content_margin_top = 32.0
 content_margin_right = 25.0
 content_margin_bottom = 20.0
-bg_color = Color(0.5, 0.5, 0.5, 1)
+bg_color = Color(0.5019608, 0.2509804, 0.2509804, 1)
 border_width_top = 10
 border_color = Color(0.8, 0.8, 0.8, 0)
 
@@ -140,17 +141,19 @@ text = "Start game"
 
 [node name="SurrenderButton" type="Button" parent="VBoxContainer/HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1022584164]
 layout_mode = 2
-size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/icon_max_width = 40
 theme_override_styles/normal = SubResource("StyleBoxFlat_lqpd0")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_rbquw")
 theme_override_styles/hover = SubResource("StyleBoxFlat_lqpd0")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_lqpd0")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_rbquw")
 text = "Surrender"
+icon = ExtResource("4_q6wwu")
 
 [node name="FoldableContainer" type="FoldableContainer" parent="VBoxContainer/HBoxContainer/ScrollContainer/MarginContainer/VBoxContainer" unique_id=1341181575]
 layout_mode = 2

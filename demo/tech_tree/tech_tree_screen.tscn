@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bhlx5h5wqpfo8"]
+
+[ext_resource type="Script" uid="uid://4iao0p7ww8cd" path="res://tech_tree/tech_tree_screen.gd" id="1_umb0g"]
+[ext_resource type="Texture2D" uid="uid://by2clum4xu507" path="res://icons/hexagons.png" id="2_numxc"]
+[ext_resource type="PackedScene" uid="uid://dt4dy48fd0mvk" path="res://battle/resource_counter.tscn" id="3_umb0g"]
+
+[sub_resource type="Gradient" id="Gradient_53o3s"]
+colors = PackedColorArray(0, 0.5019608, 0.39215687, 1, 0.26999998, 0.37950003, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kcwqr"]
+gradient = SubResource("Gradient_53o3s")
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_53o3s"]
+texture = SubResource("GradientTexture2D_kcwqr")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jiiee"]
+content_margin_left = 25.0
+content_margin_top = 15.0
+content_margin_right = 25.0
+content_margin_bottom = 15.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="TechTreeScreen" type="PanelContainer" unique_id=1308603484 node_paths=PackedStringArray("branch_container")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_53o3s")
+script = ExtResource("1_umb0g")
+branch_container = NodePath("ScrollContainer/MarginContainer/Branches")
+
+[node name="Background" type="TextureRect" parent="." unique_id=901114342]
+layout_mode = 2
+texture = ExtResource("2_numxc")
+stretch_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1556005885]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=743303100]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jiiee")
+
+[node name="ResourceCounter" parent="MarginContainer/PanelContainer" unique_id=853580642 instance=ExtResource("3_umb0g")]
+layout_mode = 2
+offset_transform_position = Vector2(50, 50)
+columns = 6
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1374142445]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=1710286092]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 150
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Branches" type="HFlowContainer" parent="ScrollContainer/MarginContainer" unique_id=1019351211]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3

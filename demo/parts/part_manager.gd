@@ -90,7 +90,7 @@ var _parts: Dictionary[String, PartData] = {}
 
 func _init() -> void:
 	var error_flags := load_json(PARTS_JSON_PATH)
-	print("(PartManager) Parts loaded: %s" % TypeChecker.format_enum(error_flags, LoadError) )
+	print("(PartManager) Parts loaded: %s" % TypeChecker.format_flags(error_flags, LoadError) )
 
 func clear() -> void:
 	_parts.clear()

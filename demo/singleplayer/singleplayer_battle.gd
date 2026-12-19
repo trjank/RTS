@@ -49,8 +49,8 @@ func pwd() -> void:
 
 func load_files_and_print() -> void:
 	var error_flags := load_files()
-	broadcast("Load status: %s" % TypeChecker.format_enum(error_flags, Battle.SaveError) )
+	broadcast("Load status: %s" % TypeChecker.format_flags(error_flags, Battle.SaveError) )
 
 func save_files_and_print() -> void:
 	var error_flags := save_files()
-	broadcast("Save status: %s" % TypeChecker.format_enum(error_flags, Battle.SaveError) )
+	broadcast("Save status: %s" % TypeChecker.format_flags(error_flags, Battle.SaveError) )

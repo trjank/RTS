@@ -1,8 +1,7 @@
 class_name Part extends Sprite3D
 
 var data: PartData:
-	get = get_data,
-	set = set_data
+	get = get_data, set = set_data
 var battle: Battle
 
 var _ship: Ship

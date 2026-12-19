@@ -2,8 +2,7 @@ class_name Design extends Node
 
 signal slot_changed(new_slot: int)
 
-const SELECTED_COLOR := Color(2.454, 1.027, 1.027, 1.0)
-# NOTE: This prefix ensures random text does not destroy the current ship
+## This prefix ensures random text does not destroy the current ship
 const SHIP_STRING_PREFIX := "ship"
 const SHIP_STRING_DELIMETER := "%"
 # NOTE: a 128x128 grid may result in a 4096x4096 px image (so try not to go beyond it)
@@ -13,6 +12,7 @@ const LARGE_GRID  := Vector2i(64, 64)
 const HUGE_GRID   := Vector2i(128, 128)
 const GRID_SIZES: Array[Vector2i] = [SMALL_GRID, MEDIUM_GRID, LARGE_GRID, HUGE_GRID]
 
+@export var error_messages: Dictionary[ShipData.PartError, String] = {}
 @export var part_selection: PartSelection
 @export var parts_container: PartsContainer
 @export var fleet_container: FleetContainer
@@ -30,11 +30,13 @@ var fleet: Fleet:
 
 func _ready() -> void:
 	Account.me.fleet_changed.connect(set_fleet)
+	fleet_container.button_group = ButtonGroup.new()
 	fleet = Account.me.fleet
 	slot = 0
+	_set_ship()
 
 func get_ship() -> ShipData:
-	return fleet.get_ship(slot)
+	return fleet.get_ship(slot) if fleet != null else null
 
 func set_fleet(new_fleet: Fleet) -> void:
 	if fleet == new_fleet:
@@ -43,44 +45,50 @@ func set_fleet(new_fleet: Fleet) -> void:
 		fleet.ship_changed.disconnect(_on_fleet_ship_changed)
 	if new_fleet != null:
 		new_fleet.ship_changed.connect(_on_fleet_ship_changed)
+	fleet_container.fleet = new_fleet
 	fleet = new_fleet
-	fleet_container.fleet = fleet
 	grid.clear_cache()
+	slot = -1
 
 func set_slot(new_slot: int) -> void:
-	if fleet == null or slot == new_slot or new_slot < 0 or fleet.size <= new_slot:
+	if new_slot == slot:
 		return
-	fleet_container.get_button(slot).self_modulate = Color.WHITE
-	fleet_container.get_button(new_slot).self_modulate = SELECTED_COLOR
+	if is_node_ready() and fleet != null and 0 <= new_slot and new_slot < fleet.size:
+		fleet_container.get_button(new_slot).button_pressed = true
 	slot = new_slot
-	grid.ship = get_ship()
-	grid.cache()
-	stats_box.ship = get_ship()
-	slot_changed.emit(slot)
+	_set_ship()
+	slot_changed.emit(new_slot)
 
-func save() -> void:
-	if grid.ship == null:
+func _set_ship(new_ship := get_ship() ) -> void:
+	if not is_node_ready():
 		return
+	grid.ship = new_ship
+	grid.cache()
+	stats_box.ship = new_ship
+
+func save() -> bool:
+	if grid.ship == null:
+		return false
 	part_selection.move_parts()
 	var error_flags := grid.save()
-	if error_flags != ShipData.PartError.OK or not grid.ship.are_parts_connected():
-		return popup_error_message(error_flags)
-	grid.ship.generate_image()
-	grid.ship.generate_thumbnail()
-	grid.ship.calculate_stats()
-	grid.ship.save()
+	if error_flags == ShipData.PartError.OK:
+		return _save_ship(grid.ship)
+	popup_error_message(error_flags)
+	return false
 
-func popup_error_message(error_flags: int) -> void:
-	var error_message := "Failed to save for the following reasons:\n\n"
-	if error_flags & ShipData.PartError.IS_NULL:
-		error_message += "NULL part (PLEASE REPORT THIS BUG)\n"
-	if error_flags & ShipData.PartError.OUT_OF_BOUNDS:
-		error_message += "Part is out of bounds\n"
-	if error_flags & ShipData.PartError.OVERLAP:
-		error_message += "Parts are overlapping\n"
-	elif not grid.ship.are_parts_connected():
-		error_message += "Parts are disconnected (%d clusters detected)\n" % grid.ship.count_part_clusters()
-	save_popup.dialog_text = error_message
+func _save_ship(ship: ShipData) -> bool:
+	ship.generate_image()
+	ship.generate_thumbnail()
+	ship.calculate_stats()
+	return ship.save()
+
+func undo() -> void:
+	part_selection.delete_parts()
+	grid.sync()
+
+func popup_error_message(error_flags: int = ShipData.PartError.OK) -> void:
+	var error_message := Flags.format_custom(error_flags, error_messages, "\n")
+	save_popup.dialog_text = "Failed to save for the following reasons:\n" + error_message
 	save_popup.show()
 
 func _create_new_ship() -> bool:
@@ -88,32 +96,6 @@ func _create_new_ship() -> bool:
 	ship.grid_size = SMALL_GRID
 	Globals.ship_db.create_ship(ship)
 	return fleet.set_ship(slot, ship) and fleet.save_ships()
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("save"):
-		save()
-	if event.is_action_pressed("undo"):
-		part_selection.delete_parts()
-		grid.sync()
-
-func _on_grid_save_changed(ship: ShipData, saved: bool) -> void:
-	var ship_slot := fleet._ships.find(ship)
-	fleet_container.get_button(ship_slot).saved = saved
-
-func _on_parts_container_part_clicked(part_data: PartData) -> void:
-	if fleet == null:
-		return
-	if get_ship() == null:
-		_create_new_ship()
-	part_selection.spawn_part_at_mouse(part_data)
-	part_selection.begin_dragging()
-
-func _on_fleet_ship_changed(new_ship: ShipData, which_slot: int) -> void:
-	if slot != which_slot:
-		return
-	grid.ship = new_ship
-	grid.cache()
-	stats_box.ship = new_ship
 
 func convert_ship_to_string(ship_data := grid.ship) -> String:
 	if ship_data == null:
@@ -131,6 +113,29 @@ func load_ship_from_string(ship_string: String) -> int:
 	var error := grid.ship.deserialize(bytes)
 	grid.sync(false)
 	return error
+
+func _on_grid_save_changed(ship: ShipData, saved: bool) -> void:
+	var ship_slot := fleet._ships.find(ship)
+	fleet_container.get_button(ship_slot).saved = saved
+
+func _on_parts_container_part_clicked(part_data: PartData) -> void:
+	if fleet == null:
+		return
+	if get_ship() == null:
+		_create_new_ship()
+	part_selection.spawn_part_at_mouse(part_data)
+	part_selection.begin_dragging()
+
+func _on_fleet_ship_changed(new_ship: ShipData, which_slot: int) -> void:
+	if slot == which_slot:
+		_set_ship(new_ship)
+	assert(0 <= which_slot)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"save"):
+		save()
+	if event.is_action_pressed(&"undo"):
+		undo()
 
 func _on_fleet_container_button_pressed(new_slot: int) -> void:
 	slot = new_slot

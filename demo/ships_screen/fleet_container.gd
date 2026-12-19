@@ -5,7 +5,7 @@ signal fleet_changed(new_fleet: Fleet)
 signal button_pressed(slot: int)
 signal pressed(which_fleet: Fleet)
 
-const MINI_ICONS: Dictionary[int, Texture] = {
+const SLOT_ICONS: Dictionary[int, Texture] = {
 	Fleet.CAPITAL_SHIP_SLOT: preload("res://icons/capital_ship.png")
 }
 const PREVIEW_Z_INDEX := 4096
@@ -15,7 +15,6 @@ const PREVIEW_Z_INDEX := 4096
 @export var ship_buttons: Container
 @export var active_label: Label
 @export var active_color := Color.WHITE
-# These require @tool annotation to update properly
 @export var active := false:
 	set = set_active
 @export var show_ships := true:
@@ -27,12 +26,15 @@ const PREVIEW_Z_INDEX := 4096
 
 var fleet: Fleet:
 	set = set_fleet
+var button_group: ButtonGroup:
+	set = set_button_group
 
 static func create() -> FleetContainer:
 	return preload("res://ships_screen/fleet_container.tscn").instantiate()
 
 func _ready() -> void:
 	update_ui()
+	update_buttons()
 	add_ships()
 
 func get_button(slot: int) -> ShipButton:
@@ -50,6 +52,10 @@ func set_fleet(new_fleet: Fleet) -> void:
 	add_ships()
 	fleet_changed.emit(fleet)
 
+func set_button_group(new_button_group: ButtonGroup) -> void:
+	button_group = new_button_group
+	update_buttons()
+
 func set_active(is_active: bool) -> void:
 	self_modulate = active_color if is_active else Color.WHITE
 	active = is_active
@@ -61,42 +67,22 @@ func set_show_ships(ships_visible: bool) -> void:
 
 func set_show_ship_names(names_visible: bool) -> void:
 	show_ship_names = names_visible
-	update_ui()
+	update_buttons()
 
 func set_button_size(new_button_size: Vector2) -> void:
-	button_size = new_button_size
-	update_ui()
+	button_size = new_button_size.maxf(0.0)
+	update_buttons()
 
-func clear_ships() -> void:
-	for button: ShipButton in ship_buttons.get_children():
-		button.queue_free()
-
-func update_button_sizes() -> void:
-	for button: ShipButton in ship_buttons.get_children():
-		button.custom_minimum_size = button_size
-
-func update_button_names() -> void:
-	for button: ShipButton in ship_buttons.get_children():
-		button.show_name = show_ship_names
-
-func add_ships() -> void:
+func add_ships() -> bool:
 	if not is_node_ready():
-		return
-	clear_ships()
+		return false
+	for button in ship_buttons.get_children():
+		button.queue_free()
 	if fleet == null:
-		return
+		return false
 	for slot in range(fleet.size):
 		_add_ship(fleet.get_ship(slot), slot)
-
-func _disconnect_old_fleet(old_fleet: Fleet) -> void:
-	old_fleet.renamed.disconnect(update_ui)
-	old_fleet.resized.disconnect(add_ships)
-	old_fleet.ship_changed.disconnect(_on_fleet_ship_changed)
-
-func _connect_new_fleet(new_fleet: Fleet) -> void:
-	new_fleet.renamed.connect(update_ui)
-	new_fleet.resized.connect(add_ships)
-	new_fleet.ship_changed.connect(_on_fleet_ship_changed)
+	return true
 
 func update_ui() -> void:
 	if not is_node_ready():
@@ -107,8 +93,12 @@ func update_ui() -> void:
 		_set_ui()
 	ship_buttons.visible = show_ships
 	active_label.visible = active
-	update_button_names()
-	update_button_sizes()
+
+func update_buttons() -> void:
+	if not is_node_ready():
+		return
+	for button in ship_buttons.get_children():
+		_update_button(button)
 
 func _set_ui() -> void:
 	id_label.text = "Fleet #%d" % fleet.id
@@ -123,15 +113,22 @@ func _clear_ui() -> void:
 func update_slot(new_ship: ShipData, slot: int) -> bool:
 	return fleet.set_ship(slot, new_ship) and fleet.save_ships()
 
+func _update_button(button: ShipButton) -> void:
+	button.custom_minimum_size = button_size
+	button.show_name = show_ship_names
+	button.button_group = button_group
+	button.toggle_mode = button_group != null
+
 func _add_ship(ship: ShipData, slot: int) -> void:
 	var button := ShipButton.create()
 	button.ship = ship
 	button.in_fleet = true
-	button.mini_icon = MINI_ICONS.get(slot)
-	button.show_name = show_ship_names
-	button.custom_minimum_size = button_size
+	button.mini_icon = SLOT_ICONS.get(slot)
 	ship_buttons.add_child(button)
-	#
+	_update_button(button)
+	_connect_button_signals(button, slot)
+
+func _connect_button_signals(button: ShipButton, slot: int) -> void:
 	button.ship_changed.connect(update_slot.bind(slot) )
 	button.pressed.connect(button_pressed.emit.bind(slot) )
 
@@ -163,6 +160,16 @@ func delete_fleet() -> bool:
 	var success := fleet == null or fleet.delete()
 	fleet = null
 	return success
+
+func _disconnect_old_fleet(old_fleet: Fleet) -> void:
+	old_fleet.renamed.disconnect(update_ui)
+	old_fleet.resized.disconnect(add_ships)
+	old_fleet.ship_changed.disconnect(_on_fleet_ship_changed)
+
+func _connect_new_fleet(new_fleet: Fleet) -> void:
+	new_fleet.renamed.connect(update_ui)
+	new_fleet.resized.connect(add_ships)
+	new_fleet.ship_changed.connect(_on_fleet_ship_changed)
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():

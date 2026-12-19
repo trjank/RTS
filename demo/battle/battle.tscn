@@ -19,7 +19,7 @@
 [ext_resource type="Script" uid="uid://bik86tpi3rs78" path="res://battle/friendly_fire_indicator.gd" id="12_ju8jl"]
 [ext_resource type="PackedScene" uid="uid://oc5d3yynpjkv" path="res://battle/lobby.tscn" id="14_220ih"]
 [ext_resource type="Theme" uid="uid://dvohqp43tbtev" path="res://battle/navigation_button.tres" id="14_ju8jl"]
-[ext_resource type="PackedScene" uid="uid://bhlx5h5wqpfo8" path="res://singleplayer/tech_tree.tscn" id="14_xmbur"]
+[ext_resource type="PackedScene" uid="uid://bhlx5h5wqpfo8" path="res://tech_tree/tech_tree_screen.tscn" id="14_xmbur"]
 [ext_resource type="Texture2D" uid="uid://bs07360l3vc3q" path="res://icons/chat.png" id="15_ihybe"]
 [ext_resource type="Texture2D" uid="uid://c1fkfssn7ug34" path="res://icons/beaker.png" id="17_xmbur"]
 [ext_resource type="PackedScene" uid="uid://ctal01hmjjewl" path="res://explosion/explosions.tscn" id="20_sf8fp"]
@@ -46,10 +46,6 @@ content_margin_top = 15.0
 content_margin_right = 15.0
 content_margin_bottom = 15.0
 bg_color = Color(0, 0, 0, 0.7058824)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 
 [sub_resource type="Environment" id="Environment_70s20"]
 background_mode = 3
@@ -72,7 +68,7 @@ material = SubResource("StandardMaterial3D_7fucf")
 radius = 0.05
 height = 0.1
 
-[node name="Battle" type="Node" unique_id=1421054269 node_paths=PackedStringArray("world", "round_timer", "countdown_timer", "players_container", "fleet_container", "mouse_selection", "resource_counter", "info_container", "buttons_container", "explosions", "shockwaves", "lobby", "chat_box", "tech_tree", "tech_tree_button")]
+[node name="Battle" type="Node" unique_id=1421054269 node_paths=PackedStringArray("world", "round_timer", "countdown_timer", "players_container", "fleet_container", "mouse_selection", "resource_counter", "info_container", "buttons_container", "explosions", "shockwaves", "lobby", "chat_box", "tech_tree_screen", "tech_tree_button")]
 script = ExtResource("1_nohcx")
 world = NodePath("World")
 round_timer = NodePath("RoundTimer")
@@ -87,7 +83,7 @@ explosions = NodePath("World/Explosions")
 shockwaves = NodePath("World/Shockwaves")
 lobby = NodePath("UI/Lobby")
 chat_box = NodePath("UI/HSplitContainer/ChatBox")
-tech_tree = NodePath("UI/TechTree")
+tech_tree_screen = NodePath("UI/TechTreeScreen")
 tech_tree_button = NodePath("UI/HBoxContainer/TechTreeButton")
 metadata/_custom_type_script = "uid://bvfy718iilaa1"
 
@@ -157,12 +153,7 @@ theme_override_constants/separation = 50
 
 [node name="ResourceCounter" parent="UI/PanelContainer/HBoxContainer" unique_id=853580642 instance=ExtResource("3_sf8fp")]
 layout_mode = 2
-
-[node name="TimeIcon" parent="UI/PanelContainer/HBoxContainer/ResourceCounter" index="6" unique_id=1719858967]
-visible = true
-
-[node name="TimeCount" parent="UI/PanelContainer/HBoxContainer/ResourceCounter" index="7" unique_id=313351373]
-visible = true
+show_time = true
 
 [node name="SelectionInfo" type="GridContainer" parent="UI/PanelContainer/HBoxContainer" unique_id=969598229 node_paths=PackedStringArray("count_label")]
 visible = false
@@ -377,7 +368,7 @@ theme_override_constants/outline_size = 2
 text = "Formation: LINE"
 script = ExtResource("4_7fucf")
 
-[node name="TechTree" parent="UI" unique_id=1412419952 instance=ExtResource("14_xmbur")]
+[node name="TechTreeScreen" parent="UI" unique_id=1412419952 instance=ExtResource("14_xmbur")]
 visible = false
 layout_mode = 1
 
@@ -482,5 +473,4 @@ one_shot = true
 [connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timer_timeout"]
 
 [editable path="UI/FleetContainer"]
-[editable path="UI/PanelContainer/HBoxContainer/ResourceCounter"]
 [editable path="UI/PanelContainer/HBoxContainer/SelectionInfo2"]

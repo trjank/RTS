@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://de8l37jlhwdn5"]
+
+[ext_resource type="Script" uid="uid://bewh54o6houhh" path="res://tech_tree/tech_tree_branch.gd" id="1_e47r2"]
+
+[node name="TechTreeBranch" type="HBoxContainer" unique_id=1977973198 node_paths=PackedStringArray("group_label")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 25
+script = ExtResource("1_e47r2")
+group_label = NodePath("GroupLabel")
+
+[node name="GroupLabel" type="Label" parent="." unique_id=626390765]
+layout_mode = 2
+text = "GROUP NAME"

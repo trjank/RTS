@@ -1,6 +1,14 @@
 class_name PartData extends RefCounted
 
-signal image_changed()
+signal image_changed
+
+enum Category {
+	NONE = 0,
+	LIGHT_ARMOR = 1 << 0,
+	HEAVY_ARMOR = 1 << 1,
+	WEAPON = 1 << 2,
+	ALL = LIGHT_ARMOR | HEAVY_ARMOR | WEAPON
+}
 
 const DEFAULT_SIZE := Vector2i.ONE
 const MIN_SIZE := 1
@@ -27,16 +35,15 @@ var subtype := ""
 var name := ""
 var tab := ""
 var description := ""
+var category := Category.NONE
 var image := ImageAsset.NOT_FOUND:
 	set = set_image
 var image_path: String:
-	get = get_image_path,
-	set = set_image_path
+	get = get_image_path, set = set_image_path
 var cost := StrategicResources.new():
 	set = set_cost
 var cost_data: Dictionary:
-	get = get_cost_data,
-	set = set_cost_data
+	get = get_cost_data, set = set_cost_data
 var y := 0.0:
 	set = set_y
 var hp := 0.0

@@ -1,7 +1,6 @@
 class_name Grid extends MeshInstance3D
 
-# NOTE: If the ship does not save properly, try force_recalculate_error()
-
+signal resized(new_size: Vector2i)
 signal ship_changed(grid: Grid)
 signal save_changed(some_ship: ShipData, saved: bool)
 
@@ -9,7 +8,7 @@ const MIN_GRID_SIZE := Vector2i.ONE
 const MAX_CACHE_SIZE := 30
 const RECALCULATE_ERROR := -1
 
-@export var grid_center_marker: MeshInstance3D
+@export var center_marker: MeshInstance3D
 
 var _parts: Node3D
 var _parts_cache: Dictionary[ShipData, Node3D] = {}
@@ -23,65 +22,67 @@ var ship: ShipData:
 func _ready() -> void:
 	size = MIN_GRID_SIZE
 
+func is_cached(which_ship := ship) -> bool:
+	return which_ship in _parts_cache
+
+func get_center() -> Vector3:
+	return 0.5 * Measurement.METERS_PER_TILE * Vector3(size.x, 0.0, size.y)
+
+func get_global_center() -> Vector3:
+	return to_global(get_center() )
+
 func set_size(new_size: Vector2i) -> void:
-	size = new_size.max(MIN_GRID_SIZE)
-	mesh.size = Measurement.METERS_PER_TILE * size
-	mesh.center_offset.x = 0.5 * mesh.size.x
-	mesh.center_offset.z = 0.5 * mesh.size.y
-	grid_center_marker.position = mesh.center_offset
-	set_instance_shader_parameter("num_tiles", Vector2(size) )
+	new_size = new_size.max(MIN_GRID_SIZE)
+	if size == new_size:
+		return
+	size = new_size
+	update_ui()
+	resized.emit(new_size)
 
 func set_ship(new_ship: ShipData) -> void:
-	if ship == new_ship:
+	if new_ship == ship:
 		return
 	if ship != null:
 		_clear_ship()
 	ship = new_ship
-	if ship != null:
-		_load_ship()
-	else:
-		size = Vector2i.ZERO
+	_load_ship()
 	ship_changed.emit(self)
+
+func update_ui() -> void:
+	if not is_node_ready():
+		return
+	var center := get_center()
+	center_marker.position = center
+	mesh.center_offset = center
+	mesh.size = Measurement.METERS_PER_TILE * size
+	set_instance_shader_parameter("num_tiles", Vector2(size) )
 
 ## Used in case that parts are modified or reparented outside this class
 func force_recalculate_error() -> void:
 	_update_error(RECALCULATE_ERROR)
 
-func is_cached(which_ship := ship) -> bool:
-	return which_ship in _parts_cache
+func cache() -> bool:
+	return ship != null and _parts != null and _pop_cache() and _parts_cache.set(ship, _parts)
 
-func cache() -> void:
-	if MAX_CACHE_SIZE <= _parts_cache.size():
-		_parts_cache.erase(_parts_cache.keys()[0] )
-	if ship != null and _parts != null:
-		_parts_cache[ship] = _parts
+func _pop_cache() -> bool:
+	return _parts_cache.size() < MAX_CACHE_SIZE or _parts_cache.erase(_find_ship_to_pop() )
 
-func uncache(which_ship := ship) -> void:
-	if not which_ship in _parts_cache:
+func _find_ship_to_pop() -> ShipData:
+	# TODO: Make this use a priority queue
+	for ship_data in _parts_cache:
+		return ship_data
+	return null
+
+func uncache(ship_data := ship) -> void:
+	if not ship_data in _parts_cache:
 		return
-	_parts_cache[which_ship].queue_free()
-	_parts_cache.erase(which_ship)
+	_delete_cached_ship(ship_data)
+	_parts_cache.erase(ship_data)
 
 func clear_cache() -> void:
-	_parts_cache.keys().all(uncache)
-
-func _clear_ship() -> void:
-	if ship in _parts_cache:
-		Main.toggle_node(_parts, false)
-	else:
-		_parts.queue_free()
-		_error_cache.erase(ship)
-	ship.resized.disconnect(set_size)
-	_parts = null
-
-func _load_ship() -> void:
-	if ship in _parts_cache:
-		_parts = _parts_cache[ship]
-		Main.toggle_node(_parts, true)
-	else:
-		sync()
-	ship.resized.connect(set_size)
-	size = ship.grid_size
+	for ship_data in _parts_cache:
+		_delete_cached_ship(ship_data)
+	_parts_cache.clear()
 
 func add_part(part: Node) -> void:
 	if ship == null or not part is PartHitbox:
@@ -95,17 +96,18 @@ func save(lazy := true) -> int:
 	if lazy and _error_cache[ship] != RECALCULATE_ERROR:
 		return _error_cache[ship]
 	ship.clear()
+	var error_flags := _assemble_ship()
+	_update_error(error_flags)
+	return error_flags
+
+func _assemble_ship() -> int:
 	var error_flags: int = ShipData.PartError.OK
 	#
 	for node in _parts.get_children():
 		error_flags |= _save_part(node)
-	_update_error(error_flags)
+	if not ship.are_parts_connected():
+		error_flags |= ShipData.PartError.UNCONNECTED
 	return error_flags
-
-func _save_part(part: PartHitbox) -> ShipData.PartError:
-	var error := ship.add_part(part.data, part.get_top_left_corner(), part.discrete_rotation)
-	part.overlapping = error == ShipData.PartError.OVERLAP
-	return error
 
 func sync(lazy := true) -> void:
 	if ship == null or (lazy and _error_cache.get(ship, RECALCULATE_ERROR) != RECALCULATE_ERROR):
@@ -117,15 +119,54 @@ func sync(lazy := true) -> void:
 	if ship in _parts_cache:
 		_parts_cache[ship] = parts
 	_parts = parts
-	#
+	_rebuild_ship()
+
+func _rebuild_ship() -> void:
 	for part in ship.get_parts():
 		_load_part(part)
 	_update_error(ShipData.PartError.OK)
 
+func _clear_ship() -> void:
+	if ship in _parts_cache:
+		Main.toggle_node(_parts, false)
+	else:
+		_delete_ship()
+	ship.resized.disconnect(set_size)
+	_parts = null
+
+func _load_ship() -> void:
+	if ship == null:
+		return set_size(Vector2i.ZERO)
+	if ship in _parts_cache:
+		_show_cached_ship()
+	else:
+		sync()
+	ship.resized.connect(set_size)
+	size = ship.grid_size
+
+func _delete_ship() -> void:
+	_parts.queue_free()
+	_error_cache.erase(ship)
+
+func _delete_cached_ship(ship_data: ShipData) -> void:
+	if ship_data == ship:
+		return
+	_parts_cache[ship_data].queue_free()
+	_error_cache.erase(ship_data)
+
+func _show_cached_ship() -> void:
+	_parts = _parts_cache[ship]
+	Main.toggle_node(_parts, true)
+
 func _update_error(error: int) -> void:
-	var is_saved := error == ShipData.PartError.OK
+	var saved := error == ShipData.PartError.OK
 	_error_cache[ship] = error
-	save_changed.emit(ship, is_saved)
+	save_changed.emit(ship, saved)
+
+func _save_part(part: PartHitbox) -> ShipData.PartError:
+	var error := ship.add_part(part.data, part.get_top_left_corner(), part.discrete_rotation)
+	part.overlapping = error == ShipData.PartError.OVERLAP
+	return error
 
 func _load_part(ship_part: ShipDataPart) -> void:
 	var part := PartHitbox.create()
