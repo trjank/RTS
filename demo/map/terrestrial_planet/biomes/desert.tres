@@ -6,7 +6,7 @@
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
 
 [sub_resource type="Curve" id="Curve_7bgqa"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0.21308011), 0.0, 0.0, 0, 0, Vector2(1, 0.65611804), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_ejbmn"]
@@ -22,7 +22,7 @@ colors = PackedColorArray(1, 0.6445, 0.20999998, 1, 1, 0.41960785, 0.21176471, 1
 colors = PackedColorArray(1, 0.71, 0.39999998, 1, 0.47, 0.47, 0.47, 1)
 
 [sub_resource type="Gradient" id="Gradient_6lxdb"]
-colors = PackedColorArray(0, 0.8156863, 1, 1, 0, 1, 0.7166667, 1)
+colors = PackedColorArray(0, 0.4083333, 0.5, 1, 0, 0.5, 0.35833335, 1)
 
 [resource]
 script = ExtResource("5_ky8cn")

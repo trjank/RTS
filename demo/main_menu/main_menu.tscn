@@ -53,7 +53,7 @@ visible = false
 visible = false
 
 [node name="Background" type="TextureRect" parent="UI" parent_id_path=PackedInt32Array(1587574494) index="4" unique_id=1250786679]
-modulate = Color(1, 1, 1, 0.78431374)
+modulate = Color(1, 1, 1, 0.5882353)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -186,7 +186,7 @@ visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="HBoxContainer" parent="UI" parent_id_path=PackedInt32Array(1587574494) index="7" unique_id=825402867]
+[node name="HBoxContainer" parent="UI" parent_id_path=PackedInt32Array(1587574494) index="8" unique_id=825402867]
 visible = false
 
 [node name="RoundTimer" parent="." index="2" unique_id=1917002809]

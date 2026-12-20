@@ -1,6 +1,9 @@
 class_name TechTreeBranch extends HBoxContainer
 
+signal upgrade_pressed(upgrade: PartUpgrade)
+
 @export var group_label: Label
+@export var tiers_container: HBoxContainer
 
 var group := "":
 	set = set_group
@@ -31,7 +34,10 @@ func add_tier(tier: int) -> TechTreeTier:
 	if tier in _tiers:
 		return _tiers[tier]
 	var container := TechTreeTier.create()
-	add_child(container)
+	container.tier = tier
+	container.upgrade_pressed.connect(upgrade_pressed.emit)
+	tiers_container.add_child(container)
+	tiers_container.move_child(container, clampi(tier - 1, 0, tiers_container.get_child_count() - 1) )
 	_tiers[tier] = container
 	return container
 
@@ -39,8 +45,8 @@ func remove_tier(tier: int) -> bool:
 	var container := get_tier(tier)
 	if container == null or not container.is_empty():
 		return false
-	_tiers[tier].queue_free()
-	return true
+	container.queue_free()
+	return _tiers.erase(tier)
 
 ## NOTE: This does not detect changes to upgrade.group or upgrade.tier (use change_tier for that)
 func add_upgrade(upgrade: PartUpgrade) -> TechTreeButton:
@@ -49,6 +55,10 @@ func add_upgrade(upgrade: PartUpgrade) -> TechTreeButton:
 	var container := add_tier(upgrade.tier)
 	var button := container.add_upgrade(upgrade)
 	return button
+
+func activate_path(path: TechTreePath) -> void:
+	for tier in _tiers:
+		_tiers[tier].activate_path(path)
 
 func remove_upgrade(upgrade: PartUpgrade) -> bool:
 	return upgrade != null and get_tier(upgrade.tier) != null and (remove_tier(upgrade.tier) or get_tier(upgrade.tier).remove_upgrade(upgrade) )

@@ -6,7 +6,7 @@
 colors = PackedColorArray(1, 0.541, 0.45999998, 1, 1, 1, 1, 1)
 
 [sub_resource type="Curve" id="Curve_3oq4w"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0.30590713), 0.0, 0.0, 0, 0, Vector2(1, 0.64556956), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_tbdum"]
@@ -21,7 +21,7 @@ colors = PackedColorArray(1.8247963, 0.6369314, 0, 1, 1, 0, 0, 1)
 colors = PackedColorArray(0, 0, 0, 1, 0.16924527, 0.1692453, 0.16924527, 1)
 
 [sub_resource type="Gradient" id="Gradient_anvl2"]
-colors = PackedColorArray(1.8247963, 0.39935842, 0, 1, 1.8247963, 0, 0, 1)
+colors = PackedColorArray(2.844042, 0.7373133, 0, 1, 2.844042, 0.4625225, 0, 1)
 
 [resource]
 script = ExtResource("1_3oq4w")
@@ -32,5 +32,6 @@ flat_color_gradient = SubResource("Gradient_73uy3")
 steep_color_gradient = SubResource("Gradient_y85u7")
 shore_color_gradient = SubResource("Gradient_fk1j4")
 water_color_gradient = SubResource("Gradient_anvl2")
+water_viscosity = 0.15
 temperature_humidity = Vector2(1, 0)
 metadata/_custom_type_script = "uid://c8v3w6nluuvtf"

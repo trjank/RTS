@@ -3,7 +3,6 @@ class_name Scenery extends Node3D
 
 const MIN_MASS := 0.0
 const MAX_MASS := 1.0e10
-const ROMAN_NUMERAL_TABLE: PackedStringArray = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 
 # NOTE: Do NOT use preload (this variable is static)
 static var subtypes: Dictionary[String, PackedScene] = {
@@ -46,9 +45,6 @@ func _ready() -> void:
 
 func get_target() -> SceneryTarget:
 	return _target
-
-func get_roman_numeral() -> String:
-	return ROMAN_NUMERAL_TABLE[index] if index < ROMAN_NUMERAL_TABLE.size() else ""
 
 func set_index(new_index: int) -> void:
 	index = maxi(new_index, 0)

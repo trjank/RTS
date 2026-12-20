@@ -51,6 +51,13 @@ static var PROPERTIES: Dictionary[String, Variant.Type] = {
 	"retrofit_cost_multiplier": TYPE_FLOAT
 }
 
+@export var ui_visible := true:
+	set = set_ui_visible
+@export var tech_tree_enabled := false:
+	set = set_tech_tree_enabled
+@export var display_name := "Battle":
+	set = set_display_name
+@export var announcer_name := "Server"
 @export var world: Node3D
 @export var round_timer: Timer
 @export var countdown_timer: Timer
@@ -66,13 +73,6 @@ static var PROPERTIES: Dictionary[String, Variant.Type] = {
 @export var chat_box: ChatBox
 @export var tech_tree_screen: TechTreeScreen
 @export var tech_tree_button: Button
-@export var ui_visible := true:
-	set = set_ui_visible
-@export var tech_tree_enabled := false:
-	set = set_tech_tree_enabled
-@export var display_name := "Battle":
-	set = set_display_name
-@export var announcer_name := "Server"
 
 var rng := RandomNumberGenerator.new()
 var chat_log := ChatLog.new():
@@ -84,7 +84,7 @@ var map_data := {}
 var map_depth_limit := 5
 var gamemode: Gamemode:
 	set = set_gamemode
-var tech_tree := TechTree.get_default():
+var tech_tree: TechTree:
 	set = set_tech_tree
 var plane := Plane.PLANE_XZ:
 	set = set_plane
@@ -131,7 +131,7 @@ func _ready() -> void:
 	_update_tech_tree_visibility()
 	Account.me.fleet_changed.connect(fleet_container.set_fleet)
 	fleet_container.fleet = Account.me.fleet
-	tech_tree_screen.tech_tree = tech_tree
+	tech_tree = TechTree.get_default()
 	mouse_selection.plane = plane
 	bind_commands()
 	bind_variables()
@@ -297,8 +297,8 @@ func set_plane(new_plane: Plane) -> void:
 	mouse_selection.plane = plane
 
 func set_tech_tree(new_tech_tree: TechTree) -> void:
-	if is_node_ready():
-		tech_tree_screen.tech_tree = new_tech_tree
+	for player in _players:
+		_players[player].tech_tree_path.tech_tree = new_tech_tree
 	tech_tree = new_tech_tree
 
 func set_ui_visible(is_visible: bool) -> void:
@@ -337,6 +337,7 @@ func set_me(new_me: Player) -> bool:
 	var old_me := me
 	me = new_me
 	resource_counter.resources = me.resources
+	tech_tree_screen.player = me
 	me_changed.emit(old_me, new_me)
 	return true
 
@@ -494,7 +495,7 @@ func generate_map() -> void:
 	_map_root = Node3D.new()
 	world.add_child(_map_root)
 	var error_flags := map.generate(_map_root, self, rng, scenery, map_depth_limit, map_data)
-	print("(Battle) Map generation: %s" % TypeChecker.format_flags(error_flags, Map.GenerationError, ", ", "OK") )
+	print("(Battle) Map generation: %s" % Flags.format(error_flags, Map.GenerationError, ", ", "OK") )
 	print("(Battle) Generated %d scenery objects" % map_data.get("scenery_count", 0) )
 
 func start_countdown() -> StartError:
@@ -568,6 +569,7 @@ func add_player(player_name: String, color := Color.WHITE, icon := Player.Icon.N
 	player._battle = self
 	player.team = _default_team
 	player.id = _player_count
+	player.tech_tree_path.tech_tree = tech_tree
 	_player_count += 1
 	_id_to_player[player.id] = player
 	player_joined.emit(player)

@@ -177,7 +177,7 @@ func _physics_process(dt: float) -> void:
 	energy += data.energy_per_sec * dt
 
 func _process(_dt: float) -> void:
-	behavior_indicator.text = TypeChecker.format_flags(get_behavior_flags(), Behavior)
+	behavior_indicator.text = Flags.format(get_behavior_flags(), Behavior)
 	ui.global_rotation = Vector3.ZERO
 	hp_bar.value = hp
 	shield_bar.value = shield

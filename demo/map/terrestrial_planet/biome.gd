@@ -11,6 +11,7 @@ static var biomes: Array[Biome] = load("res://map/terrestrial_planet/biomes/biom
 @export var steep_color_gradient: Gradient
 @export var shore_color_gradient: Gradient
 @export var water_color_gradient: Gradient
+@export var water_viscosity := 4.0
 @export var temperature_humidity := Vector2.ZERO
 
 static func closer_biome(biome1: Biome, biome2: Biome, to: Vector2) -> Biome:

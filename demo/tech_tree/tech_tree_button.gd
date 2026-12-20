@@ -1,7 +1,6 @@
-@tool
 class_name TechTreeButton extends PanelContainer
 
-signal pressed
+signal pressed(which_upgrade: PartUpgrade)
 
 @export var active := true:
 	set = set_active
@@ -11,7 +10,7 @@ signal pressed
 @export var negative_color := Color.RED
 @export var resource_counter: ResourceCounter
 @export var name_label: Label
-@export var modifiers_label: Label
+@export var modifiers_label: RichTextLabel
 
 var upgrade: PartUpgrade:
 	set = set_upgrade
@@ -22,6 +21,7 @@ static func create() -> TechTreeButton:
 func _ready() -> void:
 	update_color()
 	update_ui()
+	update_modifiers()
 
 func set_active(is_active: bool) -> void:
 	active = is_active
@@ -48,21 +48,44 @@ func update_ui() -> void:
 	else:
 		_set_ui()
 
-func _get_number_color(value: float) -> Color:
-	return positive_color if value <= 0.0 else negative_color
+func add_flat_modifier(modifier: String, flat: float) -> void:
+	if is_zero_approx(flat):
+		return # Modifier has no effect
+	var color := negative_color if flat <= 0.0 else positive_color
+	modifiers_label.text += "[color=%s]%+.1f[/color] %s\n" % [color.to_html(), flat, modifier]
+
+func add_multiplier_modifier(modifier: String, multiplier: float) -> void:
+	if is_equal_approx(multiplier, 1.0):
+		return # Modifier has no effect
+	var percent := 100.0 * (multiplier - 1.0)
+	var color := negative_color if percent <= 0.0 else positive_color
+	modifiers_label.text += "[color=%s]%+.0f%%[/color] %s\n" % [color.to_html(), percent, modifier]
 
 func add_modifier(modifier: String, flat: float, multiplier: float) -> void:
-	var bb_code := ""
-	if not is_zero_approx(flat):
-		bb_code += "[color=%s]+%+.1f[/color] " % [_get_number_color(flat).to_html(), flat]
-	if not is_zero_approx(multiplier):
-		bb_code += "[color=%s]+%+.1f[/color] " % [_get_number_color(flat).to_html(), multiplier]
-	modifiers_label.text += bb_code + modifier + "\n" if bb_code != "" else ""
+	add_flat_modifier(modifier, flat)
+	add_multiplier_modifier(modifier, multiplier)
 
 func update_modifiers() -> void:
+	if not is_node_ready():
+		return
 	modifiers_label.text = ""
 	if upgrade == null:
 		return
+	for flat in upgrade._flat:
+		add_flat_modifier(flat, upgrade._flat[flat] )
+	for multiplier in upgrade._multipliers:
+		add_multiplier_modifier(multiplier, upgrade._multipliers[multiplier] )
+	_show_weapon_modifiers(upgrade.weapon_modifiers)
+
+func _show_weapon_modifiers(mods: WeaponModifiers) -> void:
+	if mods == WeaponModifiers.NONE:
+		return
+	add_modifier("damage", mods.flat_damage, mods.multiplier_damage)
+	add_modifier("energy", mods.flat_energy, mods.multiplier_energy)
+	add_modifier("energy drain", mods.flat_energy_drain, mods.multiplier_energy_drain)
+	add_modifier("cooldown", mods.flat_cooldown, mods.multiplier_cooldown)
+	add_modifier("range", mods.flat_range, mods.multiplier_range)
+	add_modifier("speed", mods.flat_speed, mods.multiplier_speed)
 
 func _clear_ui() -> void:
 	name_label.text = ""
@@ -83,4 +106,4 @@ func _disconnect_signals(old_upgrade: PartUpgrade) -> void:
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
-		pressed.emit()
+		pressed.emit(upgrade)

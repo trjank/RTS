@@ -6,6 +6,13 @@ signal group_changed(old_group: String, new_group: String)
 signal part_changed(old_part: PartData, new_part: PartData)
 signal categories_changed(old_categories: int, new_categories: int)
 
+enum Icon {
+	NONE,
+	DAMAGE,
+	ENERGY,
+	PART
+}
+
 const MIN_TIER := 0
 const MAX_GROUP_LENGTH := 64
 const MAX_NAME_LENGTH := 64
@@ -75,8 +82,8 @@ func get_weapon_modifier_data() -> Dictionary:
 func get_cost_data() -> Dictionary:
 	return cost.to_dict()
 
-func set_cost_data(new_cost_data: Dictionary) -> bool:
-	return cost.load_dict(new_cost_data)
+func set_cost_data(new_cost_data: Dictionary) -> void:
+	cost = StrategicResources.from_dict(new_cost_data, true)
 
 func get_flat(property: StringName) -> float:
 	return _flat.get(property, DEFAULT_FLAT_VALUE)
@@ -91,7 +98,7 @@ func get_multiplier(property: StringName) -> float:
 	return _multipliers.get(property, DEFAULT_MULTIPLIER_VALUE)
 
 func get_category_names() -> String:
-	return TypeChecker.format_flags(categories, PartData.Category)
+	return Flags.format(categories, PartData.Category)
 
 func get_part_code() -> String:
 	return part.get_code() if part != null else PartData.FALLBACK_CODE
@@ -102,11 +109,11 @@ func set_part_code(new_part_code: String) -> void:
 func set_cost(new_cost: StrategicResources) -> void:
 	cost = new_cost if new_cost != null else StrategicResources.NONE
 
-func set_weapon_modifier_data(new_weapon_modifier_data: Dictionary) -> bool:
-	return weapon_modifiers.load_dict(new_weapon_modifier_data)
+func set_weapon_modifier_data(new_weapon_modifier_data: Dictionary) -> void:
+	weapon_modifiers = WeaponModifiers.from_dict(new_weapon_modifier_data)
 
 func set_category_names(new_category_names: String) -> void:
-	categories = TypeChecker.parse_flags(new_category_names, PartData.Category)
+	categories = Flags.parse(new_category_names, PartData.Category)
 
 func set_part(new_part: PartData) -> void:
 	if new_part == part:

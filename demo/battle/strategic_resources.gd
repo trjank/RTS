@@ -31,7 +31,7 @@ var max_crystals := INF
 var max_science := INF
 
 static func to_str(resource_value: float) -> String:
-	return "%.1f" % resource_value if is_finite(resource_value) else "∞"
+	return ("%.1f" % resource_value).trim_suffix(".0") if is_finite(resource_value) else "∞"
 
 static func from_dict(dict: Dictionary, always_copy := false) -> StrategicResources:
 	var resources := StrategicResources.new()

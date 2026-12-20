@@ -5,6 +5,7 @@ signal display_name_changed(old_name: String, new_name: String)
 signal clan_changed(new_clan: String)
 signal icon_changed(new_icon: Texture2D)
 signal status_changed(new_status: Status)
+signal tech_tree_path_changed(new_tech_tree_path: TechTreePath)
 signal bot_status_changed
 signal updated
 
@@ -109,7 +110,10 @@ func set_resources(new_resources: StrategicResources) -> void:
 	resources = new_resources if new_resources != null else resources
 
 func set_tech_tree_path(new_tech_tree_path: TechTreePath) -> void:
-	tech_tree_path = new_tech_tree_path if new_tech_tree_path != null else tech_tree_path
+	if new_tech_tree_path == tech_tree_path:
+		return
+	tech_tree_path = new_tech_tree_path if new_tech_tree_path != null else TechTreePath.new()
+	tech_tree_path_changed.emit(tech_tree_path)
 
 func set_id(new_id: int) -> void:
 	if new_id == id:

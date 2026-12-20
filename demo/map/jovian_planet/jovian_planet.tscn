@@ -14,6 +14,9 @@ height = 2.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hl5rp"]
 render_priority = 0
 shader = ExtResource("4_ag2gk")
+shader_parameter/noise_scale = 3.0
+shader_parameter/noise_strength = 1.0
+shader_parameter/noise_speed = 0.0
 shader_parameter/glint = 0.10000000149012
 shader_parameter/glint_concentration = 10.0
 shader_parameter/direct_light_color = Color(0, 3.5683625, 4.415934, 1)
@@ -51,7 +54,7 @@ mesh = SubResource("SphereMesh_fc2gh")
 [node name="Atmosphere" type="MeshInstance3D" parent="MeshInstance3D" index="0" unique_id=1057781130]
 transform = Transform3D(1, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000002, 0, 0, 0)
 material_override = SubResource("ShaderMaterial_hl5rp")
-instance_shader_parameters/density = 0.60800002888
+instance_shader_parameters/density = 0.3650000173375
 instance_shader_parameters/rim_strength = 10.0
 mesh = SubResource("SphereMesh_hl5rp")
 skeleton = NodePath("../..")

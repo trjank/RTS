@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://0fyjjfis4snd" path="res://icons/checkbox_checked_16x16.png" id="11_xoe5q"]
 [ext_resource type="Texture2D" uid="uid://b2acpj5cdrc2h" path="res://icons/checkbox_unchecked_16x16.png" id="12_n6xlw"]
 [ext_resource type="Texture2D" uid="uid://b7i3ye8e4fjyl" path="res://icons/menu_close.png" id="13_a2xc7"]
-[ext_resource type="Texture2D" uid="uid://ck0v4h6b2cxau" path="res://icons/search.png" id="17_b53wg"]
+[ext_resource type="Texture2D" uid="uid://ck0v4h6b2cxau" path="res://icons/search_dark.png" id="14_6dtug"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_hlxam"]
 color = Color(1, 1, 1, 1)
@@ -116,7 +116,7 @@ PopupMenu/icons/radio_checked = ExtResource("2_p3yeh")
 PopupMenu/icons/radio_checked_disabled = ExtResource("2_p3yeh")
 PopupMenu/icons/radio_unchecked = ExtResource("4_aul4i")
 PopupMenu/icons/radio_unchecked_disabled = ExtResource("5_p3yeh")
-PopupMenu/icons/search = ExtResource("17_b53wg")
+PopupMenu/icons/search = ExtResource("14_6dtug")
 PopupMenu/icons/submenu = ExtResource("8_p3yeh")
 PopupMenu/icons/submenu_mirrored = ExtResource("9_otvt3")
 PopupMenu/icons/unchecked = ExtResource("4_aul4i")

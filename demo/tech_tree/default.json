@@ -1,37 +1,146 @@
 {
-	"ABCD": {
-		"tier": 0,
-		"group": "test",
-		"display_name": "Explosive Rounds",
-		"part_code": "NULL",
-		"category_names": "LIGHT_ARMOR | HEAVY_ARMOR",
+	"WDT1": {
+		"tier": 1,
+		"group": "Damage",
+		"display_name": "Weapon damage",
+		"category_names": "WEAPON",
 		"cost_data": {
-			"alloy": 0.0,
-			"military_science": 0.0,
-			"crystals": 0.0
+			"science": 100.0,
 		},
-		"flat_data": {
-			"hp": 50.0
-		},
-		"multiplier_data": {
-			"hp": 2.0
+		"weapon_modifier_data": {
+			"multiplier_damage": 1.1
 		}
 	},
-	"DCBA": {
-		"tier": 0,
-		"group": "test",
-		"part_code": "NULL",
-		"category_names": "LIGHT_ARMOR",
+	"WDT2": {
+		"tier": 2,
+		"group": "Damage",
+		"display_name": "Weapon damage",
+		"category_names": "WEAPON",
 		"cost_data": {
-			"alloy": 0.0,
-			"military_science": 0.0,
-			"crystals": 0.0
+			"science": 150.0,
 		},
-		"flat_data": {
-			"hp": 50.0
-		},
-		"multiplier_data": {
-			"hp": 2.0
+		"weapon_modifier_data": {
+			"multiplier_damage": 1.1
 		}
-	}
+	},
+	"WDT3": {
+		"tier": 3,
+		"group": "Damage",
+		"display_name": "Weapon damage",
+		"category_names": "WEAPON",
+		"cost_data": {
+			"science": 200.0,
+		},
+		"weapon_modifier_data": {
+			"multiplier_damage": 1.1
+		}
+	},
+	"WDT4": {
+		"tier": 4,
+		"group": "Damage",
+		"display_name": "Weapon damage",
+		"category_names": "WEAPON",
+		"cost_data": {
+			"science": 250.0,
+		},
+		"weapon_modifier_data": {
+			"multiplier_damage": 1.1
+		}
+	},
+	"WDT5": {
+		"tier": 5,
+		"group": "Damage",
+		"display_name": "Weapon damage",
+		"category_names": "WEAPON",
+		"cost_data": {
+			"science": 300.0,
+		},
+		"weapon_modifier_data": {
+			"multiplier_damage": 1.1
+		}
+	},
+	"WET1": {
+		"tier": 1,
+		"group": "Energy",
+		"display_name": "Weapon energy",
+		"category_names": "WEAPON",
+		"cost_data": {
+			"science": 100.0,
+		},
+		"weapon_modifier_data": {
+			"multiplier_energy": 0.96
+		}
+	},
+	"WET2": {
+		"tier": 2,
+		"group": "Energy",
+		"display_name": "Weapon energy",
+		"category_names": "WEAPON",
+		"cost_data": {
+			"science": 150.0,
+		},
+		"weapon_modifier_data": {
+			"multiplier_energy": 0.96
+		}
+	},
+	"WET3": {
+		"tier": 3,
+		"group": "Energy",
+		"display_name": "Weapon energy",
+		"category_names": "WEAPON",
+		"cost_data": {
+			"science": 200.0,
+		},
+		"weapon_modifier_data": {
+			"multiplier_energy": 0.96
+		}
+	},
+	"WET4": {
+		"tier": 4,
+		"group": "Energy",
+		"display_name": "Weapon energy",
+		"category_names": "WEAPON",
+		"cost_data": {
+			"science": 250.0,
+		},
+		"weapon_modifier_data": {
+			"multiplier_energy": 0.96
+		}
+	},
+	"WET5": {
+		"tier": 5,
+		"group": "Energy",
+		"display_name": "Weapon energy",
+		"category_names": "WEAPON",
+		"cost_data": {
+			"science": 300.0,
+		},
+		"weapon_modifier_data": {
+			"multiplier_energy": 0.96
+		}
+	},
+	"WET6": {
+		"tier": 5,
+		"group": "Energy",
+		"display_name": "Weapon energy",
+		"category_names": "WEAPON",
+		"cost_data": {
+			"science": 300.0,
+		},
+		"weapon_modifier_data": {
+			"multiplier_energy": 0.96
+		}
+	},
+	"WET7": {
+		"tier": 5,
+		"group": "Energy",
+		"display_name": "Weapon energy",
+		"category_names": "WEAPON",
+		"cost_data": {
+			"science": 300.0,
+		},
+		"weapon_modifier_data": {
+			"multiplier_energy": 0.96
+		}
+	},
 }

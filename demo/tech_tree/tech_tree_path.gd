@@ -1,12 +1,14 @@
 class_name TechTreePath extends RefCounted
 
 signal cleared
+signal tech_tree_changed(new_tech_tree: TechTree)
 signal upgrade_added(upgrade: PartUpgrade)
 signal upgrade_removed(upgrade: PartUpgrade)
 
 var tech_tree: TechTree:
 	set = set_tech_tree
 
+var _tiers: Dictionary[String, int] = {}
 var _upgrades: Dictionary[String, PartUpgrade] = {}
 var _part_upgrades: Dictionary[PartData, PartUpgrade] = {}
 var _category_upgrades: Dictionary[PartData.Category, PartUpgrade] = {}
@@ -33,7 +35,10 @@ func has_code(code: String) -> bool:
 	return code in _upgrades
 
 func has_upgrade(upgrade: PartUpgrade) -> bool:
-	return upgrade != null and _upgrades.get(upgrade.code) == upgrade
+	return upgrade != null and _upgrades.get(upgrade.get_code() ) == upgrade
+
+func get_tier(group: String) -> int:
+	return _tiers.get(group, 0)
 
 func get_upgrade(code: String) -> PartUpgrade:
 	return _upgrades.get(code)
@@ -51,11 +56,14 @@ func get_category_upgrades(category: PartData.Category) -> Array[PartUpgrade]:
 	return tech_tree.get_category_upgrades(category).filter(has_upgrade)
 
 func set_tech_tree(new_tech_tree: TechTree) -> void:
+	if new_tech_tree == tech_tree:
+		return
 	if tech_tree != null:
 		_disconnect_signals(tech_tree)
 	if new_tech_tree != null:
 		_connect_signals(new_tech_tree)
 	tech_tree = new_tech_tree
+	tech_tree_changed.emit(new_tech_tree)
 
 func clear() -> void:
 	_upgrades.clear()
@@ -72,7 +80,7 @@ func remove_code(code: String) -> bool:
 func _add_upgrade(upgrade: PartUpgrade) -> bool:
 	if has_upgrade(upgrade):
 		return false
-	_upgrades[upgrade.code] = upgrade
+	_upgrades[upgrade.get_code() ] = upgrade
 	update_part(upgrade.part)
 	update_category(upgrade.categories)
 	upgrade_added.emit(upgrade)

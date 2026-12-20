@@ -118,8 +118,8 @@ func _on_upgrade_part_changed(old_part: PartData, new_part: PartData, upgrade: P
 	assert(upgrade != null)
 
 func _on_upgrade_categories_changed(old_categories: int, new_categories: int, upgrade: PartUpgrade) -> void:
-	TypeChecker.iterate_flags(old_categories & ~new_categories, _remove_category.bind(upgrade) )
-	TypeChecker.iterate_flags(new_categories & ~old_categories, _add_category.bind(upgrade) )
+	Flags.iterate(old_categories & ~new_categories, _remove_category.bind(upgrade) )
+	Flags.iterate(new_categories & ~old_categories, _add_category.bind(upgrade) )
 	assert(upgrade != null)
 
 func _add_part(part: PartData, upgrade: PartUpgrade) -> void:

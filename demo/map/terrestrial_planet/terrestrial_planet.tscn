@@ -4,12 +4,15 @@
 [ext_resource type="Script" uid="uid://d3piswu2k7xgg" path="res://map/terrestrial_planet/terrestrial_planet.gd" id="2_3s5t7"]
 [ext_resource type="Resource" uid="uid://t2nnmj7dhpeo" path="res://map/terrestrial_planet/biomes/volcano.tres" id="3_56eyt"]
 [ext_resource type="Material" uid="uid://dqej8nkoler0c" path="res://map/terrestrial_planet/terrestrial_planet_material.tres" id="3_swokb"]
-[ext_resource type="ArrayMesh" uid="uid://csin0kvm10gnh" path="res://map/terrestrial_planet/mesh_mountains_medium.res" id="5_56eyt"]
+[ext_resource type="ArrayMesh" uid="uid://dxwe6ty0hckma" path="res://map/terrestrial_planet/mesh_mountains_medium.res" id="5_56eyt"]
 [ext_resource type="Shader" uid="uid://kv7l8dtml8ip" path="res://map/planet/atmosphere_dynamic_depth.gdshader" id="5_swokb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_56eyt"]
 render_priority = 0
 shader = ExtResource("5_swokb")
+shader_parameter/noise_scale = 5.00000023424012
+shader_parameter/noise_strength = 1.0
+shader_parameter/noise_speed = 0.0
 shader_parameter/glint = 0.10000000149012
 shader_parameter/glint_concentration = 10.0
 shader_parameter/direct_light_color = Color(0, 4.415934, 3.7802558, 1)
@@ -39,18 +42,20 @@ transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 1, 0)
 transform = Transform3D(1, 0, 0, 0, -0.9983418, 0.05756398, 0, -0.05756398, -0.9983418, 0, 0, 0)
 material_override = ExtResource("3_swokb")
 instance_shader_parameters/biome_color = Color(0, 0, 0, 1)
-instance_shader_parameters/flat_color = Color(1.7541358, 0.58236533, 0, 1)
-instance_shader_parameters/shore_color = Color(0.93683565, 0.93683565, 0.93683565, 1)
-instance_shader_parameters/shore_height = 1.02
-instance_shader_parameters/steep_color = Color(0.022581305, 0.02258131, 0.022581305, 1)
-instance_shader_parameters/water_color = Color(1.8247963, 0.061161518, 0, 1)
+instance_shader_parameters/flat_color = Color(1.1542046, 0.11908132, 0, 1)
+instance_shader_parameters/shore_color = Color(0.47050828, 0.47050828, 0.47050828, 1)
+instance_shader_parameters/shore_height = 1.05
+instance_shader_parameters/steep_color = Color(0.06595494, 0.065954946, 0.06595494, 1)
+instance_shader_parameters/water_color = Color(2.844042, 0.50184524, 0, 1)
+instance_shader_parameters/water_height = 1.04
+instance_shader_parameters/wave_normal_strength = 2.0
 mesh = ExtResource("5_56eyt")
 
 [node name="Atmosphere" type="MeshInstance3D" parent="MeshInstance3D" index="0" unique_id=1059601808]
-transform = Transform3D(1, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000002, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0)
 material_override = SubResource("ShaderMaterial_56eyt")
-instance_shader_parameters/color = Color(1, 0.5813454, 0.5074651, 1)
-instance_shader_parameters/density = 0.42071146
+instance_shader_parameters/color = Color(1, 0.900042, 0.8824023, 1)
+instance_shader_parameters/density = 0.78928787
 instance_shader_parameters/rim_strength = 10.0
 mesh = SubResource("SphereMesh_hpp1k")
 skeleton = NodePath("../..")

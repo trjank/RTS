@@ -21,7 +21,6 @@ var time_sec := 0:
 
 func _ready() -> void:
 	update_ui()
-	update_visibility()
 
 func set_show_zeros(is_enabled: bool) -> void:
 	show_zeros = is_enabled
@@ -46,6 +45,7 @@ func update_ui() -> void:
 	alloy_label.text = StrategicResources.to_str(resources.alloy)
 	crystals_label.text = StrategicResources.to_str(resources.crystals)
 	science_label.text = StrategicResources.to_str(resources.science)
+	update_visibility()
 
 func update_visibility() -> void:
 	if not is_node_ready():

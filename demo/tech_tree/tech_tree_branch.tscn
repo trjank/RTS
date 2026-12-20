@@ -2,16 +2,29 @@
 
 [ext_resource type="Script" uid="uid://bewh54o6houhh" path="res://tech_tree/tech_tree_branch.gd" id="1_e47r2"]
 
-[node name="TechTreeBranch" type="HBoxContainer" unique_id=1977973198 node_paths=PackedStringArray("group_label")]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e47r2"]
+
+[node name="TechTreeBranch" type="HBoxContainer" unique_id=1695805548 node_paths=PackedStringArray("group_label", "tiers_container")]
+offset_right = 272.0
+offset_bottom = 78.0
+size_flags_horizontal = 0
 theme_override_constants/separation = 25
 script = ExtResource("1_e47r2")
 group_label = NodePath("GroupLabel")
+tiers_container = NodePath("Tiers")
 
 [node name="GroupLabel" type="Label" parent="." unique_id=626390765]
+visible = false
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e47r2")
 text = "GROUP NAME"
+horizontal_alignment = 1
+
+[node name="Tiers" type="HBoxContainer" parent="." unique_id=1391008551]
+layout_mode = 2
+theme_override_constants/separation = -25

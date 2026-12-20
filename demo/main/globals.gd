@@ -30,6 +30,9 @@ const DEFAULT_DB_ID := 1
 ## NOTE: Keep configs local to avoid code injection
 const CONFIG_PATH := "user://settings.cfg"
 const DEFAULT_MAP_FOLDER := "res://map/presets/"
+# For roman numeral conversions
+const ROMAN_ONES: PackedStringArray = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"]
+const ROMAN_TENS: PackedStringArray = ["", "X", "XX", "XXX", "XL", "L", "LX", "LXX", "LXXX", "XC"]
 
 var main: Main:
 	set = set_main
@@ -127,6 +130,10 @@ func save_input_map() -> void:
 	for action in Keybind.get_custom_actions():
 		config.set_value("keybinds", action, InputMap.action_get_events(action) )
 	print("(Globals) Saved InputMap")
+
+## Supports numbers between 1 and 99 (inclusive)
+func roman_numeral(number: int) -> String:
+	return ROMAN_TENS[number / 10] + ROMAN_ONES[number % 10] if 0 < number and number < 100 else String.num_int64(number)
 
 ## Returns time in microseconds
 func benchmark(function: Callable) -> int:

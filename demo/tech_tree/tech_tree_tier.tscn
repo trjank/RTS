@@ -1,36 +1,74 @@
 [gd_scene format=3 uid="uid://c4nkg6l5miaf1"]
 
 [ext_resource type="Script" uid="uid://byvpndk60t0al" path="res://tech_tree/tech_tree_tier.gd" id="1_bwnws"]
+[ext_resource type="Texture2D" uid="uid://8ug8upcsbk14" path="res://icons/jigsaw_start.png" id="2_eryka"]
+[ext_resource type="Texture2D" uid="uid://dtr5pyx8ccfyj" path="res://icons/jigsaw_end.png" id="2_kliji"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ur2wv"]
-content_margin_left = 25.0
-content_margin_top = 25.0
-content_margin_right = 25.0
-content_margin_bottom = 25.0
-bg_color = Color(1, 1, 1, 0.19607843)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eryka"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 1, 1, 1)
 
-[node name="TechTreeTier" type="PanelContainer" unique_id=1735133152 node_paths=PackedStringArray("container")]
-self_modulate = Color(0.24324921, 0.46556097, 1, 1)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ur2wv")
-script = ExtResource("1_bwnws")
-container = NodePath("VBoxContainer")
-active = true
-active_color = Color(0.24324921, 0.46556097, 1, 1)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=220722754]
-layout_mode = 2
+[node name="TechTreeTier" type="VBoxContainer" unique_id=131466799 node_paths=PackedStringArray("tier_label", "container", "strip", "jigsaw_left", "jigsaw_right")]
+offset_top = 212.0
+offset_right = 1152.0
+offset_bottom = 510.0
+size_flags_vertical = 4
 theme_override_constants/separation = 25
+script = ExtResource("1_bwnws")
+active_color = Color(0, 0.63529414, 1, 1)
+tier_label = NodePath("TierLabel")
+container = NodePath("HBoxContainer/PanelContainer/VBoxContainer")
+strip = NodePath("HBoxContainer/PanelContainer")
+jigsaw_left = NodePath("HBoxContainer/JigsawLeft")
+jigsaw_right = NodePath("HBoxContainer/JigsawRight")
+metadata/_custom_type_script = "uid://byvpndk60t0al"
 
-[node name="TierLabel" type="Label" parent="VBoxContainer" unique_id=1179988878]
+[node name="TierLabel" type="Label" parent="." unique_id=1179988878]
 layout_mode = 2
+size_flags_vertical = 8
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 48
 text = "IV"
 horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1104201323]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 0
+
+[node name="JigsawLeft" type="TextureRect" parent="HBoxContainer" unique_id=2045459943]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("2_eryka")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer" unique_id=764546247]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_eryka")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/PanelContainer" unique_id=87872287]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="JigsawRight" type="TextureRect" parent="HBoxContainer" unique_id=172336870]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture = ExtResource("2_kliji")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Spacer" type="Control" parent="." unique_id=317803944]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2

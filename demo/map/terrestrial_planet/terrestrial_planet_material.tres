@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dqej8nkoler0c"]
 
-[ext_resource type="Shader" uid="uid://c54eyipbxrdgo" path="res://map/terrestrial_planet/terrestrial_planet.gdshader" id="1_4dltr"]
+[ext_resource type="Shader" uid="uid://xqqy5k2nwuqm" path="res://map/terrestrial_planet/terrestrial_planet.gdshader" id="1_pghkq"]
 
 [sub_resource type="Gradient" id="Gradient_pghkq"]
 offsets = PackedFloat32Array(0.31290323, 0.5645161)
@@ -18,8 +18,22 @@ seamless = true
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_4dltr")
+shader = ExtResource("1_pghkq")
 shader_parameter/biome_texture = SubResource("NoiseTexture2D_myt8n")
-shader_parameter/slope_color_theshold = 0.9530000452675
-shader_parameter/slope_color_blend = 0.062000002945
+shader_parameter/slope_color_theshold = 0.95
+shader_parameter/slope_color_blend = 0.1
 shader_parameter/uv_blend_sharpness = 0.0
+shader_parameter/wave_scale = 75.000003515
+shader_parameter/wave_speed = 0.5
+shader_parameter/wave_amplitude = 0.050000002375
+shader_parameter/wave_detail = 1.0000000475
+shader_parameter/wave_sharpness = 2.0
+shader_parameter/wave_crest_breakup = 2.0
+shader_parameter/water_depth_range = 0.0400000019
+shader_parameter/water_roughness = 0.16
+shader_parameter/water_specular = 0.9
+shader_parameter/fresnel_strength = 0.35
+shader_parameter/shallow_brightness = 3.0
+shader_parameter/shallow_saturation = 1.5000000475
+shader_parameter/depth_color_contrast = 0.5
+shader_parameter/shore_transition_width = 0.01999999955297

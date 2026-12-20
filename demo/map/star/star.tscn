@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bvi7rt1l6hfoy" path="res://map/planet/planet.tscn" id="1_b5dfa"]
 [ext_resource type="Script" uid="uid://b7ip1206r8sxu" path="res://map/star/star.gd" id="2_v7ku8"]
-[ext_resource type="Material" uid="uid://dwvqiyh5panah" path="res://map/star/black_hole.tres" id="3_v7ku8"]
+[ext_resource type="Material" uid="uid://cxdr4f32t6xhh" path="res://map/star/black_hole.tres" id="3_v7ku8"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_v7ku8"]
 radius = 1.0
@@ -24,10 +24,14 @@ temperature = 0.33
 [node name="MeshInstance3D" parent="." index="1" unique_id=1751150612]
 material_override = ExtResource("3_v7ku8")
 cast_shadow = 0
+instance_shader_parameters/accretion_disk_density = 5.0
+instance_shader_parameters/accretion_disk_edge_brightness = 0.0
 instance_shader_parameters/accretion_disk_light_color = Color(1, 0.20000005, 0, 1)
-instance_shader_parameters/accretion_disk_light_dropoff = 15.0000006175
-instance_shader_parameters/accretion_disk_light_glow = 5.0
+instance_shader_parameters/accretion_disk_light_dropoff = 22.2350009611625
+instance_shader_parameters/accretion_disk_light_glow = 1.0
+instance_shader_parameters/accretion_disk_rotation_speed = 1.0
 instance_shader_parameters/accretion_disk_start_rotation = 0.1
+instance_shader_parameters/accretion_disk_thickness = 0.02600000053648
 mesh = SubResource("SphereMesh_v7ku8")
 
 [node name="CollisionShape3D" parent="Area3D" parent_id_path=PackedInt32Array(1506430901) index="0" unique_id=2092813763]
@@ -36,6 +40,7 @@ shape = SubResource("SphereShape3D_v7ku8")
 [node name="OmniLight3D" type="OmniLight3D" parent="." index="3" unique_id=2033988031]
 light_energy = 25.0
 shadow_enabled = true
+shadow_bias = 0.2
 omni_range = 4096.0
 
 [node name="CollisionShape3D" parent="Hitbox" parent_id_path=PackedInt32Array(1022241276) index="0" unique_id=138834454]

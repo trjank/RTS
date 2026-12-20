@@ -104,17 +104,6 @@ func set_team_owner(new_team_owner: Team) -> void:
 		progress_bar.base_color = new_team_owner.color
 	team_owner = new_team_owner
 
-func _physics_process(dt: float) -> void:
-	super(dt)
-	#
-	if _contesting_team == null:
-		return
-	dt *= battle.time_scale
-	capture_progress += dt if _contesting_team == _capturing_team else -dt
-
-func _process(_dt: float) -> void:
-	ui.global_rotation = Vector3.ZERO
-
 func update_contesting_team() -> void:
 	_team_ship_count.clear()
 	_contesting_team = null
@@ -131,11 +120,19 @@ func generate_from_map() -> void:
 	capture_zone_radius_ratio = float(map.preset.get("capture_zone_radius_ratio", 1.5) )
 	radius = generate_randf_range("min_radius", "max_radius", MIN_RADIUS, MAX_RADIUS)
 	mesh_instance.rotation.x = generate_randf_radians("min_tilt", "max_tilt")
-	display_name = map.preset.get("display_name", "").format({
-		"index": index + 1,
-		"roman_numeral": get_roman_numeral()
-	})
+	display_name = map.preset.get("display_name", "").format( {"index": index + 1, "roman_numeral": Globals.roman_numeral(index + 1) } )
 	ui.position = Vector3.ZERO
+
+func _process(_dt: float) -> void:
+	ui.global_rotation = Vector3.ZERO
+
+func _physics_process(dt: float) -> void:
+	super(dt)
+	#
+	if _contesting_team == null:
+		return
+	dt *= battle.time_scale
+	capture_progress += dt if _contesting_team == _capturing_team else -dt
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	assert(body is Ship, "(Planet) Incorrect collision mask")

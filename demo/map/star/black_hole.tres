@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://dwvqiyh5panah"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cxdr4f32t6xhh"]
 
-[ext_resource type="Shader" uid="uid://cg33eu68onqar" path="res://map/star/black_hole.gdshader" id="1_eucpj"]
+[ext_resource type="Shader" uid="uid://cvkquw86hdila" path="res://map/star/black_hole.gdshader" id="1_eucpj"]
 [ext_resource type="Texture2D" uid="uid://waksj5lydmmi" path="res://map/star/black_hole_accretion_disk.tres" id="2_wcg27"]
 
 [resource]
