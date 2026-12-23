@@ -1,0 +1,6 @@
+[gd_resource type="FastNoiseLite" format=3 uid="uid://dgmr2ahanqrmt"]
+
+[resource]
+noise_type = 2
+frequency = 0.016
+cellular_return_type = 4

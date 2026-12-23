@@ -1,0 +1,14 @@
+[gd_resource type="FastNoiseLite" format=3 uid="uid://3o6iky0hh05b"]
+
+[resource]
+noise_type = 2
+seed = 1
+frequency = 0.0196
+fractal_type = 2
+fractal_lacunarity = 1.2
+fractal_weighted_strength = 1.0
+fractal_ping_pong_strength = 0.5
+cellular_jitter = 1.5
+cellular_return_type = 6
+domain_warp_amplitude = 10.0
+domain_warp_fractal_octaves = 1

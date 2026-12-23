@@ -39,6 +39,7 @@ corner_radius_bottom_left = 5
 script = ExtResource("1_6tl50")
 submenus = NodePath("UI/Options/TabContainer")
 ui_visible = false
+lobby_enabled = false
 
 [node name="ChatBox" parent="UI/HSplitContainer" parent_id_path=PackedInt32Array(550880381) index="1" unique_id=603022892]
 visible = false

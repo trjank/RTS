@@ -54,4 +54,4 @@ func _on_gamemode_selector_gamemode_selected(gamemode: Gamemode) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"lobby"):
-		visible = not visible
+		visible = battle != null and battle.lobby_enabled and not visible

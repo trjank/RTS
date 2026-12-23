@@ -11,9 +11,9 @@ const EXPORT_PATH := "res://map/planet/generated_mesh.res"
 # Parameters for _run() function
 const RESOLUTION := RESOLUTION_MEDIUM
 const RADIUS := 1.0
-const HEIGHT_VARIATION := 0.2
-const HEIGHT_MAP := preload("res://map/terrestrial_planet/ridges_height_map.tres")
-const COLOR_RAMP := preload("res://map/terrestrial_planet/ridges_color_ramp.tres")
+const HEIGHT_VARIATION := 0.1
+const HEIGHT_MAP := preload("res://map/terrestrial_planet/fractures/height_map.tres")
+const COLOR_RAMP := preload("res://map/terrestrial_planet/fractures/color_ramp.tres")
 
 static func generate_icosphere(resolution: int, radius: float) -> IcoSphereMesh:
 	var icosphere := IcoSphereMesh.new()

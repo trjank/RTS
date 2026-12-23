@@ -2,7 +2,9 @@
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_v662h"]
 noise_type = 0
-frequency = 0.0006
+seed = 7
+frequency = 0.001
+offset = Vector3(-721.31, 0, 0)
 fractal_type = 3
 fractal_octaves = 2
 fractal_weighted_strength = 1.0
@@ -14,7 +16,7 @@ domain_warp_fractal_lacunarity = 3.0
 domain_warp_fractal_gain = 0.7
 
 [resource]
-width = 1024
-height = 1024
+width = 128
+height = 128
 noise = SubResource("FastNoiseLite_v662h")
 seamless = true

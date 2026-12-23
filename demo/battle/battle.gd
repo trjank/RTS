@@ -53,6 +53,7 @@ static var PROPERTIES: Dictionary[String, Variant.Type] = {
 
 @export var ui_visible := true:
 	set = set_ui_visible
+@export var lobby_enabled := true
 @export var tech_tree_enabled := false:
 	set = set_tech_tree_enabled
 @export var display_name := "Battle":
@@ -812,7 +813,7 @@ func _on_mouse_selection_selected(bodies: Array[Node3D], _center: Vector3, _span
 	me.selection.assign(valid_targets)
 
 func _on_lobby_button_pressed() -> void:
-	lobby.visible = true
+	lobby.visible = lobby_enabled
 
 func _on_lobby_visibility_changed() -> void:
 	ui_visible = not lobby.visible

@@ -4,69 +4,51 @@
 [ext_resource type="Script" uid="uid://se4t0qo4oph6" path="res://map/jovian_planet/jovian_planet.gd" id="2_eosxs"]
 [ext_resource type="Material" uid="uid://buq67i5hatvas" path="res://map/jovian_planet/jovian_planet_material.tres" id="3_1hplw"]
 [ext_resource type="Shader" uid="uid://cglj04vnxxu42" path="res://map/jovian_planet/rings.gdshader" id="4_2jo2d"]
-[ext_resource type="Shader" uid="uid://dpsu2uuxk3jpf" path="res://map/planet/atmosphere_constant_depth.gdshader" id="4_ag2gk"]
 [ext_resource type="Texture2D" uid="uid://cjugbjvydgy28" path="res://map/jovian_planet/ring_texture.tres" id="5_1hplw"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_fc2gh"]
 radius = 1.0
 height = 2.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_hl5rp"]
-render_priority = 0
-shader = ExtResource("4_ag2gk")
-shader_parameter/noise_scale = 3.0
-shader_parameter/noise_strength = 1.0
-shader_parameter/noise_speed = 0.0
-shader_parameter/glint = 0.10000000149012
-shader_parameter/glint_concentration = 10.0
-shader_parameter/direct_light_color = Color(0, 3.5683625, 4.415934, 1)
-shader_parameter/indirect_light_color = Color(4.415934, 0, 0, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_hl5rp"]
-radius = 1.01
-height = 2.02
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1hplw"]
 render_priority = 1
 shader = ExtResource("4_2jo2d")
 shader_parameter/radial_noise = ExtResource("5_1hplw")
-shader_parameter/color_primary = Color(0, 0, 0, 1)
+shader_parameter/color_primary = Color(0, 0, 0, 0.39215687)
 shader_parameter/color_secondary = Color(1, 1, 1, 1)
+shader_parameter/roughness = 0.5
+shader_parameter/metallic = 0.0
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_eosxs"]
 size = Vector2(5, 5)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_1hplw"]
+resource_local_to_scene = true
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_ag2gk"]
 resource_local_to_scene = true
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_hl5rp"]
-resource_local_to_scene = true
-
-[node name="JovianPlanet" unique_id=1221931149 instance=ExtResource("1_miubj")]
+[node name="JovianPlanet" unique_id=1221931149 node_paths=PackedStringArray("rings") instance=ExtResource("1_miubj")]
 script = ExtResource("2_eosxs")
+rings = NodePath("MeshInstance3D/Rings")
+
+[node name="UI" parent="." index="0" unique_id=1831041936]
+visible = false
 
 [node name="MeshInstance3D" parent="." index="1" unique_id=1751150612]
 material_override = ExtResource("3_1hplw")
-instance_shader_parameters/primary_color = Color(1, 0.35000002, 0, 1)
-instance_shader_parameters/secondary_color = Color(1, 0.7783333, 0.3, 1)
+instance_shader_parameters/primary_color = Color(1.4236722, 0.31156364, 1.6199267, 1)
+instance_shader_parameters/secondary_color = Color(0, 0, 0, 1)
 mesh = SubResource("SphereMesh_fc2gh")
 
-[node name="Atmosphere" type="MeshInstance3D" parent="MeshInstance3D" index="0" unique_id=1057781130]
-transform = Transform3D(1, 0, 0, 0, 1.0000002, 0, 0, 0, 1.0000002, 0, 0, 0)
-material_override = SubResource("ShaderMaterial_hl5rp")
-instance_shader_parameters/density = 0.3650000173375
-instance_shader_parameters/rim_strength = 10.0
-mesh = SubResource("SphereMesh_hl5rp")
-skeleton = NodePath("../..")
-
-[node name="Rings" type="MeshInstance3D" parent="MeshInstance3D" index="1" unique_id=1818727260]
-transform = Transform3D(0.9531907, -0.3023699, 0, 0.3023699, 0.9531907, 0, 0, 0, 1, 0, 0, 0)
+[node name="Rings" type="MeshInstance3D" parent="MeshInstance3D" index="0" unique_id=1818727260]
 material_override = SubResource("ShaderMaterial_1hplw")
+instance_shader_parameters/random_offset = 0.38943574
 mesh = SubResource("PlaneMesh_eosxs")
 skeleton = NodePath("../..")
 
 [node name="CollisionShape3D" parent="Area3D" parent_id_path=PackedInt32Array(1506430901) index="0" unique_id=2092813763]
-shape = SubResource("SphereShape3D_ag2gk")
+shape = SubResource("SphereShape3D_1hplw")
 
 [node name="CollisionShape3D" parent="Hitbox" parent_id_path=PackedInt32Array(1022241276) index="0" unique_id=138834454]
-shape = SubResource("SphereShape3D_hl5rp")
+shape = SubResource("SphereShape3D_ag2gk")

@@ -6,7 +6,7 @@
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
 
 [sub_resource type="Curve" id="Curve_wpk4i"]
-_data = [Vector2(0, 0.50210965), 0.0, 0.0, 0, 0, Vector2(1, 0.6856539), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0.2165178), 0.0, 0.0, 0, 0, Vector2(1, 0.49999994), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_0en60"]
@@ -24,8 +24,13 @@ colors = PackedColorArray(0.84000003, 1, 0.97066665, 1, 0.27935672, 0.27935672, 
 [sub_resource type="Gradient" id="Gradient_pnujb"]
 colors = PackedColorArray(0, 0.0333333, 0.25, 1, 0.13499999, 0.15033332, 0.25, 1)
 
+[sub_resource type="Curve" id="Curve_3oq4w"]
+_data = [Vector2(0, 0.30803567), 0.0, 0.0, 0, 0, Vector2(1, 0.6428571), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [resource]
 script = ExtResource("1_p0wme")
+water_coverage_curve = SubResource("Curve_3oq4w")
 atmosphere_density_curve = SubResource("Curve_wpk4i")
 atmosphere_color_gradient = SubResource("Gradient_p0wme")
 biome_color_gradient = SubResource("Gradient_0en60")

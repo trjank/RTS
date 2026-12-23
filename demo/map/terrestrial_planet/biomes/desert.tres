@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://c8v3w6nluuvtf" path="res://map/terrestrial_planet/biome.gd" id="5_ky8cn"]
 
 [sub_resource type="Gradient" id="Gradient_bjli4"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+colors = PackedColorArray(1, 0.5, 0.5, 1, 1, 0.7166667, 0.5, 1)
 
 [sub_resource type="Curve" id="Curve_7bgqa"]
-_data = [Vector2(0, 0.21308011), 0.0, 0.0, 0, 0, Vector2(1, 0.65611804), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0.12723213), 0.0, 0.0, 0, 0, Vector2(1, 0.33258927), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_ejbmn"]
@@ -24,8 +24,13 @@ colors = PackedColorArray(1, 0.71, 0.39999998, 1, 0.47, 0.47, 0.47, 1)
 [sub_resource type="Gradient" id="Gradient_6lxdb"]
 colors = PackedColorArray(0, 0.4083333, 0.5, 1, 0, 0.5, 0.35833335, 1)
 
+[sub_resource type="Curve" id="Curve_sobci"]
+_data = [Vector2(0, 0.15178567), 0.0, 0.0, 0, 0, Vector2(1, 0.50421935), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [resource]
 script = ExtResource("5_ky8cn")
+water_coverage_curve = SubResource("Curve_sobci")
 atmosphere_density_curve = SubResource("Curve_7bgqa")
 atmosphere_color_gradient = SubResource("Gradient_bjli4")
 biome_color_gradient = SubResource("Gradient_ejbmn")

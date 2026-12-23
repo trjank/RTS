@@ -3,7 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://bvi7rt1l6hfoy" path="res://map/planet/planet.tscn" id="1_r64pv"]
 [ext_resource type="Script" uid="uid://b1pi3lljww0ts" path="res://map/moon/moon.gd" id="2_gugrx"]
 [ext_resource type="Material" uid="uid://cgyagpnjk1kec" path="res://map/moon/moon_material.tres" id="3_gugrx"]
-[ext_resource type="ArrayMesh" uid="uid://dk37dx2qtx2xt" path="res://map/moon/mesh_craters_medium.res" id="4_gugrx"]
+[ext_resource type="ArrayMesh" uid="uid://dk37dx2qtx2xt" path="res://map/moon/cracks/mesh_medium.res" id="4_gugrx"]
+[ext_resource type="Script" uid="uid://quegd7khffv7" path="res://parts/weapon.gd" id="5_nxbwu"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_nxbwu"]
 resource_local_to_scene = true
@@ -13,15 +14,22 @@ resource_local_to_scene = true
 
 [node name="Moon" unique_id=807089680 instance=ExtResource("1_r64pv")]
 script = ExtResource("2_gugrx")
+surface = 2
+shininess = 0.5
+temperature = 1.0
 
 [node name="MeshInstance3D" parent="." index="1" unique_id=1751150612]
 material_override = ExtResource("3_gugrx")
+instance_shader_parameters/color = Color(1, 1, 1, 1)
+instance_shader_parameters/shininess = 0.5
 mesh = ExtResource("4_gugrx")
 
 [node name="CollisionShape3D" parent="Area3D" parent_id_path=PackedInt32Array(1506430901) index="0" unique_id=2092813763]
 shape = SubResource("SphereShape3D_nxbwu")
 
-[node name="Structure" type="Node3D" parent="." index="3" unique_id=95549991]
+[node name="Structure" type="Sprite3D" parent="." index="3" unique_id=705636199]
+script = ExtResource("5_nxbwu")
+metadata/_custom_type_script = "uid://quegd7khffv7"
 
 [node name="CollisionShape3D" parent="Hitbox" parent_id_path=PackedInt32Array(1022241276) index="0" unique_id=138834454]
 shape = SubResource("SphereShape3D_2r8rm")

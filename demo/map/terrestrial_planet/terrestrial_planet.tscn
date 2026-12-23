@@ -2,21 +2,21 @@
 
 [ext_resource type="PackedScene" uid="uid://bvi7rt1l6hfoy" path="res://map/planet/planet.tscn" id="1_ltjny"]
 [ext_resource type="Script" uid="uid://d3piswu2k7xgg" path="res://map/terrestrial_planet/terrestrial_planet.gd" id="2_3s5t7"]
-[ext_resource type="Resource" uid="uid://t2nnmj7dhpeo" path="res://map/terrestrial_planet/biomes/volcano.tres" id="3_56eyt"]
+[ext_resource type="Resource" uid="uid://diba1qy3kx2ua" path="res://map/terrestrial_planet/biomes/tundra.tres" id="3_56eyt"]
 [ext_resource type="Material" uid="uid://dqej8nkoler0c" path="res://map/terrestrial_planet/terrestrial_planet_material.tres" id="3_swokb"]
-[ext_resource type="ArrayMesh" uid="uid://dxwe6ty0hckma" path="res://map/terrestrial_planet/mesh_mountains_medium.res" id="5_56eyt"]
-[ext_resource type="Shader" uid="uid://kv7l8dtml8ip" path="res://map/planet/atmosphere_dynamic_depth.gdshader" id="5_swokb"]
+[ext_resource type="ArrayMesh" uid="uid://dxwe6ty0hckma" path="res://map/terrestrial_planet/mountains/mesh_medium.res" id="5_56eyt"]
+[ext_resource type="Shader" uid="uid://bvogip8517dnv" path="res://map/planet/atmosphere.gdshader" id="6_56eyt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_56eyt"]
 render_priority = 0
-shader = ExtResource("5_swokb")
+shader = ExtResource("6_56eyt")
 shader_parameter/noise_scale = 5.00000023424012
 shader_parameter/noise_strength = 1.0
-shader_parameter/noise_speed = 0.0
-shader_parameter/glint = 0.10000000149012
+shader_parameter/noise_speed = 0.10000000475
+shader_parameter/glint = 0.10000000475
 shader_parameter/glint_concentration = 10.0
-shader_parameter/direct_light_color = Color(0, 4.415934, 3.7802558, 1)
-shader_parameter/indirect_light_color = Color(4.415934, 0, 0, 1)
+shader_parameter/direct_light_color = Color(0, 1.8247963, 1.5575265, 1)
+shader_parameter/indirect_light_color = Color(1.353256, 0, 0, 1)
 
 [sub_resource type="SphereMesh" id="SphereMesh_hpp1k"]
 radius = 1.1
@@ -30,8 +30,11 @@ resource_local_to_scene = true
 
 [node name="TerrestrialPlanet" unique_id=789742186 node_paths=PackedStringArray("atmosphere") instance=ExtResource("1_ltjny")]
 script = ExtResource("2_3s5t7")
-temperature = 0.52
-humidity = 0.0
+surface = 1
+temperature = 0.0
+humidity = 1.0
+water_coverage = 0.45178223
+shore_size = 0.01
 biome = ExtResource("3_56eyt")
 atmosphere = NodePath("MeshInstance3D/Atmosphere")
 
@@ -41,21 +44,22 @@ transform = Transform3D(0.9999996, 0, 0, 0, 1, 0, 0, 0, 0.9999996, 0, 1, 0)
 [node name="MeshInstance3D" parent="." index="1" unique_id=1751150612]
 transform = Transform3D(1, 0, 0, 0, -0.9983418, 0.05756398, 0, -0.05756398, -0.9983418, 0, 0, 0)
 material_override = ExtResource("3_swokb")
-instance_shader_parameters/biome_color = Color(0, 0, 0, 1)
-instance_shader_parameters/flat_color = Color(1.1542046, 0.11908132, 0, 1)
-instance_shader_parameters/shore_color = Color(0.47050828, 0.47050828, 0.47050828, 1)
-instance_shader_parameters/shore_height = 1.05
-instance_shader_parameters/steep_color = Color(0.06595494, 0.065954946, 0.06595494, 1)
-instance_shader_parameters/water_color = Color(2.844042, 0.50184524, 0, 1)
-instance_shader_parameters/water_height = 1.04
-instance_shader_parameters/wave_normal_strength = 2.0
+instance_shader_parameters/biome_color = Color(0.19522561, 0.69150305, 1, 1)
+instance_shader_parameters/flat_color = Color(1, 1, 1, 1)
+instance_shader_parameters/shore_color = Color(0.8601054, 0.9766842, 1, 1)
+instance_shader_parameters/shore_height = 1.05517822265625
+instance_shader_parameters/steep_color = Color(0.43829092, 0.4836486, 0.475333, 1)
+instance_shader_parameters/water_color = Color(0.12915474, 0.14526743, 0.25, 1)
+instance_shader_parameters/water_depth_range = 0.04517822265625004
+instance_shader_parameters/water_height = 1.04517822265625
+instance_shader_parameters/wave_normal_strength = 4.0
 mesh = ExtResource("5_56eyt")
 
 [node name="Atmosphere" type="MeshInstance3D" parent="MeshInstance3D" index="0" unique_id=1059601808]
 transform = Transform3D(1, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, 0, 0, 0)
 material_override = SubResource("ShaderMaterial_56eyt")
-instance_shader_parameters/color = Color(1, 0.900042, 0.8824023, 1)
-instance_shader_parameters/density = 0.78928787
+instance_shader_parameters/color = Color(1, 1, 1, 1)
+instance_shader_parameters/density = 0.2000000095
 instance_shader_parameters/rim_strength = 10.0
 mesh = SubResource("SphereMesh_hpp1k")
 skeleton = NodePath("../..")

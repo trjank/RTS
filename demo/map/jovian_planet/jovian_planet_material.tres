@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://buq67i5hatvas"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://buq67i5hatvas"]
 
 [ext_resource type="Shader" uid="uid://bnsknuddi1wed" path="res://map/jovian_planet/jovian_planet.gdshader" id="1_a563r"]
 [ext_resource type="Texture2D" uid="uid://dmgwg6e67n0vg" path="res://map/jovian_planet/gas_texture.tres" id="2_a3pjt"]
@@ -7,3 +7,21 @@
 render_priority = 0
 shader = ExtResource("1_a563r")
 shader_parameter/gas_texture = ExtResource("2_a3pjt")
+shader_parameter/gas_speed = 0.02000000095
+shader_parameter/turbulence = 0.20000000298023
+shader_parameter/turbulence_speed = 0.02000000095
+shader_parameter/turbulence_scale = 18.758000843505
+shader_parameter/atmosphere_glow = 10.000000475
+shader_parameter/rim_strength = 5.0000002375
+shader_parameter/lightning_color = Color(0.22910002, 0.50955, 0.79, 1)
+shader_parameter/lightning_core_color = Color(0.9, 0.95, 1, 1)
+shader_parameter/lightning_intensity = 20.0
+shader_parameter/lightning_glow = 5.0
+shader_parameter/lightning_width = 0.0190000009025
+shader_parameter/lightning_density = 0.20000000298023
+shader_parameter/storm_threshold = 0.5
+shader_parameter/average_wait = 5.00000021375
+shader_parameter/wait_variation = 0.75
+shader_parameter/strike_duration = 0.5990000270554701
+shader_parameter/strike_variation = 0.5
+shader_parameter/active_storms = 0.12

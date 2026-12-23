@@ -4,7 +4,7 @@ class_name Orbiter extends Scenery
 const GRAVITATIONAL_CONSTANT := 0.1
 const MIN_ORBIT_RADIUS := 0.0
 const MAX_ORBIT_RADIUS := 1.0e5
-# This is a lower bound to prevent huge or infinite orbital speeds
+## This is a lower bound to prevent huge or infinite orbital speeds
 const MIN_EFFECTIVE_ORBIT_RADIUS := 0.1
 
 @export_range(0.0, TAU, 0.01) var angle := 0.0:
